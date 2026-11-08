@@ -451,7 +451,7 @@ Subagent A ("Telephone" Handoff 1)   Subagent B ("Telephone" Handoff 2)
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>A <strong>lifecycle hook</strong> is an event-driven script that runs automatically on your computer when a specific platform trigger occurs (such as right before context compaction, or after a tool runs). Unlike LLM instructions—which can be summarized away or forgotten during long sessions—hooks are deterministic code running outside the model’s context window. We explore how to configure custom hooks in depth in <a href="chapters/05-building-blocks.html#hooks---automated-enforcement">Chapter 5</a>.</p>
+<p>A <strong>lifecycle hook</strong> is an event-driven script that runs automatically on your computer when a specific platform trigger occurs (such as right before context compaction, or after a tool runs). Unlike LLM instructions—which can be summarized away or forgotten during long sessions—hooks are deterministic code running outside the model’s context window. We explore how to configure custom hooks in depth in <a href="05-building-blocks.html#hooks---automated-enforcement">Chapter 5</a>.</p>
 </div>
 </div>
 <ol type="1">
@@ -723,7 +723,7 @@ Subagent A ("Telephone" Handoff 1)   Subagent B ("Telephone" Handoff 2)
 <li><strong>Solution:</strong> Spawn an independent reviewer subagent with a <strong>100% clean, blank-slate context window</strong> (such as <code>domain-referee</code> or <code>claim-verifier</code>). The reviewer receives <em>only</em> the output file and the verification rubric. Free from the conversational history and emotional baggage of how the result was derived, the subagent performs a truly objective, adversarial audit.</li>
 </ul></li>
 </ol>
-<p>In <a href="chapters/05-building-blocks.html#agents---specialized-reviewers">Chapter 5 (The Building Blocks)</a>, we will explore how Google Antigravity implements these specialized subagents alongside modular skills and lifecycle hooks.</p>
+<p>In <a href="05-building-blocks.html#agents---specialized-reviewers">Chapter 5 (The Building Blocks)</a>, we will explore how Google Antigravity implements these specialized subagents alongside modular skills and lifecycle hooks.</p>
 <hr>
 </section>
 </section>

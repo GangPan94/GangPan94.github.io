@@ -303,7 +303,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#agents---specialized-reviewers" id="toc-agents---specialized-reviewers" class="nav-link" data-scroll-target="#agents---specialized-reviewers"><span class="header-section-number">5.5</span> Agents — Specialized Reviewers</a>
   <ul class="collapse">
   <li><a href="#agent-anatomy" id="toc-agent-anatomy" class="nav-link" data-scroll-target="#agent-anatomy"><span class="header-section-number">5.5.1</span> Agent Anatomy</a></li>
-  <li><a href="#the-monolithic-prompt-anti-pattern-vs.-context-isolation" id="toc-the-monolithic-prompt-anti-pattern-vs.-context-isolation" class="nav-link" data-scroll-target="#the-monolithic-prompt-anti-pattern-vs.-context-isolation"><span class="header-section-number">5.5.2</span> The Monolithic Prompt Anti-Pattern vs.&nbsp;Context Isolation</a></li>
+  <li><a href="#the-monolithic-audit-anti-pattern-vs.-fresh-context-isolation" id="toc-the-monolithic-audit-anti-pattern-vs.-fresh-context-isolation" class="nav-link" data-scroll-target="#the-monolithic-audit-anti-pattern-vs.-fresh-context-isolation"><span class="header-section-number">5.5.2</span> The Monolithic Audit Anti-Pattern vs.&nbsp;Fresh-Context Isolation</a></li>
   <li><a href="#multi-model-strategy-cost-vs-quality" id="toc-multi-model-strategy-cost-vs-quality" class="nav-link" data-scroll-target="#multi-model-strategy-cost-vs-quality"><span class="header-section-number">5.5.3</span> Multi-Model Strategy: Cost vs.&nbsp;Quality</a></li>
   <li><a href="#sec-agent-config" id="toc-sec-agent-config" class="nav-link" data-scroll-target="#sec-agent-config"><span class="header-section-number">5.5.4</span> Advanced Agent Configuration</a></li>
   <li><a href="#sec-cost" id="toc-sec-cost" class="nav-link" data-scroll-target="#sec-cost"><span class="header-section-number">5.5.5</span> Cost-Conscious Composition: Caching, Routing, and Diagnostics</a></li>
@@ -318,11 +318,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#sec-effort" id="toc-sec-effort" class="nav-link" data-scroll-target="#sec-effort"><span class="header-section-number">5.7</span> Effort Levels — Cost vs.&nbsp;Thoroughness</a></li>
   <li><a href="#memory---cross-session-persistence" id="toc-memory---cross-session-persistence" class="nav-link" data-scroll-target="#memory---cross-session-persistence"><span class="header-section-number">5.8</span> Memory — Cross-Session Persistence</a>
   <ul class="collapse">
-  <li><a href="#plans-compression-resistant-task-memory" id="toc-plans-compression-resistant-task-memory" class="nav-link" data-scroll-target="#plans-compression-resistant-task-memory"><span class="header-section-number">5.8.1</span> Plans — Compression-Resistant Task Memory</a></li>
-  <li><a href="#session-logs-why-not-just-what-history-with-automated-reminders" id="toc-session-logs-why-not-just-what-history-with-automated-reminders" class="nav-link" data-scroll-target="#session-logs-why-not-just-what-history-with-automated-reminders"><span class="header-section-number">5.8.2</span> Session Logs — Why-Not-Just-What History (with Automated Reminders)</a></li>
-  <li><a href="#how-it-all-fits-together" id="toc-how-it-all-fits-together" class="nav-link" data-scroll-target="#how-it-all-fits-together"><span class="header-section-number">5.8.3</span> How It All Fits Together</a></li>
-  <li><a href="#hooks---automated-enforcement" id="toc-hooks---automated-enforcement" class="nav-link" data-scroll-target="#hooks---automated-enforcement"><span class="header-section-number">5.8.4</span> Hooks — Automated Enforcement</a></li>
-  <li><a href="#context-survival-system-advanced" id="toc-context-survival-system-advanced" class="nav-link" data-scroll-target="#context-survival-system-advanced"><span class="header-section-number">5.8.5</span> Context Survival System (Advanced)</a></li>
+  <li><a href="#level-3-memory-project-corrections-memory.md" id="toc-level-3-memory-project-corrections-memory.md" class="nav-link" data-scroll-target="#level-3-memory-project-corrections-memory.md"><span class="header-section-number">5.8.1</span> Level 3 Memory: Project Corrections (<code>MEMORY.md</code>)</a></li>
+  <li><a href="#level-2-memory-plans-as-task-state-quality_reportsplans" id="toc-level-2-memory-plans-as-task-state-quality_reportsplans" class="nav-link" data-scroll-target="#level-2-memory-plans-as-task-state-quality_reportsplans"><span class="header-section-number">5.8.2</span> Level 2 Memory: Plans as Task State (<code>quality_reports/plans/</code>)</a></li>
+  <li><a href="#level-3-memory-session-logs-as-why-not-just-what-history" id="toc-level-3-memory-session-logs-as-why-not-just-what-history" class="nav-link" data-scroll-target="#level-3-memory-session-logs-as-why-not-just-what-history"><span class="header-section-number">5.8.3</span> Level 3 Memory: Session Logs as “Why-Not-Just-What” History</a></li>
+  <li><a href="#how-it-all-fits-together" id="toc-how-it-all-fits-together" class="nav-link" data-scroll-target="#how-it-all-fits-together"><span class="header-section-number">5.8.4</span> How It All Fits Together</a></li>
+  <li><a href="#hooks---automated-enforcement" id="toc-hooks---automated-enforcement" class="nav-link" data-scroll-target="#hooks---automated-enforcement"><span class="header-section-number">5.8.5</span> Hooks — Automated Enforcement</a></li>
+  <li><a href="#context-survival-system-advanced" id="toc-context-survival-system-advanced" class="nav-link" data-scroll-target="#context-survival-system-advanced"><span class="header-section-number">5.8.6</span> Context Survival System (Advanced)</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -349,7 +350,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Understanding the configuration layers helps you customize the workflow and debug when things go wrong. Antigravity’s power comes from five configuration layers that work together — think of them as the operating system for your academic project.</p>
+<p>In <a href="04-context-and-memory.html">Chapter 4</a>, we established the core principles of working memory, the three-tier memory hierarchy, and the power of <strong>Progressive Disclosure</strong> in preserving the LLM’s finite attention budget.</p>
+<p>Now, we translate those principles into concrete code, configuration files, and workflows. Antigravity organizes progressive disclosure across <strong>five foundational configuration layers</strong> that work together like the operating system for your research repository:</p>
+<ol type="1">
+<li><strong>The Constitutional Core (<code>GEMINI.md</code>):</strong> Always-on foundational standards and project layout (Tier 1 of Progressive Disclosure).</li>
+<li><strong>Domain Rules (<code>.agents/rules/</code>):</strong> Path-scoped guidelines that load just-in-time when matching files are edited (Tier 2).</li>
+<li><strong>Modular Skills (<code>.agents/skills/</code>):</strong> Multi-step procedural workflows invoked on-demand via slash commands (Tier 2).</li>
+<li><strong>Specialized Subagents (<code>.agents/agents/</code>):</strong> Fresh-context reviewers deployed when tasks satisfy the Subagent Justification Test.</li>
+<li><strong>Settings &amp; Lifecycle Hooks (<code>.agents/settings.json</code>):</strong> Deterministic permission boundaries and event-driven automation that run outside the context window.</li>
+</ol>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -371,7 +380,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="gemini.md-your-projects-constitution" class="level2" data-number="5.1">
 <h2 data-number="5.1" class="anchored" data-anchor-id="gemini.md-your-projects-constitution"><span class="header-section-number">5.1</span> GEMINI.md — Your Project’s Constitution</h2>
-<p><code>GEMINI.md</code> is the single most important file. Gemini reads it at the start of every session. But here is the critical insight: <strong>Gemini reliably follows about 100–150 custom instructions.</strong> Your system prompt already uses ~50, leaving ~100–150 for your project. GEMINI.md and always-on rules share this budget.</p>
+<p><code>GEMINI.md</code> is the single most important file in your repository. It embodies <strong>Tier 1 (The Constitutional Core)</strong> of Progressive Disclosure. Gemini reads it at the start of every session.</p>
+<p>As introduced in <a href="04-context-and-memory.html#the-rule-budget--progressive-disclosure">Chapter 4</a>, LLMs operate under a finite <strong>rule budget</strong>: <strong>Gemini reliably follows about 100–150 custom instructions.</strong> Your system prompt already uses ~50, leaving ~100–150 for your project. GEMINI.md and always-on rules share this budget.</p>
 <p>This means GEMINI.md should be a <strong>slim constitution</strong> — short directives and pointers, not comprehensive documentation. Aim for ~120 lines:</p>
 <ul>
 <li><strong>Core principles</strong> — 4–5 bullets (plan-first, verify-after, quality gates, LEARN tags)</li>
@@ -416,7 +426,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="rules---domain-knowledge-that-auto-loads" class="level2" data-number="5.2">
 <h2 data-number="5.2" class="anchored" data-anchor-id="rules---domain-knowledge-that-auto-loads"><span class="header-section-number">5.2</span> Rules — Domain Knowledge That Auto-Loads</h2>
-<p>Rules are markdown files in <code>.agents/rules/</code> that Gemini loads automatically. They encode your project’s standards. The key design principle is <strong>path-scoping</strong>: rules with a <code>paths:</code> YAML frontmatter only load when Gemini works on matching files.</p>
+<p>Rules are markdown files in <code>.agents/rules/</code> that Gemini loads automatically. They encode your project’s standards. Path-scoping is the practical mechanism that implements <strong>Tier 2 of Progressive Disclosure</strong> (introduced in <a href="04-context-and-memory.html#the-architecture-of-progressive-disclosure">Chapter 4</a>): rules with a <code>paths:</code> YAML frontmatter only load when Gemini works on matching files, preventing context pollution and preserving the agent’s attention budget.</p>
 <p><strong>Always-on rules</strong> (no <code>paths:</code> frontmatter) load every session. Keep these few and focused:</p>
 <pre><code>.agents/rules/
 ├── plan-first-workflow.md       # ~83 lines — plan before you build
@@ -480,7 +490,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="skills---reusable-slash-commands" class="level2" data-number="5.4">
 <h2 data-number="5.4" class="anchored" data-anchor-id="skills---reusable-slash-commands"><span class="header-section-number">5.4</span> Skills — Reusable Slash Commands</h2>
-<p>Skills are multi-step workflows invoked with <code>/command</code>. Each skill lives in <code>.agents/skills/[name]/SKILL.md</code>:</p>
+<p>Skills represent <strong>Tier 2 (Modular Execution)</strong> of Progressive Disclosure: multi-step, expert procedural workflows that remain dormant on disk until explicitly invoked via <code>/command</code>. By keeping deep recipes out of <code>GEMINI.md</code>, skills incur zero static prompt overhead until needed.</p>
+<p>Each skill lives in <code>.agents/skills/[name]/SKILL.md</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> compile-latex</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> Compile LaTeX with 3-pass XeLaTeX + bibtex</span></span>
@@ -613,30 +624,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Why Specialized Agents?
+<span class="screen-reader-only">Note</span>When Subagents Earn Their Keep: Audits vs.&nbsp;Implementation
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>A single Gemini prompt trying to check grammar, layout, math, and code simultaneously will do a mediocre job at all of them. Specialized agents focus on one dimension and do it thoroughly. The <code>slide-excellence</code> skill runs them all in parallel, then synthesizes results.</p>
-<p>Antigravity also offers experimental <strong>Agent Teams</strong> — multiple independent sessions that coordinate, share findings, and challenge each other’s approaches. This is a research preview feature; the orchestrator + subagent pattern described here is more mature for academic workflows.</p>
+<p>As established in <a href="04-context-and-memory.html#sec-context-isolation">Chapter 4</a>, your default architecture for active coding, data analysis, and manuscript drafting is a <strong>single, open-ended agent loop</strong> maintaining its own plan on disk. Splitting active implementation across multiple agents introduces the “Telephone Game” (handoff context degradation) and incurs cold-cache penalties.</p>
+<p>However, once a major artifact is produced—such as a 50-page working paper or a 140-slide lecture deck—subagents <strong>earn their keep</strong> by satisfying <strong>Criterion #3 (Fresh-Context Adversarial Verification)</strong> and <strong>Criterion #2 (Parallel Fan-Out)</strong>.</p>
 </div>
 </div>
 </section>
-<section id="the-monolithic-prompt-anti-pattern-vs.-context-isolation" class="level3" data-number="5.5.2">
-<h3 data-number="5.5.2" class="anchored" data-anchor-id="the-monolithic-prompt-anti-pattern-vs.-context-isolation"><span class="header-section-number">5.5.2</span> The Monolithic Prompt Anti-Pattern vs.&nbsp;Context Isolation</h3>
-<p>When presented with a large academic task—such as reviewing a 50-page manuscript—the intuitive beginner approach is to give the model one massive prompt:</p>
+<section id="the-monolithic-audit-anti-pattern-vs.-fresh-context-isolation" class="level3" data-number="5.5.2">
+<h3 data-number="5.5.2" class="anchored" data-anchor-id="the-monolithic-audit-anti-pattern-vs.-fresh-context-isolation"><span class="header-section-number">5.5.2</span> The Monolithic Audit Anti-Pattern vs.&nbsp;Fresh-Context Isolation</h3>
+<p>When presented with a comprehensive academic audit, the intuitive beginner approach is to give a single agent one massive prompt:</p>
 <blockquote class="blockquote">
 <p><em>“Please review this paper for econometric identification, proofread all grammar, check that all 80 citations exist in the .bib file, verify the TikZ diagram layouts, and improve the writing style.”</em></p>
 </blockquote>
-<p>This <strong>monolithic prompt</strong> inevitably fails due to <strong>attention splitting</strong>:</p>
-<ul>
-<li>The model skims the paper.</li>
-<li>It catches a few obvious typos and makes general comments on the introduction.</li>
-<li>It completely misses the wrong subscript in Equation 14 and the missing citation in Section 4.</li>
-</ul>
-<section id="multi-agent-context-isolation" class="level4" data-number="5.5.2.1">
-<h4 data-number="5.5.2.1" class="anchored" data-anchor-id="multi-agent-context-isolation"><span class="header-section-number">5.5.2.1</span> Multi-Agent Context Isolation</h4>
-<p>The architectural solution to attention splitting is <strong>multi-agent context isolation</strong>. Instead of one agent doing five jobs with divided attention, the orchestrator dispatches <strong>multiple specialized subagents in parallel</strong>:</p>
+<p>This <strong>monolithic audit prompt</strong> inevitably fails due to two fundamental cognitive traps:</p>
+<ol type="1">
+<li><strong>Attention Splitting:</strong> Conditioned on a massive prompt with competing goals, the model skims the paper, catches a few surface typos, and completely overlooks the wrong subscript in Equation 14 or the missing citation in Section 4.</li>
+<li><strong>Self-Confirmation Bias:</strong> If the same agent that wrote the text or derived the equations reviews them in the same session, it instinctively defends its earlier logic and rubber-stamps its own output.</li>
+</ol>
+<section id="multi-agent-context-isolation-for-audits" class="level4" data-number="5.5.2.1">
+<h4 data-number="5.5.2.1" class="anchored" data-anchor-id="multi-agent-context-isolation-for-audits"><span class="header-section-number">5.5.2.1</span> Multi-Agent Context Isolation for Audits</h4>
+<p>The architectural solution is <strong>fresh-context subagent isolation</strong>. Instead of one agent doing five review jobs with divided attention and confirmation bias, the orchestrator dispatches <strong>multiple specialized subagents in parallel</strong>:</p>
 <pre><code>                                 ┌───────────────────────┐
                                  │   Orchestrator Agent  │
                                  └──────────┬────────────┘
@@ -818,11 +828,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="sec-cost" class="level3" data-number="5.5.5">
 <h3 data-number="5.5.5" class="anchored" data-anchor-id="sec-cost"><span class="header-section-number">5.5.5</span> Cost-Conscious Composition: Caching, Routing, and Diagnostics</h3>
 <p>Cost is invisible until you look at the monthly invoice. Three levers, in order of impact:</p>
-<p><strong>1. Context caching.</strong> Google’s Context Caching for the Gemini API lets repeated prefix tokens (system instructions, personal memory, large codebase context, and reference documents) bypass active input token costs, running at a fraction of the standard price.</p>
-<ul>
-<li><strong>Automatic management:</strong> Antigravity handles cache construction and prefix alignment automatically behind the scenes.</li>
-<li><strong>Default TTL:</strong> Cached context typically persists for a default TTL of 1 hour, making it highly effective for rapid iterative session turns.</li>
-</ul>
+<p><strong>1. Context caching.</strong> As detailed in <a href="04-context-and-memory.html#sec-caching-economics">Chapter 4</a>, prompt caching slashes input token costs by 75%–90% and keeps latency under 3 seconds when preserving prefix stability within the 1-hour TTL window. Antigravity manages cache alignment automatically behind the scenes; keeping base rules stable and executing tasks in an unbroken loop maximizes cache hits.</p>
 <p><strong>2. Per-agent model routing.</strong> The Multi-Model Strategy table above lists the principle; the <strong>70/20/10 pattern</strong> is the operational form:</p>
 <table class="caption-top table">
 <colgroup>
@@ -880,7 +886,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Headless subprocess runs (<code>antigravity -p</code>) and parallel subagent spawning can consume API rate limits (TPM/RPM) and quotas quickly. If your pipeline fails with rate-limiting errors (HTTP 429), configure exponential backoff in your client configuration or request a quota increase in Google AI Studio or GCP Console. See <a href="../TROUBLESHOOTING.md">TROUBLESHOOTING.md</a> for details.</p>
+<p>Headless subprocess runs (<code>antigravity -p</code>) and parallel subagent spawning can consume API rate limits (TPM/RPM) and quotas quickly. If your pipeline fails with rate-limiting errors (HTTP 429), configure exponential backoff in your client configuration or request a quota increase in Google AI Studio or GCP Console. See <code>TROUBLESHOOTING.md</code> for details.</p>
 </div>
 </div>
 </section>
@@ -1220,8 +1226,12 @@ Orchestrator executes the plan end-to-end --- no prompts.</code></pre>
 </section>
 <section id="memory---cross-session-persistence" class="level2" data-number="5.8">
 <h2 data-number="5.8" class="anchored" data-anchor-id="memory---cross-session-persistence"><span class="header-section-number">5.8</span> Memory — Cross-Session Persistence</h2>
-<p>Antigravity has an auto-memory system at <code>~/.agents/projects/[project]/memory/MEMORY.md</code>. This file persists across sessions and is loaded into every conversation.</p>
-<p>Use it for: - Key project facts that never change - Corrections you don’t want repeated (<code>[LEARN:tag]</code> format) - Current plan status</p>
+<p>In <a href="04-context-and-memory.html#sec-memory-hierarchy">Chapter 4</a>, we introduced the <strong>Three-Tier Memory Architecture</strong> that prevents catastrophic forgetting across research sessions: <strong>Level 1 (Ephemeral Working Memory / Context Window)</strong>, <strong>Level 2 (Task Memory / <code>quality_reports/plans/</code>)</strong>, and <strong>Level 3 (Persistent Project Memory / <code>GEMINI.md</code>, <code>MEMORY.md</code>, and session logs)</strong>.</p>
+<p>Here, we explore the concrete syntax, file structures, and automated enforcement mechanisms that implement Level 2 and Level 3 memory in your repository.</p>
+<section id="level-3-memory-project-corrections-memory.md" class="level3" data-number="5.8.1">
+<h3 data-number="5.8.1" class="anchored" data-anchor-id="level-3-memory-project-corrections-memory.md"><span class="header-section-number">5.8.1</span> Level 3 Memory: Project Corrections (<code>MEMORY.md</code>)</h3>
+<p>Antigravity maintains persistent project memory at <code>~/.agents/projects/[project]/memory/MEMORY.md</code> (or committed at your repository root as <code>MEMORY.md</code>). This file endures permanently across sessions and is injected into every active conversation.</p>
+<p>Use it for: - Key project facts that never change - Corrections you don’t want repeated (<code>[LEARN:category]</code> format) - Concrete rules distilled from past debugging runs</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Auto Memory</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## Key Facts</span></span>
@@ -1232,17 +1242,17 @@ Orchestrator executes the plan end-to-end --- no prompts.</code></pre>
 <span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">LEARN:r-code</span><span class="co">]</span> Package X drops obs silently when covariate is missing</span>
 <span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">LEARN:citation</span><span class="co">]</span> Post-LASSO is Belloni (2013), NOT Belloni (2014)</span>
 <span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">LEARN:workflow</span><span class="co">]</span> Every Beamer edit must auto-sync to Quarto</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<section id="two-tier-memory-architecture-memory.md-vs-personal-memory.md" class="level4" data-number="5.8.0.1">
-<h4 data-number="5.8.0.1" class="anchored" data-anchor-id="two-tier-memory-architecture-memory.md-vs-personal-memory.md"><span class="header-section-number">5.8.0.1</span> Two-tier memory architecture (<code>MEMORY.md</code> vs <code>personal-memory.md</code>)</h4>
-<p>The template splits memory into two tiers (see <a href=".agents/rules/meta-governance.md"><code>meta-governance.md</code></a>):</p>
+<section id="two-tier-memory-architecture-memory.md-vs-personal-memory.md" class="level4" data-number="5.8.1.1">
+<h4 data-number="5.8.1.1" class="anchored" data-anchor-id="two-tier-memory-architecture-memory.md-vs-personal-memory.md"><span class="header-section-number">5.8.1.1</span> Two-Tier Memory Architecture (<code>MEMORY.md</code> vs <code>personal-memory.md</code>)</h4>
+<p>The template splits Level 3 project memory into two tiers (see <code>.agents/rules/meta-governance.md</code>):</p>
 <ul>
 <li><strong><code>MEMORY.md</code></strong> (committed, ≤ 200 lines) — generic learnings that help all forkers: workflow patterns, design principles, documentation standards, quality thresholds that transfer across domains.</li>
 <li><strong><code>.agents/state/personal-memory.md</code></strong> (gitignored, no size cap) — machine-specific and user-specific learnings: TeX install quirks, file paths, personal effort preferences, tool-version workarounds.</li>
 </ul>
-<p>When a fork user does <code>git clone</code>, they get the generic <code>MEMORY.md</code>. Their own <code>personal-memory.md</code> builds up locally as they work.</p>
+<p>When a collaborator clones your repo, they get the generic <code>MEMORY.md</code>. Their own <code>personal-memory.md</code> builds up locally as they work.</p>
 </section>
-<section id="promote-memory-graduating-learnings-v1.9.0" class="level4" data-number="5.8.0.2">
-<h4 data-number="5.8.0.2" class="anchored" data-anchor-id="promote-memory-graduating-learnings-v1.9.0"><span class="header-section-number">5.8.0.2</span> <code>promote-memory</code> — graduating learnings (v1.9.0)</h4>
+<section id="promote-memory-graduating-learnings-v1.9.0" class="level4" data-number="5.8.1.2">
+<h4 data-number="5.8.1.2" class="anchored" data-anchor-id="promote-memory-graduating-learnings-v1.9.0"><span class="header-section-number">5.8.1.2</span> <code>promote-memory</code> — Graduating Learnings (v1.9.0)</h4>
 <p>The two-tier split poses one question: <em>who decides which <code>[LEARN]</code> entries graduate from <code>personal-memory.md</code> to <code>MEMORY.md</code>?</em> The answer is a <strong>five-critic council</strong>.</p>
 <p><code>promote-memory [filter]</code> runs five critics in parallel, each reviewing one dimension:</p>
 <ol type="1">
@@ -1252,87 +1262,88 @@ Orchestrator executes the plan end-to-end --- no prompts.</code></pre>
 <li><strong>Evidence</strong> — does it cite the originating incident / file / why?</li>
 <li><strong>Format</strong> — does it follow <code>[LEARN:category] wrong → right</code>?</li>
 </ol>
-<p>Majority (3+ of 5 YES) recommends promotion; the user approves the final move. Critics run in <em>isolated forked contexts</em> — they cannot see each other’s votes — so dimensions are reviewed independently, no groupthink. Critics use Haiku (per <a href=".agents/rules/model-routing.md">model-routing.md</a>) since the review is mechanical-ish.</p>
-<p>When to run: monthly as memory-maintenance, before sharing a fork, after a paper or course cycle ships, or wired as a <code>/loop</code> task.</p>
+<p>Majority (3+ of 5 YES) recommends promotion; the user approves the final move. Critics run in <em>isolated forked contexts</em> — they cannot see each other’s votes — so dimensions are reviewed independently, with zero groupthink. Critics use <code>gemini-3.5-flash (Low)</code> (per the 70/20/10 model routing pattern) since the review is largely mechanical.</p>
+<p>When to run: monthly as memory-maintenance, before sharing a fork, after a paper or course cycle ships, or wired as a recurring automation.</p>
 </section>
-<section id="plans-compression-resistant-task-memory" class="level3" data-number="5.8.1">
-<h3 data-number="5.8.1" class="anchored" data-anchor-id="plans-compression-resistant-task-memory"><span class="header-section-number">5.8.1</span> Plans — Compression-Resistant Task Memory</h3>
-<p>While MEMORY.md stores long-lived project facts, <strong>plans</strong> store task-specific strategy. Every non-trivial plan is saved to <code>quality_reports/plans/</code> with a timestamp. This means:</p>
+</section>
+<section id="level-2-memory-plans-as-task-state-quality_reportsplans" class="level3" data-number="5.8.2">
+<h3 data-number="5.8.2" class="anchored" data-anchor-id="level-2-memory-plans-as-task-state-quality_reportsplans"><span class="header-section-number">5.8.2</span> Level 2 Memory: Plans as Task State (<code>quality_reports/plans/</code>)</h3>
+<p>While <code>MEMORY.md</code> stores long-lived project facts, <strong>plans</strong> store task-specific strategy. Every non-trivial plan is saved to <code>quality_reports/plans/</code> with a timestamp. As established in Chapter 4, writing plans to disk ensures:</p>
 <ul>
-<li>Plans survive auto-compression (they are on disk, not just in context)</li>
-<li>Plans survive session boundaries (readable in any future session)</li>
-<li>Plans create an audit trail of design decisions</li>
+<li>Plans survive auto-compaction (they live on disk as secondary storage, not just in volatile RAM).</li>
+<li>Plans survive session boundaries, window reloads, and computer restarts.</li>
+<li>Plans create an auditable record of design decisions and milestone progress.</li>
 </ul>
 <p>See Pattern 1 in <a href="07-workflow-patterns.html">Workflow Patterns</a> for the full protocol.</p>
 </section>
-<section id="session-logs-why-not-just-what-history-with-automated-reminders" class="level3" data-number="5.8.2">
-<h3 data-number="5.8.2" class="anchored" data-anchor-id="session-logs-why-not-just-what-history-with-automated-reminders"><span class="header-section-number">5.8.2</span> Session Logs — Why-Not-Just-What History (with Automated Reminders)</h3>
-<p>Git commits record what changed, but not <em>why</em>. Session logs fill this gap. Gemini writes to <code>quality_reports/session_logs/</code> at three points: right after plan approval, incrementally during implementation (as decisions happen), and at session end. This means the log captures reasoning <em>as it happens</em>, before auto-compression can discard it.</p>
+<section id="level-3-memory-session-logs-as-why-not-just-what-history" class="level3" data-number="5.8.3">
+<h3 data-number="5.8.3" class="anchored" data-anchor-id="level-3-memory-session-logs-as-why-not-just-what-history"><span class="header-section-number">5.8.3</span> Level 3 Memory: Session Logs as “Why-Not-Just-What” History</h3>
+<p>Git commits record what changed, but not <em>why</em>. Session logs fill this gap. Gemini writes to <code>quality_reports/session_logs/</code> at three points: right after plan approval, incrementally during implementation (as decisions happen), and at session end. This ensures the log captures reasoning <em>as it happens</em>, before auto-compaction can discard it.</p>
 <p>Because relying on instructions alone is fragile (Gemini forgets during long sessions), a <strong>Stop hook</strong> (<code>.agents/hooks/log-reminder.py</code>) fires after every response. It tracks how many responses have passed since the session log was last updated. After a threshold, it blocks Gemini from stopping until the log is current. This turns a best practice into an enforced behavior.</p>
 <p>New sessions can read these logs to understand not just the current state of the project, but the reasoning behind it. See Pattern 1 in <a href="07-workflow-patterns.html">Workflow Patterns</a> for the full protocol.</p>
 </section>
-<section id="how-it-all-fits-together" class="level3" data-number="5.8.3">
-<h3 data-number="5.8.3" class="anchored" data-anchor-id="how-it-all-fits-together"><span class="header-section-number">5.8.3</span> How It All Fits Together</h3>
-<p>With GEMINI.md, MEMORY.md, plans, and session logs, the system has four distinct memory layers. Here is what each one does and when it matters:</p>
+<section id="how-it-all-fits-together" class="level3" data-number="5.8.4">
+<h3 data-number="5.8.4" class="anchored" data-anchor-id="how-it-all-fits-together"><span class="header-section-number">5.8.4</span> How It All Fits Together</h3>
+<p>With <code>GEMINI.md</code>, <code>MEMORY.md</code>, plans, and session logs, the system maps cleanly onto the three memory levels established in Chapter 4:</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 12%">
-<col style="width: 10%">
-<col style="width: 37%">
-<col style="width: 24%">
-<col style="width: 15%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Layer</th>
-<th>File</th>
-<th>Survives Compression?</th>
-<th>Updated When</th>
-<th>Purpose</th>
+<th style="text-align: left;">Memory Tier</th>
+<th style="text-align: left;">File / Storage</th>
+<th style="text-align: left;">Survives Compaction?</th>
+<th style="text-align: left;">Updated When</th>
+<th style="text-align: left;">Research Purpose</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Project context</td>
-<td><code>GEMINI.md</code></td>
-<td>Yes (on disk)</td>
-<td>Rarely</td>
-<td>Project rules, folder structure, commands</td>
+<td style="text-align: left;"><strong>Level 3: Project Memory</strong></td>
+<td style="text-align: left;"><code>GEMINI.md</code></td>
+<td style="text-align: left;">Yes (on disk)</td>
+<td style="text-align: left;">Rarely</td>
+<td style="text-align: left;">Foundational rules, folder structure, core commands</td>
 </tr>
 <tr class="even">
-<td>Corrections</td>
-<td><code>MEMORY.md</code></td>
-<td>Yes (on disk)</td>
-<td>On <code>[LEARN]</code> tag</td>
-<td>Prevent repeating past mistakes</td>
+<td style="text-align: left;"><strong>Level 3: Project Memory</strong></td>
+<td style="text-align: left;"><code>MEMORY.md</code></td>
+<td style="text-align: left;">Yes (on disk)</td>
+<td style="text-align: left;">On <code>[LEARN]</code> tag</td>
+<td style="text-align: left;">Prevents repeating past mistakes across sessions</td>
 </tr>
 <tr class="odd">
-<td>Task strategy</td>
-<td><code>quality_reports/plans/</code></td>
-<td>Yes (on disk)</td>
-<td>Once per task</td>
-<td>Plan survives planning-to-implementation handoff</td>
+<td style="text-align: left;"><strong>Level 3: Project Memory</strong></td>
+<td style="text-align: left;"><code>quality_reports/session_logs/</code></td>
+<td style="text-align: left;">Yes (on disk)</td>
+<td style="text-align: left;">Incrementally</td>
+<td style="text-align: left;">Records <em>why</em> decisions were made before details fade</td>
 </tr>
 <tr class="even">
-<td>Decision reasoning</td>
-<td><code>quality_reports/session_logs/</code></td>
-<td>Yes (on disk)</td>
-<td>Incrementally</td>
-<td>Record <em>why</em> decisions were made</td>
+<td style="text-align: left;"><strong>Level 2: Task Memory</strong></td>
+<td style="text-align: left;"><code>quality_reports/plans/</code></td>
+<td style="text-align: left;">Yes (on disk)</td>
+<td style="text-align: left;">Once per task</td>
+<td style="text-align: left;">Preserves goals and checklists across compaction cycles</td>
 </tr>
 <tr class="odd">
-<td>Conversation</td>
-<td>Gemini’s context window</td>
-<td><strong>No</strong> (compressed)</td>
-<td>Every response</td>
-<td>Current working memory</td>
+<td style="text-align: left;"><strong>Level 1: Working Memory</strong></td>
+<td style="text-align: left;">Context Window</td>
+<td style="text-align: left;"><strong>No</strong> (ephemeral RAM)</td>
+<td style="text-align: left;">Every response</td>
+<td style="text-align: left;">Active reasoning, in-flight code edits, and scratchpad dialogue</td>
 </tr>
 </tbody>
 </table>
-<p>The first four layers are your safety net. Anything written to disk survives indefinitely. The conversation context is ephemeral — auto-compression will eventually discard details. The workflow’s design ensures that anything worth keeping is written to one of the four persistent layers before compression can erase it.</p>
+<p>The disk-based layers are your safety net. Anything written to disk survives indefinitely. The active context window is volatile RAM — auto-compaction will eventually discard conversational details. The workflow’s design ensures that anything worth keeping is written to Level 2 or Level 3 persistent storage before compaction can erase it.</p>
 </section>
-<section id="hooks---automated-enforcement" class="level3" data-number="5.8.4">
-<h3 data-number="5.8.4" class="anchored" data-anchor-id="hooks---automated-enforcement"><span class="header-section-number">5.8.4</span> Hooks — Automated Enforcement</h3>
+<section id="hooks---automated-enforcement" class="level3" data-number="5.8.5">
+<h3 data-number="5.8.5" class="anchored" data-anchor-id="hooks---automated-enforcement"><span class="header-section-number">5.8.5</span> Hooks — Automated Enforcement</h3>
 <p>The session log reminder above is one example of a broader pattern: using <strong>hooks</strong> to enforce rules that Gemini might otherwise forget during long sessions. Rules live in context and can be compressed away. Hooks live in <code>.agents/settings.json</code> and fire every time, regardless of context state.</p>
 <p>The template includes hooks for logging, notifications, and context survival:</p>
 <table class="caption-top table">
@@ -1366,8 +1377,8 @@ Orchestrator executes the plan end-to-end --- no prompts.</code></pre>
 </tr>
 <tr class="even">
 <td>Context restoration</td>
-<td><code>SessionStart[compact|resume]</code></td>
-<td>Restores context after compaction or resume</td>
+<td><code>PreInvocation</code></td>
+<td>Restores active plan checklist and task state post-compaction or resume</td>
 </tr>
 <tr class="odd">
 <td>Context monitor</td>
@@ -1434,30 +1445,19 @@ Orchestrator executes the plan end-to-end --- no prompts.</code></pre>
 </div>
 </div>
 </section>
-<section id="context-survival-system-advanced" class="level3" data-number="5.8.5">
-<h3 data-number="5.8.5" class="anchored" data-anchor-id="context-survival-system-advanced"><span class="header-section-number">5.8.5</span> Context Survival System (Advanced)</h3>
-<p>When context compaction happens, Gemini loses working memory. The <strong>context survival system</strong> ensures you can recover seamlessly.</p>
-<section id="how-it-works" class="level4" data-number="5.8.5.1">
-<h4 data-number="5.8.5.1" class="anchored" data-anchor-id="how-it-works"><span class="header-section-number">5.8.5.1</span> How It Works</h4>
-<p>Two hooks work together to preserve and restore state:</p>
-<pre><code>Session running → context fills up → PreCompact fires
-                                           ↓
-                                    pre-compact.py saves:
-                                    • Active plan path
-                                    • Current task
-                                    • Recent decisions
-                                           ↓
-                                    Auto-compaction happens
-                                           ↓
-                                    SessionStart(compact|resume) fires
-                                           ↓
-                                    post-compact-restore.py:
-                                    • Reads saved state
-                                    • Prints context summary
-                                    • Gemini knows where it left off</code></pre>
+<section id="context-survival-system-advanced" class="level3" data-number="5.8.6">
+<h3 data-number="5.8.6" class="anchored" data-anchor-id="context-survival-system-advanced"><span class="header-section-number">5.8.6</span> Context Survival System (Advanced)</h3>
+<p>As introduced in <a href="04-context-and-memory.html#how-context-compaction-works-in-google-antigravity">Chapter 4</a>, Antigravity coordinates context compaction through an automated pipeline paired with lifecycle hooks. This ensures the agent recovers seamlessly without losing its active plan or task orientation.</p>
+<section id="the-hook-pipeline-implementation" class="level4" data-number="5.8.6.1">
+<h4 data-number="5.8.6.1" class="anchored" data-anchor-id="the-hook-pipeline-implementation"><span class="header-section-number">5.8.6.1</span> The Hook Pipeline Implementation</h4>
+<p>Two scripts located in <code>.agents/hooks/</code> execute deterministically outside the model’s context window:</p>
+<ol type="1">
+<li><p><strong>State Capture (<code>.agents/hooks/pre-compact.py</code>):</strong> Fires on the <code>PreCompact</code> event when context utilization reaches capacity (~80%–90%) or when <code>/compact</code> is called manually. It inspects <code>quality_reports/plans/</code>, extracts the active plan path and the first unchecked <code>- [ ]</code> task, snapshots recent decision entries from the session log, and serializes this state to a local session cache.</p></li>
+<li><p><strong>State Restoration (<code>.agents/hooks/post-compact-restore.py</code>):</strong> Fires on the <code>PreInvocation</code> event on the first turn following compaction or session resumption. It detects that compaction occurred, loads the cached state snapshot, and injects an ephemeral prompt message (<code>injectSteps: [{"ephemeralMessage": "..."}]</code>) re-anchoring the model to its plan checklist with zero task disorientation.</p></li>
+</ol>
 </section>
-<section id="what-gets-saved" class="level4" data-number="5.8.5.2">
-<h4 data-number="5.8.5.2" class="anchored" data-anchor-id="what-gets-saved"><span class="header-section-number">5.8.5.2</span> What Gets Saved</h4>
+<section id="what-gets-saved" class="level4" data-number="5.8.6.2">
+<h4 data-number="5.8.6.2" class="anchored" data-anchor-id="what-gets-saved"><span class="header-section-number">5.8.6.2</span> What Gets Saved</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 26%">
@@ -1495,8 +1495,8 @@ Orchestrator executes the plan end-to-end --- no prompts.</code></pre>
 </tbody>
 </table>
 </section>
-<section id="context-monitoring" class="level4" data-number="5.8.5.3">
-<h4 data-number="5.8.5.3" class="anchored" data-anchor-id="context-monitoring"><span class="header-section-number">5.8.5.3</span> Context Monitoring</h4>
+<section id="context-monitoring" class="level4" data-number="5.8.6.3">
+<h4 data-number="5.8.6.3" class="anchored" data-anchor-id="context-monitoring"><span class="header-section-number">5.8.6.3</span> Context Monitoring</h4>
 <p>The <code>context-monitor.py</code> hook tracks approximate context usage and provides progressive warnings:</p>
 <table class="caption-top table">
 <colgroup>
@@ -1532,8 +1532,8 @@ Orchestrator executes the plan end-to-end --- no prompts.</code></pre>
 <p>Use <code>/context-status</code> to check current session health at any time.</p>
 <p>Note: the monitor uses tool call count as a proxy for context usage, so warnings may appear earlier or later than actual compaction.</p>
 </section>
-<section id="recovery-after-compaction" class="level4" data-number="5.8.5.4">
-<h4 data-number="5.8.5.4" class="anchored" data-anchor-id="recovery-after-compaction"><span class="header-section-number">5.8.5.4</span> Recovery After Compaction</h4>
+<section id="recovery-after-compaction" class="level4" data-number="5.8.6.4">
+<h4 data-number="5.8.6.4" class="anchored" data-anchor-id="recovery-after-compaction"><span class="header-section-number">5.8.6.4</span> Recovery After Compaction</h4>
 <p>If compaction happens mid-task, Gemini will automatically see:</p>
 <ol type="1">
 <li><strong>Restoration message</strong> — what plan was active, what task was in progress</li>
@@ -1544,8 +1544,8 @@ Orchestrator executes the plan end-to-end --- no prompts.</code></pre>
 <p>“We just had compaction. Read <code>quality_reports/plans/2026-02-06_translate-lecture5.md</code> and continue from where we left off.”</p>
 </blockquote>
 </section>
-<section id="distil-before-compaction-compress-session-v1.9.0" class="level4" data-number="5.8.5.5">
-<h4 data-number="5.8.5.5" class="anchored" data-anchor-id="distil-before-compaction-compress-session-v1.9.0"><span class="header-section-number">5.8.5.5</span> Distil before compaction: <code>compress-session</code> (v1.9.0)</h4>
+<section id="distil-before-compaction-compress-session-v1.9.0" class="level4" data-number="5.8.6.5">
+<h4 data-number="5.8.6.5" class="anchored" data-anchor-id="distil-before-compaction-compress-session-v1.9.0"><span class="header-section-number">5.8.6.5</span> Distil before compaction: <code>compress-session</code> (v1.9.0)</h4>
 <p>Auto-compaction is <em>lossy</em> — it keeps recent turns and drops earlier ones, with no preservation of <em>what was decided</em> mid-session. For long pipelines (long debug sessions, multi-decision refactors, end-of-working-day handoffs), <code>compress-session</code> is the <strong>distil-not-truncate</strong> alternative: structured note with Active state, Decisions made, Files touched, Open questions, Next actions, and explicitly <strong>Discarded as noise</strong> (failed hypotheses that should NOT carry forward).</p>
 <p><code>compress-session</code> and <code>checkpoint</code> are companions, not substitutes:</p>
 <table class="caption-top table">
@@ -1574,7 +1574,7 @@ Orchestrator executes the plan end-to-end --- no prompts.</code></pre>
 </tr>
 <tr class="odd">
 <td><strong>Output</strong></td>
-<td><code>quality_reportscheckpoints/</code></td>
+<td><code>quality_reports/checkpoints/</code></td>
 <td><code>quality_reports/session_logs/YYYY-MM-DD_compression_&lt;slug&gt;.md</code></td>
 </tr>
 <tr class="even">
