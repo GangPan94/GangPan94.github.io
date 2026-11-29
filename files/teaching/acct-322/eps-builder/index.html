@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EPS Builder | Intermediate Accounting Chapter 19 (ASC 260)</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --content: #f1f5f9;
+      --border: #cbd5e1;
+      --primary: #1e40af;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #1e293b;
+      --muted-foreground: #475569;
+      --success: #047857;
+      --warning: #b45309;
+      --error: #dc2626;
+    }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .mag-new { color: #ec4899; }
+    .mag-ring { box-shadow: 0 0 0 2px #ec4899; }
+    .frac-bar { height: 2px; background-color: currentColor; }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(4px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .pop-in { animation: popIn 0.2s ease-out; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+
+  <!-- Header -->
+  <header class="bg-[var(--card)] border-b border-[var(--card-border)] px-4 sm:px-6 py-3.5">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2 mb-0.5">
+          <span class="bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wide">
+            Chapter 19 &bull; ASC 260
+          </span>
+          <span class="text-xs text-[var(--muted-foreground)]">Earnings Per Share</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          EPS Progressive Fraction Builder
+        </h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="resetCase()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] transition">
+          Reset
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-5 space-y-4">
+
+    <!-- STEP PROGRESSION BAR -->
+    <section class="bg-[var(--card)] rounded-xl border border-[var(--card-border)] p-3.5 space-y-2.5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2 flex-wrap">
+          <button onclick="stepStage(-1)" id="btn-prev" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] disabled:opacity-40 transition">
+            &larr; Prev
+          </button>
+          <button onclick="stepStage(1)" id="btn-next" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] disabled:opacity-40 transition">
+            <span id="btn-next-label">+ Add Next Detail</span> &rarr;
+          </button>
+          <button onclick="showFullCase()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] transition">
+            Show Full Case
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <label class="flex items-center gap-1.5 text-xs font-bold cursor-pointer select-none px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[#ec4899]/50">
+            <input type="checkbox" id="toggle-hook-mode" checked class="accent-[var(--primary)] cursor-pointer">
+            <span>Hook Mode (Hide Answer First)</span>
+          </label>
+          <button onclick="toggleEditPanel()" id="btn-edit-facts" class="px-2.5 py-1 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] transition">
+            What-If Numbers
+          </button>
+        </div>
+      </div>
+
+      <div id="step-pills" class="grid grid-cols-1 lg:grid-cols-9 gap-2.5"></div>
+    </section>
+
+    <!-- OPTIONAL WHAT-IF DRAWER (Hidden by default) -->
+    <section id="whatif-drawer" class="hidden bg-[var(--card)] rounded-xl border border-[var(--primary)] p-4 space-y-3 pop-in">
+      <div class="flex items-center justify-between border-b border-[var(--card-border)] pb-2">
+        <h2 class="text-xs font-extrabold uppercase tracking-wide text-[var(--primary)]">
+          What-If Parameter Tweaks (Optional Live Overrides)
+        </h2>
+        <button onclick="toggleEditPanel()" class="text-xs font-bold text-[var(--muted-foreground)]">Close</button>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
+        <label class="block">
+          <span class="font-semibold text-[var(--muted-foreground)] block mb-1">Net Income ($M)</span>
+          <input id="in-ni" type="number" step="1" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-mono font-bold">
+        </label>
+        <label class="block">
+          <span class="font-semibold text-[var(--muted-foreground)] block mb-1">Tax Rate (%)</span>
+          <input id="in-tax" type="number" min="0" max="50" step="1" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-mono font-bold">
+        </label>
+        <label class="block">
+          <span class="font-semibold text-[var(--muted-foreground)] block mb-1">Avg Mkt Price ($)</span>
+          <input id="in-mkt" type="number" min="1" step="0.5" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-mono font-bold">
+        </label>
+        <label class="block">
+          <span class="font-semibold text-[var(--muted-foreground)] block mb-1">Stock Div (%)</span>
+          <input id="in-div" type="number" min="0" max="100" step="5" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-mono font-bold">
+        </label>
+        <label class="block">
+          <span class="font-semibold text-[var(--muted-foreground)] block mb-1">Buyback Timing</span>
+          <select id="in-buyback-when" class="w-full px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-semibold">
+            <option value="3">Oct 1 (Post-Div)</option>
+            <option value="9">Apr 1 (Pre-Div)</option>
+          </select>
+        </label>
+        <label class="block">
+          <span class="font-semibold text-[var(--muted-foreground)] block mb-1">Warrant Strike ($)</span>
+          <input id="in-war-strike" type="number" min="5" step="0.5" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-mono font-bold">
+        </label>
+      </div>
+    </section>
+
+    <!-- 1. CASE FACTS CARD -->
+    <section class="bg-[var(--card)] rounded-xl border border-[var(--card-border)] p-4 sm:p-5 space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--card-border)] pb-2.5">
+        <p id="case-lead" class="text-sm font-semibold"></p>
+        <span id="step-badge" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[var(--content)] border border-[var(--border)] shrink-0">
+          Step 1 of 9
+        </span>
+      </div>
+
+      <div class="space-y-1.5">
+        <div id="facts-basic-heading" class="text-xs font-extrabold uppercase tracking-wide text-[var(--primary)]">
+          Part 1 &mdash; Actual Equity &amp; Earnings Events (Shapes Basic EPS)
+        </div>
+        <div id="facts-list" class="space-y-1.5 text-sm"></div>
+      </div>
+
+      <div id="facts-diluted-block" class="hidden pt-2 border-t border-dashed border-[#8b5cf6]/60 space-y-1.5">
+        <div class="text-xs font-extrabold uppercase tracking-wide text-[#7c3aed]">
+          Part 2 &mdash; Potential Common Shares (Tested for Diluted EPS Only; Basic Unchanged)
+        </div>
+        <div id="facts-diluted-list" class="space-y-1.5 text-sm"></div>
+      </div>
+
+      <!-- Hook Mode Discussion Prompt -->
+      <div id="ask-nd-box" class="hidden mt-3 p-3.5 rounded-xl border-2 border-[#ec4899] bg-[var(--content)] space-y-2.5 pop-in">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+          <div>
+            <span id="ask-nd-badge" class="text-xs font-black uppercase tracking-wide mag-new block">Class Hook &mdash; Hold the Answer!</span>
+            <span id="ask-nd-question" class="text-sm font-extrabold"></span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btn-nd-num" onclick="checkND('num')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[var(--card)] border border-[var(--border)] transition">Numerator Only</button>
+            <button id="btn-nd-den" onclick="checkND('den')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[var(--card)] border border-[var(--border)] transition">Denominator Only</button>
+            <button id="btn-nd-both" onclick="checkND('both')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[var(--card)] border border-[var(--border)] transition">Both Num &amp; Den</button>
+            <button id="btn-nd-none" onclick="checkND('none')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[var(--card)] border border-[var(--border)] transition">Neither / Excluded</button>
+            <button id="btn-show-hint" onclick="toggleHint()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] transition">Hint</button>
+            <button id="btn-reveal-answer" onclick="revealAnswer()" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] transition">Reveal Answer &rarr;</button>
+          </div>
+        </div>
+        <div id="ask-nd-hint" class="hidden text-xs px-3 py-2 rounded-lg border border-[var(--warning)] bg-[var(--card)] text-[var(--foreground)]"></div>
+        <div id="ask-nd-feedback" class="hidden text-xs font-bold px-3 py-2 rounded-lg border"></div>
+      </div>
+    </section>
+
+    <!-- 2. HERO: ANNOTATED EPS FRACTION(S) -->
+    <section class="bg-[var(--card)] rounded-xl border border-[var(--card-border)] p-4 sm:p-5 space-y-5">
+      <div id="basic-fraction-block" class="border-l-4 border-[var(--primary)] bg-[var(--content)] rounded-r-xl pl-3.5 sm:pl-4 pr-3 py-3 space-y-2">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 id="basic-heading" class="text-sm font-extrabold text-[var(--primary)] uppercase tracking-wide">
+              Basic EPS
+            </h2>
+            <span id="basic-tag" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--card)] text-[var(--primary)] border border-[var(--primary)]">
+              Actual Shares &amp; Claims
+            </span>
+          </div>
+          <span class="text-xs text-[var(--muted-foreground)]">($ and shares in millions, except per-share; click any term to inspect)</span>
+        </div>
+        <p id="basic-subtitle" class="text-xs text-[var(--muted-foreground)]">
+          Measures actual earnings per common share using only shares actually outstanding during the year (no hypothetical conversions).
+        </p>
+        <div id="basic-fraction-stage" class="overflow-x-auto py-2"></div>
+      </div>
+
+      <div id="simple-cap-note" class="rounded-xl border border-dashed border-[#8b5cf6] bg-[var(--content)] px-3.5 py-2 text-xs text-[var(--foreground)] flex items-center justify-between gap-2 flex-wrap">
+        <span><strong>Simple Capital Structure (Steps 1&ndash;5):</strong> No dilutive potential common shares yet &mdash; only <strong>Basic EPS</strong> is reported.</span>
+        <span class="font-bold text-[#8b5cf6]">Diluted EPS begins at Step 6 &rarr;</span>
+      </div>
+
+      <div id="diluted-fraction-block" class="hidden border-l-4 border-[#8b5cf6] bg-[var(--content)] rounded-r-xl pl-3.5 sm:pl-4 pr-3 py-3 space-y-2.5 pop-in">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 class="text-sm font-extrabold text-[#8b5cf6] uppercase tracking-wide">
+              Diluted EPS
+            </h2>
+            <span id="diluted-tag" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--card)] border border-[#8b5cf6] text-[#8b5cf6]">
+              Hypothetical &ldquo;What-If&rdquo; (Complex Capital Structure)
+            </span>
+          </div>
+          <span class="text-xs text-[var(--muted-foreground)]">Assumes dilutive options/convertibles entered on Jan. 1 (or issue date)</span>
+        </div>
+        <div id="diluted-bridge" class="flex flex-wrap items-center gap-1.5 text-xs bg-[var(--card)] border border-[#8b5cf6]/50 rounded-lg px-3 py-1.5"></div>
+        <div id="diluted-fraction-stage" class="overflow-x-auto py-2"></div>
+      </div>
+
+      <div id="term-explainer" class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-3.5 space-y-0.5 text-xs">
+        <div id="explainer-title" class="font-extrabold text-[var(--primary)]"></div>
+        <p id="explainer-body" class="text-[var(--foreground)] leading-relaxed"></p>
+      </div>
+    </section>
+
+    <!-- 3. COMPACT INCREMENTAL TEST & RECONCILIATION -->
+    <section id="incremental-card" class="hidden bg-[var(--card)] rounded-xl border border-[var(--card-border)] p-4 sm:p-5 space-y-3 pop-in">
+      <div class="flex items-center justify-between flex-wrap gap-2 border-b border-[var(--card-border)] pb-2">
+        <div>
+          <h3 class="text-sm font-extrabold">Incremental EPS &amp; Antidilution Check</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Ranked lowest Incremental EPS first. Any security whose incremental effect exceeds running EPS is excluded.
+          </p>
+        </div>
+        <button onclick="toggleReconciliation()" id="btn-toggle-recon" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+          Show Disclosure Reconciliation
+        </button>
+      </div>
+
+      <div id="incremental-chips" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+
+      <div id="recon-drawer" class="hidden pt-3 border-t border-[var(--card-border)] space-y-2 pop-in">
+        <div class="text-xs font-bold text-[var(--primary)] uppercase tracking-wide">
+          ASC 260 Disclosure Note: Earnings Per Share Reconciliation ($ in millions)
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse font-mono tabular-nums">
+            <thead>
+              <tr class="border-b-2 border-[var(--foreground)] bg-[var(--content)]">
+                <th class="py-2 px-3 text-left font-sans">Component</th>
+                <th class="py-2 px-3 text-right font-sans">Income (Numerator)</th>
+                <th class="py-2 px-3 text-right font-sans">Shares (Denominator)</th>
+                <th class="py-2 px-3 text-right font-sans">Per Share</th>
+              </tr>
+            </thead>
+            <tbody id="recon-tbody" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+        <p id="recon-footnote" class="hidden text-xs text-[var(--error)] bg-[var(--content)] border border-[var(--error)] rounded-lg px-3 py-2"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[var(--card-border)] py-3.5 px-4 text-xs text-[var(--muted-foreground)]">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div>&copy; 2026 Gang (Ernest) Pan. All rights reserved.</div>
+      <div>Intermediate Accounting Chapter 19 (ASC 260)</div>
+    </div>
+  </footer>
+
+  <script>
+    const STAGES = [
+      { id: 1, short: 'Baseline' },
+      { id: 2, short: '+ Share Sale' },
+      { id: 3, short: '+ Stock Div' },
+      { id: 4, short: '+ Buyback' },
+      { id: 5, short: '+ Pref Div' },
+      { id: 6, short: '+ Options' },
+      { id: 7, short: '+ Conv Bonds' },
+      { id: 8, short: '+ Conv Pref' },
+      { id: 9, short: '+ Warrants' }
+    ];
+
+    const HINTS = {
+      1: 'Basic EPS formula = (Net Income − Preferred Dividends) ÷ Weighted-Average Common Shares Outstanding. Check which numbers above belong on top and bottom.',
+      2: 'Common shares sold mid-year are time-weighted by months outstanding divided by 12. Net income does not change.',
+      3: 'A stock dividend increases total shares retroactively to Jan. 1 — and adjusts shares issued or bought back BEFORE the dividend date.',
+      4: 'Treasury stock buybacks reduce weighted-average common shares for the months remaining in the year.',
+      5: 'Cumulative preferred dividends belong to preferred stockholders first, so subtract one year of preferred dividends from Net Income.',
+      6: 'Treasury Stock Method (TSM): if options are in-the-money (strike < market), assume exercise proceeds buy back shares at the average market price.',
+      7: 'If-Converted Method: assume conversion at Jan. 1. Add after-tax bond interest back to Numerator and add conversion shares to Denominator — ONLY if incremental EPS < running EPS.',
+      8: 'Test Convertible Preferred incrementally (avoided dividend / conversion shares) and rank lowest incremental EPS first — a cheaper security can push bonds past the antidilution cutoff!',
+      9: 'Check TSM on warrants: when strike exceeds market price, hypothetical buyback shares exceed issued shares (antidilutive), so exclude them.'
+    };
+
+    const SOVRAN_CASE = {
+      name: 'Sovran Financial Corporation',
+      ni: 154, tax: 25, mkt: 25,
+      jan1: 60, issueSh: 12, issueMo: 10, stockDiv: 10, buybackSh: 8, buybackMo: 3,
+      prefSh: 5, prefPar: 10, prefRate: 8, prefConvSh: 3,
+      optSh: 15, optStrike: 20,
+      bondFace: 300, bondRate: 8, bondSh: 12,
+      warSh: 4, warStrike: 32.5
+    };
+
+    const state = {
+      stage: 1,
+      hookMode: true, revealed: false, hintVisible: false,
+      showRecon: false, selectedTermNote: null,
+      ni: 154, tax: 25, mkt: 25,
+      jan1: 60, issueSh: 12, issueMo: 10, stockDiv: 10, buybackSh: 8, buybackMo: 3,
+      prefSh: 5, prefPar: 10, prefRate: 8, prefConvSh: 3,
+      optSh: 15, optStrike: 20,
+      bondFace: 300, bondRate: 8, bondSh: 12,
+      warSh: 4, warStrike: 32.5
+    };
+
+    function fmtNum(v) {
+      const r = Math.round(v * 100) / 100;
+      return Math.abs(r - Math.round(r)) < 0.001 ? String(Math.round(r)) : r.toFixed(2);
+    }
+
+    function fmtEPS(v) {
+      if (!isFinite(v)) return '—';
+      return v < 0 ? `($${Math.abs(v).toFixed(2)})` : `$${v.toFixed(2)}`;
+    }
+
+    function computeModel(s, stageOverride) {
+      const st = stageOverride || s.stage;
+      const divMult = 1 + s.stockDiv / 100;
+      const hasIssue = st >= 2;
+      const hasDiv = st >= 3 && s.stockDiv > 0;
+      const hasBuyback = st >= 4;
+      const hasPref = st >= 5;
+      const hasOptions = st >= 6;
+      const hasBonds = st >= 7;
+      const hasConvPref = st >= 8;
+      const hasWarrants = st >= 9;
+
+      const mJan = hasDiv ? divMult : 1;
+      const wJan = s.jan1 * mJan;
+      const issuePre = s.issueMo >= 7;
+      const mIssue = (hasDiv && issuePre) ? divMult : 1;
+      const wIssue = hasIssue ? s.issueSh * (s.issueMo / 12) * mIssue : 0;
+      const buyPre = s.buybackMo >= 7;
+      const mBuy = (hasDiv && buyPre) ? divMult : 1;
+      const wBuy = hasBuyback ? s.buybackSh * (s.buybackMo / 12) * mBuy : 0;
+
+      const basicDen = wJan + wIssue - wBuy;
+      const prefDiv = hasPref ? s.prefSh * s.prefPar * (s.prefRate / 100) : 0;
+      const basicNum = s.ni - prefDiv;
+      const basicEps = basicDen > 0 ? basicNum / basicDen : NaN;
+
+      const optProceeds = s.optSh * s.optStrike;
+      const optBuyback = s.mkt > 0 ? optProceeds / s.mkt : Infinity;
+      const optNet = s.optSh - optBuyback;
+      const optDilutive = hasOptions && basicNum > 0 && s.optStrike < s.mkt;
+
+      const pretaxInt = s.bondFace * (s.bondRate / 100);
+      const afterTaxInt = pretaxInt * (1 - s.tax / 100);
+      const bondIncr = afterTaxInt / s.bondSh;
+      const prefIncr = prefDiv / s.prefConvSh;
+
+      const warProceeds = s.warSh * s.warStrike;
+      const warBuyback = s.mkt > 0 ? warProceeds / s.mkt : Infinity;
+      const warNet = s.warSh - warBuyback;
+      const warDilutive = hasWarrants && basicNum > 0 && s.warStrike < s.mkt;
+
+      let runNum = basicNum;
+      let runDen = basicDen;
+      const rankedTests = [];
+
+      if (hasOptions) {
+        const inc = optDilutive;
+        if (inc) runDen += optNet;
+        rankedTests.push({
+          key: 'options', title: 'Stock Options (TSM)',
+          dNum: 0, dDen: optNet, incEps: optDilutive ? 0 : Infinity,
+          included: inc, runningEps: runNum / runDen,
+          note: basicNum <= 0
+            ? 'Loss / non-positive numerator: potential shares are antidilutive'
+            : (optDilutive
+                ? `${s.optSh}M x $${s.optStrike} / $${s.mkt} = ${fmtNum(optBuyback)}M repurchased -> +${fmtNum(optNet)}M shares`
+                : `Strike ($${s.optStrike}) >= Market ($${s.mkt}) -> Antidilutive`)
+        });
+      }
+
+      if (hasWarrants) {
+        const inc = warDilutive;
+        if (inc) runDen += warNet;
+        rankedTests.push({
+          key: 'warrants', title: 'Stock Warrants (TSM)',
+          dNum: 0, dDen: warNet, incEps: warDilutive ? 0 : Infinity,
+          included: inc, runningEps: runNum / runDen,
+          note: basicNum <= 0
+            ? 'Loss / non-positive numerator: potential shares are antidilutive'
+            : (warDilutive
+                ? `${s.warSh}M x $${s.warStrike} / $${s.mkt} = ${fmtNum(warBuyback)}M repurchased -> +${fmtNum(warNet)}M shares`
+                : `${s.warSh}M x $${s.warStrike} / $${s.mkt} = ${fmtNum(warBuyback)}M repurchased > ${s.warSh}M issued -> Excluded`)
+        });
+      }
+
+      const convs = [];
+      if (hasConvPref) {
+        convs.push({
+          key: 'convPref', title: 'Convertible Preferred',
+          dNum: prefDiv, dDen: s.prefConvSh, incEps: prefIncr,
+          note: `$${fmtNum(prefDiv)}M avoided div / ${s.prefConvSh}M shares = ${fmtEPS(prefIncr)} per incremental share`
+        });
+      }
+      if (hasBonds) {
+        convs.push({
+          key: 'bonds', title: 'Convertible Bonds',
+          dNum: afterTaxInt, dDen: s.bondSh, incEps: bondIncr,
+          note: `$${fmtNum(afterTaxInt)}M after-tax interest / ${s.bondSh}M shares = ${fmtEPS(bondIncr)} per incremental share`
+        });
+      }
+      convs.sort((a, b) => a.incEps - b.incEps);
+
+      convs.forEach(c => {
+        const runningBefore = runNum / runDen;
+        const inc = basicNum > 0 && c.incEps < runningBefore - 1e-9;
+        const epsIf = (runNum + c.dNum) / (runDen + c.dDen);
+        if (inc) { runNum += c.dNum; runDen += c.dDen; }
+        rankedTests.push({
+          ...c, included: inc, runningBefore,
+          runningEps: inc ? runNum / runDen : runningBefore, epsIfIncluded: epsIf
+        });
+      });
+
+      return {
+        st, divMult, hasIssue, hasDiv, hasBuyback, hasPref, hasOptions, hasBonds, hasConvPref, hasWarrants,
+        issuePre, buyPre, wJan, wIssue, wBuy,
+        prefDiv, basicNum, basicDen, basicEps,
+        optProceeds, optBuyback, optNet, optDilutive,
+        pretaxInt, afterTaxInt, bondIncr, prefIncr,
+        warProceeds, warBuyback, warNet, warDilutive,
+        rankedTests,
+        bondTest: rankedTests.find(x => x.key === 'bonds'),
+        prefTest: rankedTests.find(x => x.key === 'convPref'),
+        dilutedNum: runNum, dilutedDen: runDen,
+        dilutedEps: runDen > 0 ? runNum / runDen : NaN
+      };
+    }
+
+    function expectedNDForStage(st, s) {
+      const mAfter = computeModel(s, st);
+      if (st === 1) return { ans: 'both', label: 'Basic EPS Baseline sets initial Net Income (numerator) and Shares (denominator).' };
+      if (st <= 4) return { ans: 'den', label: 'Basic EPS Denominator Only: share issuances, stock dividends, and buybacks adjust weighted common shares.' };
+      if (st === 5) return { ans: 'num', label: 'Basic EPS Numerator Only: preferred dividends are subtracted from Net Income.' };
+      if (st === 6) return mAfter.optDilutive
+        ? { ans: 'den', label: 'Basic EPS Unchanged! Diluted EPS Denominator Only: options add net shares via the Treasury Stock Method.' }
+        : { ans: 'none', label: 'Basic EPS Unchanged! Excluded from Diluted EPS: options are out-of-the-money (antidilutive).' };
+      if (st === 7) return mAfter.bondTest && mAfter.bondTest.included
+        ? { ans: 'both', label: 'Basic EPS Unchanged! Both Diluted EPS Numerator & Denominator adjust: saves after-tax interest (+Num) and adds converted shares (+Den).' }
+        : { ans: 'none', label: 'Basic EPS Unchanged! Excluded from Diluted EPS: bond incremental EPS exceeds running EPS.' };
+      if (st === 8) return { ans: 'both', label: 'Basic EPS Unchanged! Both Diluted EPS Numerator & Denominator adjust: preferred dividend deduction is avoided (+Num) and converted shares are added (+Den).' };
+      if (st === 9) return mAfter.warDilutive
+        ? { ans: 'den', label: 'Basic EPS Unchanged! Diluted EPS Denominator Only: in-the-money warrants add net shares via Treasury Stock Method.' }
+        : { ans: 'none', label: 'Basic EPS Unchanged! Excluded from Diluted EPS (Antidilutive): strike exceeds average market price, so buyback > issued.' };
+      return { ans: 'none', label: '' };
+    }
+
+    function resetHookPromptUi() {
+      ['num', 'den', 'both', 'none'].forEach(k => {
+        const b = document.getElementById(`btn-nd-${k}`);
+        if (b) {
+          b.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[var(--card)] border border-[var(--border)] transition';
+        }
+      });
+      const fb = document.getElementById('ask-nd-feedback');
+      if (fb) fb.classList.add('hidden');
+    }
+
+    function resetCase() {
+      const p = SOVRAN_CASE;
+      Object.assign(state, {
+        ni: p.ni, tax: p.tax, mkt: p.mkt,
+        jan1: p.jan1, issueSh: p.issueSh, issueMo: p.issueMo, stockDiv: p.stockDiv,
+        buybackSh: p.buybackSh, buybackMo: p.buybackMo,
+        prefSh: p.prefSh, prefPar: p.prefPar, prefRate: p.prefRate, prefConvSh: p.prefConvSh,
+        optSh: p.optSh, optStrike: p.optStrike,
+        bondFace: p.bondFace, bondRate: p.bondRate, bondSh: p.bondSh,
+        warSh: p.warSh, warStrike: p.warStrike,
+        stage: 1,
+        revealed: !state.hookMode,
+        hintVisible: false,
+        selectedTermNote: null
+      });
+      resetHookPromptUi();
+      syncWhatIfInputs();
+      renderAll();
+    }
+
+    function setStage(target) {
+      const clamped = Math.max(1, Math.min(9, target));
+      const advancing = clamped > state.stage;
+      state.stage = clamped;
+      state.revealed = advancing ? !state.hookMode : true;
+      state.hintVisible = false;
+      state.selectedTermNote = null;
+      resetHookPromptUi();
+      renderAll();
+    }
+
+    function showFullCase() {
+      state.stage = 9;
+      state.revealed = true;
+      state.hintVisible = false;
+      state.selectedTermNote = null;
+      resetHookPromptUi();
+      renderAll();
+    }
+
+    function stepStage(d) { setStage(state.stage + d); }
+
+    function checkND(choice) {
+      if (state.revealed) return;
+      const exp = expectedNDForStage(state.stage, state);
+      ['num', 'den', 'both', 'none'].forEach(k => {
+        const b = document.getElementById(`btn-nd-${k}`);
+        if (b) b.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[var(--card)] border border-[var(--border)] transition';
+      });
+      const ok = choice === exp.ans;
+      const picked = document.getElementById(`btn-nd-${choice}`);
+      if (picked) {
+        picked.className = ok
+          ? 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[var(--card)] border-2 border-[var(--success)] text-[var(--success)] transition'
+          : 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[var(--card)] border-2 border-[var(--error)] text-[var(--error)] transition';
+      }
+      const fb = document.getElementById('ask-nd-feedback');
+      fb.classList.remove('hidden');
+      fb.className = ok
+        ? 'text-xs font-bold px-3 py-2 rounded-lg border border-[var(--success)] bg-[var(--card)] text-[var(--success)]'
+        : 'text-xs font-bold px-3 py-2 rounded-lg border border-[var(--error)] bg-[var(--card)] text-[var(--error)]';
+      fb.textContent = ok
+        ? `Correct! ${exp.label}`
+        : 'Not quite — check whether Net Income/Preferred Dividends (Numerator), Shares (Denominator), or Both adjust.';
+    }
+
+    function toggleHint() {
+      state.hintVisible = !state.hintVisible;
+      renderAskBox();
+    }
+
+    function revealAnswer() {
+      state.revealed = true;
+      state.hintVisible = false;
+      state.selectedTermNote = null;
+      resetHookPromptUi();
+      renderAll();
+    }
+
+    function renderAskBox() {
+      const box = document.getElementById('ask-nd-box');
+      const fb = document.getElementById('ask-nd-feedback');
+      const hintBox = document.getElementById('ask-nd-hint');
+      const btnHint = document.getElementById('btn-show-hint');
+      if (state.revealed) {
+        box.classList.add('hidden');
+        fb.classList.add('hidden');
+        hintBox.classList.add('hidden');
+        return;
+      }
+      const facts = getFactsList(state, state.stage);
+      const newest = facts[facts.length - 1];
+      const showChoices = state.stage > 1;
+      ['btn-nd-num', 'btn-nd-den', 'btn-nd-both', 'btn-nd-none'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', !showChoices);
+      });
+      const badgeEl = document.getElementById('ask-nd-badge');
+      badgeEl.textContent = state.stage <= 5
+        ? 'Class Hook · Part 1: Basic EPS (Actual Equity & Claims)'
+        : 'Class Hook · Part 2: Diluted EPS Only (Basic Stays Unchanged!)';
+      document.getElementById('ask-nd-question').textContent = state.stage === 1
+        ? `Step 1 Hook — Before computing: what is the Basic EPS formula using $${state.ni}M Net Income and ${state.jan1}M common shares?`
+        : (state.stage <= 5
+            ? `Basic EPS Detail — "${newest.date}: ${newest.text}" — Which part of Basic EPS adjusts?`
+            : `Potential Security — "${newest.date}: ${newest.text}" — Basic EPS is locked; which part of DILUTED EPS adjusts?`);
+      document.getElementById('btn-reveal-answer').innerHTML = 'Reveal Answer &rarr;';
+      if (state.hintVisible) {
+        hintBox.textContent = `Hint: ${HINTS[state.stage] || ''}`;
+        hintBox.classList.remove('hidden');
+        btnHint.textContent = 'Hide Hint';
+      } else {
+        hintBox.classList.add('hidden');
+        btnHint.textContent = 'Hint';
+      }
+      box.classList.remove('hidden');
+    }
+
+    function getFactsList(s, st) {
+      const list = [{ step: 1, date: 'Jan. 1', text: `${s.jan1} million common shares were outstanding` }];
+      if (st >= 2) list.push({ step: 2, date: s.issueMo === 10 ? 'Mar. 1' : `${13 - s.issueMo}/1`, text: `${s.issueSh} million new shares were sold` });
+      if (st >= 3) list.push({ step: 3, date: 'June 17', text: `A ${s.stockDiv}% stock dividend was distributed` });
+      if (st >= 4) list.push({ step: 4, date: s.buybackMo === 3 ? 'Oct. 1' : 'Apr. 1', text: `${s.buybackSh} million shares were reacquired as treasury stock` });
+      if (st >= 5) {
+        const convNote = st >= 8 ? ` (Convertible into ${s.prefConvSh}M common shares)` : ' (Nonconvertible)';
+        list.push({ step: st >= 8 ? 8 : 5, date: 'Preferred Stock', text: `${s.prefSh} million shares, ${s.prefRate}%, $${s.prefPar} par${convNote}` });
+      }
+      if (st >= 6) list.push({ step: 6, date: 'Stock Options', text: `${s.optSh} million options exercisable at $${s.optStrike}/share (Avg. market price = $${s.mkt})` });
+      if (st >= 7) list.push({ step: 7, date: 'Convertible Bonds', text: `${s.bondRate}%, $${s.bondFace}M face amount, convertible into ${s.bondSh} million common shares` });
+      if (st >= 9) {
+        list.push({ step: 9, date: 'Stock Warrants', text: `Warrants for ${s.warSh} million shares exercisable at $${s.warStrike.toFixed(2)}/share` });
+      }
+      return list;
+    }
+
+    function termHtml({ topLabel = '', math = '', bottomLabel = '', isNew = false, strike = false, noteKey = '' }) {
+      const hl = isNew ? 'mag-new mag-ring rounded-lg px-1.5 py-0.5' : 'px-1';
+      const clickAttr = noteKey ? `onclick="selectNote('${noteKey}')" title="Click to inspect calculation"` : '';
+      const cursor = noteKey ? 'cursor-pointer hover:bg-[var(--content)] rounded-lg' : '';
+      const strikeCls = strike ? 'line-through decoration-2 text-[var(--error)] opacity-75' : '';
+      return `
+        <div ${clickAttr} class="inline-flex flex-col items-center text-center ${cursor} ${hl} transition">
+          ${topLabel ? `<span class="text-xs font-semibold ${isNew ? 'mag-new' : 'text-[var(--muted-foreground)]'} whitespace-nowrap mb-0.5">${topLabel}</span>` : ''}
+          <span class="font-mono text-sm sm:text-base font-bold whitespace-nowrap ${strikeCls}">${math}</span>
+          ${bottomLabel ? `<span class="text-xs font-semibold ${isNew ? 'mag-new' : 'text-[var(--muted-foreground)]'} whitespace-nowrap mt-0.5">${bottomLabel}</span>` : ''}
+        </div>
+      `;
+    }
+
+    function opHtml(sym, isNew = false) {
+      return `<span class="font-mono text-base font-extrabold px-0.5 ${isNew ? 'mag-new' : 'text-[var(--muted-foreground)]'}">${sym}</span>`;
+    }
+
+    function buildFractionHtml(numHtml, denHtml, sumNumStr, sumDenStr, epsStr) {
+      return `
+        <div class="inline-flex items-center gap-3 min-w-max">
+          <div class="inline-grid" style="grid-template-rows: auto 2px auto;">
+            <div class="flex items-end justify-center gap-1.5 pb-1.5">${numHtml}</div>
+            <div class="frac-bar w-full"></div>
+            <div class="flex items-start justify-center gap-1.5 pt-1.5">${denHtml}</div>
+          </div>
+          <span class="font-mono text-lg font-extrabold text-[var(--muted-foreground)]">=</span>
+          <div class="inline-grid" style="grid-template-rows: auto 2px auto;">
+            <div class="font-mono text-base sm:text-lg font-extrabold text-center px-2 pb-1">${sumNumStr}</div>
+            <div class="frac-bar w-full"></div>
+            <div class="font-mono text-base sm:text-lg font-extrabold text-center px-2 pt-1">${sumDenStr}</div>
+          </div>
+          <span class="font-mono text-lg font-extrabold text-[var(--muted-foreground)]">=</span>
+          <span class="font-mono text-xl sm:text-2xl font-black text-[var(--primary)] bg-[var(--content)] border-2 border-[var(--primary)] px-3 py-1 rounded-xl tabular-nums">${epsStr}</span>
+        </div>
+      `;
+    }
+
+    function selectNote(key) {
+      state.selectedTermNote = key;
+      renderExplainer(computeModel(state));
+    }
+
+    function renderExplainer(m) {
+      const k = state.selectedTermNote || `step${m.st}`;
+      const titleEl = document.getElementById('explainer-title');
+      const bodyEl = document.getElementById('explainer-body');
+
+      const map = {
+        ni: ['Net Income (Numerator Base)', `Reported 2024 Net Income is $${state.ni}M (tax rate ${state.tax}%).`],
+        pref: ['Preferred Dividends (Numerator Deduction)', `${state.prefRate}% x $${state.prefPar} par x ${state.prefSh}M shares = $${fmtNum(m.prefDiv)}M subtracted from Net Income to get Earnings Available to Common ($${fmtNum(m.basicNum)}M).`],
+        jan1: ['Beginning Common Shares', `${state.jan1}M shares outstanding all 12/12 of the year${m.hasDiv ? `, restated retroactively by x${m.divMult.toFixed(2)} for the ${state.stockDiv}% stock dividend = ${fmtNum(m.wJan)}M.` : '.'}`],
+        issue: ['Newly Sold Common Shares (Time-Weighted)', `${state.issueSh}M shares sold supply capital for ${state.issueMo}/12 of the year${m.hasDiv && m.issuePre ? `, plus retroactive x${m.divMult.toFixed(2)} stock dividend` : ''} = +${fmtNum(m.wIssue)}M weighted shares.`],
+        buyback: ['Treasury Stock Repurchase (Time-Weighted)', `${state.buybackSh}M shares were NOT outstanding for ${state.buybackMo}/12 of the year (-${fmtNum(m.wBuy)}M). ${m.hasDiv ? (m.buyPre ? `Because buyback occurred BEFORE June 17, x${m.divMult.toFixed(2)} applies.` : `Because buyback occurred AFTER June 17, NO x${m.divMult.toFixed(2)} adjustment applies.`) : ''}`],
+        options: ['Stock Options — Treasury Stock Method', m.optDilutive
+          ? `Assumed exercise of ${state.optSh}M options at $${state.optStrike} generates $${fmtNum(m.optProceeds)}M cash, buying back ${fmtNum(m.optBuyback)}M shares at $${state.mkt} avg market price -> +${fmtNum(m.optNet)}M net shares added to denominator (Incremental EPS = $0.00).`
+          : `Strike price ($${state.optStrike}) >= Avg market price ($${state.mkt}): options are antidilutive and excluded.`],
+        bonds: ['Convertible Bonds — If-Converted Method', m.bondTest && m.bondTest.included
+          ? `Pretending conversion on Jan. 1 avoids ${state.bondRate}% x $${state.bondFace}M = $${fmtNum(m.pretaxInt)}M interest, less the ${state.tax}% tax deduction = +$${fmtNum(m.afterTaxInt)}M to numerator and +${state.bondSh}M shares to denominator (Incremental EPS = ${fmtEPS(m.bondIncr)}).`
+          : `Convertible Bonds incremental EPS (${fmtEPS(m.bondIncr)}) exceeds running EPS (${m.bondTest ? fmtEPS(m.bondTest.runningBefore) : ''}) -> Antidilutive in combination and EXCLUDED.`],
+        convPref: ['Convertible Preferred Stock — If-Converted Method', `If converted into ${state.prefConvSh}M common shares, the -$${fmtNum(m.prefDiv)}M preferred dividend deduction is AVOIDED in the numerator and +${state.prefConvSh}M shares are added to the denominator (Incremental EPS = ${fmtEPS(m.prefIncr)}).`],
+        warrants: ['Stock Warrants — Antidilution Test', m.warDilutive
+          ? `Warrants are in the money ($${state.warStrike} < $${state.mkt}), adding +${fmtNum(m.warNet)}M net shares.`
+          : `Assumed exercise ($${state.warStrike} x ${state.warSh}M = $${fmtNum(m.warProceeds)}M) would repurchase ${fmtNum(m.warBuyback)}M shares at $${state.mkt} > ${state.warSh}M issued (-${fmtNum(Math.abs(m.warNet))}M net). Antidilutive -> IGNORED.`]
+      };
+      const stepDefaults = { step1: 'ni', step2: 'issue', step3: 'jan1', step4: 'buyback', step5: 'pref', step6: 'options', step7: 'bonds', step8: 'convPref', step9: 'warrants' };
+      const [t, b] = map[map[k] ? k : (stepDefaults[k] || 'ni')];
+      titleEl.textContent = t;
+      bodyEl.textContent = b;
+    }
+
+    function renderAll(passMode) {
+      let priorSnap = null;
+      if (!passMode && !state.revealed && state.stage >= 2) {
+        const realStage = state.stage;
+        state.stage = realStage - 1;
+        state.revealed = true;
+        try {
+          renderAll('baseline');
+          priorSnap = {
+            priorStage: realStage - 1,
+            basicHeading: document.getElementById('basic-heading').textContent,
+            basicTagText: document.getElementById('basic-tag').textContent,
+            basicTagClass: document.getElementById('basic-tag').className,
+            basicSubtitle: document.getElementById('basic-subtitle').textContent,
+            simpleNoteHidden: document.getElementById('simple-cap-note').classList.contains('hidden'),
+            basicHtml: document.getElementById('basic-fraction-stage').innerHTML.replace(/\bmag-new\b/g, ''),
+            dilHidden: document.getElementById('diluted-fraction-block').classList.contains('hidden'),
+            dilTagText: document.getElementById('diluted-tag').textContent,
+            dilTagClass: document.getElementById('diluted-tag').className,
+            dilBridgeHtml: document.getElementById('diluted-bridge').innerHTML,
+            dilHtml: document.getElementById('diluted-fraction-stage').innerHTML.replace(/\bmag-new\b/g, ''),
+            incHidden: document.getElementById('incremental-card').classList.contains('hidden'),
+            incChipsHtml: document.getElementById('incremental-chips').innerHTML,
+            reconBodyHtml: document.getElementById('recon-tbody').innerHTML,
+            reconFootHidden: document.getElementById('recon-footnote').classList.contains('hidden'),
+            reconFootText: document.getElementById('recon-footnote').textContent
+          };
+        } finally {
+          state.stage = realStage;
+          state.revealed = false;
+        }
+      }
+      const m = computeModel(state);
+      renderAskBox();
+
+      const pills = document.getElementById('step-pills');
+      pills.innerHTML = '';
+
+      const makePhaseBox = (spanCls, accentCls, titleHtml, subStages) => {
+        const wrap = document.createElement('div');
+        wrap.className = `${spanCls} rounded-xl border p-2 space-y-1.5 bg-[var(--content)] ${accentCls}`;
+        const hdr = document.createElement('div');
+        hdr.className = 'text-xs font-extrabold uppercase tracking-wide flex items-center justify-between gap-2';
+        hdr.innerHTML = titleHtml;
+        wrap.appendChild(hdr);
+        const grid = document.createElement('div');
+        grid.className = `grid gap-1.5 ${subStages.length === 5 ? 'grid-cols-2 sm:grid-cols-5' : 'grid-cols-2 sm:grid-cols-4'}`;
+        subStages.forEach(st => {
+          const active = state.stage === st.id;
+          const past = st.id < state.stage;
+          const isDil = st.id >= 6;
+          const b = document.createElement('button');
+          b.onclick = () => setStage(st.id);
+          b.className = active
+            ? (isDil
+                ? 'px-2 py-1.5 rounded-lg border-2 border-[#8b5cf6] bg-[#7c3aed] text-white text-left transition'
+                : 'px-2 py-1.5 rounded-lg border-2 border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] text-left transition')
+            : past
+              ? (isDil
+                  ? 'px-2 py-1.5 rounded-lg border border-[#8b5cf6] bg-[var(--card)] text-[var(--foreground)] text-left transition'
+                  : 'px-2 py-1.5 rounded-lg border border-[var(--primary)] bg-[var(--card)] text-[var(--foreground)] text-left transition')
+              : 'px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] text-left transition';
+          b.innerHTML = `<div class="text-xs font-bold truncate">${st.id}. ${st.short}</div>`;
+          grid.appendChild(b);
+        });
+        wrap.appendChild(grid);
+        return wrap;
+      };
+
+      pills.appendChild(makePhaseBox(
+        'lg:col-span-5',
+        'border-[var(--primary)] text-[var(--primary)]',
+        '<span>Part 1 &middot; Basic EPS <span class="font-normal text-[var(--muted-foreground)]">(Actuals, Steps 1&ndash;5)</span></span>',
+        STAGES.slice(0, 5)
+      ));
+      pills.appendChild(makePhaseBox(
+        'lg:col-span-4',
+        'border-[#8b5cf6] text-[#8b5cf6]',
+        '<span>Part 2 &middot; Diluted EPS <span class="font-normal text-[var(--muted-foreground)]">(What-If, Steps 6&ndash;9)</span></span>',
+        STAGES.slice(5)
+      ));
+
+      document.getElementById('btn-prev').disabled = state.stage <= 1;
+      document.getElementById('btn-next').disabled = state.stage >= 9;
+      document.getElementById('btn-next-label').textContent = state.stage < 9
+        ? `+ Add Step ${state.stage + 1}: ${STAGES[state.stage].short.replace('+ ', '')}`
+        : 'Final Step Reached';
+      document.getElementById('step-badge').textContent = `Step ${state.stage} of 9 · ${state.stage <= 5 ? 'Basic EPS' : 'Diluted EPS'}`;
+
+      document.getElementById('case-lead').innerHTML =
+        `<strong>${SOVRAN_CASE.name}</strong> reported net income of <strong>$${state.ni} million</strong> (tax rate ${state.tax}%). Capital structure:`;
+      const allFacts = getFactsList(state, state.stage);
+      const basicFacts = allFacts.filter(item => item.step <= 5);
+      const dilFacts = allFacts.filter(item => item.step >= 6);
+
+      const renderFactRow = (container, item) => {
+        const isNewest = item.step === state.stage;
+        const row = document.createElement('div');
+        row.className = `flex items-baseline gap-3 px-3 py-1.5 rounded-lg border ${isNewest ? 'border-[#ec4899] bg-[var(--content)] font-bold pop-in' : 'border-transparent'}`;
+        row.innerHTML = `
+          <span class="w-32 shrink-0 text-xs font-bold uppercase tracking-wide ${isNewest ? 'mag-new' : 'text-[var(--muted-foreground)]'}">${item.date}</span>
+          <span class="flex-grow">${item.text}</span>
+          ${isNewest ? '<span class="text-xs font-extrabold uppercase px-2 py-0.5 rounded bg-[#ec4899] text-white shrink-0">Added</span>' : ''}
+        `;
+        container.appendChild(row);
+      };
+
+      const factsEl = document.getElementById('facts-list');
+      factsEl.innerHTML = '';
+      basicFacts.forEach(item => renderFactRow(factsEl, item));
+
+      const dilFactsWrap = document.getElementById('facts-diluted-block');
+      const dilFactsEl = document.getElementById('facts-diluted-list');
+      dilFactsEl.innerHTML = '';
+      if (dilFacts.length > 0) {
+        dilFactsWrap.classList.remove('hidden');
+        dilFacts.forEach(item => renderFactRow(dilFactsEl, item));
+      } else {
+        dilFactsWrap.classList.add('hidden');
+      }
+
+      document.getElementById('basic-heading').textContent = m.hasOptions ? 'Basic EPS (Locked)' : 'Basic EPS';
+      document.getElementById('basic-tag').textContent = m.hasOptions
+        ? 'Locked Baseline — Potential Shares Excluded'
+        : 'Actual Shares & Claims';
+      document.getElementById('basic-tag').className = m.hasOptions
+        ? 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--card)] text-[var(--success)] border border-[var(--success)]'
+        : 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--card)] text-[var(--primary)] border border-[var(--primary)]';
+      document.getElementById('basic-subtitle').textContent = m.hasOptions
+        ? `Locked at ${fmtEPS(m.basicEps)} ($${fmtNum(m.basicNum)}M / ${fmtNum(m.basicDen)}M). Options, convertible bonds, convertible preferred, and warrants NEVER change Basic EPS.`
+        : 'Measures actual earnings per common share using only shares actually outstanding during the year (no hypothetical conversions).';
+      document.getElementById('simple-cap-note').classList.toggle('hidden', m.hasOptions);
+      let bNum = termHtml({ topLabel: 'Net income', math: `$${state.ni}`, isNew: state.stage === 1, noteKey: 'ni' });
+      if (m.hasPref) {
+        bNum += opHtml('&minus;', state.stage === 5);
+        bNum += termHtml({ topLabel: 'Preferred dividends', math: `$${fmtNum(m.prefDiv)}`, isNew: state.stage === 5, noteKey: 'pref' });
+      }
+
+      const divTag = m.hasDiv ? ` (${m.divMult.toFixed(2)})` : '';
+      let bDen = termHtml({
+        math: `${state.jan1}${m.hasDiv ? `<span class="${state.stage === 3 ? 'mag-new' : ''}"> (${m.divMult.toFixed(2)})</span>` : ''}`,
+        bottomLabel: 'Shares at Jan. 1', isNew: state.stage === 1, noteKey: 'jan1'
+      });
+      if (m.hasIssue) {
+        bDen += opHtml('+', state.stage === 2);
+        bDen += termHtml({
+          math: `${state.issueSh}(${state.issueMo}/12)${m.hasDiv && m.issuePre ? `<span class="${state.stage === 3 ? 'mag-new' : ''}">${divTag}</span>` : ''}`,
+          bottomLabel: m.hasDiv && m.issuePre ? 'New shares (Stock div adj.)' : 'New shares',
+          isNew: state.stage === 2, noteKey: 'issue'
+        });
+      }
+      if (m.hasBuyback) {
+        bDen += opHtml('&minus;', state.stage === 4);
+        bDen += termHtml({
+          math: `${state.buybackSh}(${state.buybackMo}/12)${m.hasDiv && m.buyPre ? divTag : ''}`,
+          bottomLabel: m.hasDiv ? (m.buyPre ? 'Treasury (Pre-div adj.)' : 'Treasury (Post-div: NO adj.)') : 'Treasury shares',
+          isNew: state.stage === 4, noteKey: 'buyback'
+        });
+      }
+      document.getElementById('basic-fraction-stage').innerHTML =
+        buildFractionHtml(bNum, bDen, `$${fmtNum(m.basicNum)}`, fmtNum(m.basicDen), fmtEPS(m.basicEps));
+
+      const dilBlock = document.getElementById('diluted-fraction-block');
+      if (!m.hasOptions) {
+        dilBlock.classList.add('hidden');
+      } else {
+        dilBlock.classList.remove('hidden');
+
+        const dNumAdj = m.dilutedNum - m.basicNum;
+        const dDenAdj = m.dilutedDen - m.basicDen;
+        const fmtSignedDollar = v => (Math.abs(v) < 0.005 ? '+$0' : (v >= 0 ? `+$${fmtNum(v)}` : `-$${fmtNum(Math.abs(v))}`));
+        const fmtSignedSh = v => (Math.abs(v) < 0.005 ? '+0' : (v >= 0 ? `+${fmtNum(v)}` : `-${fmtNum(Math.abs(v))}`));
+        document.getElementById('diluted-bridge').innerHTML = `
+          <span class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--primary)] text-[var(--primary)] font-bold">Basic Baseline: $${fmtNum(m.basicNum)} / ${fmtNum(m.basicDen)}M = ${fmtEPS(m.basicEps)}</span>
+          <span class="font-extrabold text-[#8b5cf6]">+</span>
+          <span class="px-2 py-0.5 rounded bg-[var(--content)] border border-[#8b5cf6] text-[#8b5cf6] font-bold">Dilutive Net Effect: ${fmtSignedDollar(dNumAdj)} Num / ${fmtSignedSh(dDenAdj)}M Sh</span>
+          <span class="font-extrabold text-[#8b5cf6]">=</span>
+          <span class="px-2 py-0.5 rounded bg-[#7c3aed] text-white font-extrabold">Diluted EPS: ${fmtEPS(m.dilutedEps)}</span>
+        `;
+
+        let dNumBase = termHtml({ topLabel: 'Net income', math: `$${state.ni}`, noteKey: 'ni' });
+        if (m.hasPref) {
+          const prefAvoided = m.hasConvPref && m.prefTest && m.prefTest.included;
+          dNumBase += opHtml('&minus;', false);
+          dNumBase += termHtml({
+            topLabel: prefAvoided ? 'Pref. div (Avoided!)' : 'Preferred dividends',
+            math: `$${fmtNum(m.prefDiv)}`,
+            strike: prefAvoided, isNew: state.stage === 8 && prefAvoided,
+            noteKey: prefAvoided ? 'convPref' : 'pref'
+          });
+        }
+        let dNumWhatIf = '';
+        let dNumWhatIfHl = false;
+        if (m.hasBonds) {
+          const bondsIncluded = m.bondTest && m.bondTest.included;
+          dNumWhatIfHl = state.stage === 7 && bondsIncluded;
+          dNumWhatIf = termHtml({
+            topLabel: bondsIncluded ? 'After-tax interest savings' : 'Bonds (Excluded: Antidilutive)',
+            math: `$${fmtNum(m.pretaxInt)} &minus; (${state.tax}% &times; $${fmtNum(m.pretaxInt)})`,
+            strike: !bondsIncluded, isNew: dNumWhatIfHl, noteKey: 'bonds'
+          });
+        } else {
+          dNumWhatIf = '<div class="inline-flex flex-col items-center text-center px-1.5"><span class="text-xs font-semibold text-[#8b5cf6] whitespace-nowrap mb-0.5">TSM Income Adj.</span><span class="font-mono text-sm sm:text-base font-bold text-[#8b5cf6] whitespace-nowrap">$0</span></div>';
+        }
+        const dNum =
+          `<div class="inline-flex items-end gap-1 px-2.5 py-1 rounded-xl border border-[var(--primary)]/50 bg-[var(--card)]" title="Carried from Basic EPS Numerator">${dNumBase}</div>` +
+          opHtml('+', dNumWhatIfHl) +
+          `<div class="inline-flex items-end gap-1 px-2.5 py-1 rounded-xl border border-[#8b5cf6] bg-[var(--card)]" title="Hypothetical Diluted Numerator Additions">${dNumWhatIf}</div>`;
+
+        let dDenBase = termHtml({
+          math: `${state.jan1}${m.hasDiv ? ` (${m.divMult.toFixed(2)})` : ''}`,
+          bottomLabel: 'Shares Jan. 1', noteKey: 'jan1'
+        });
+        if (m.hasIssue) {
+          dDenBase += opHtml('+');
+          dDenBase += termHtml({ math: `${state.issueSh}(${state.issueMo}/12)${m.hasDiv && m.issuePre ? divTag : ''}`, bottomLabel: 'New shares', noteKey: 'issue' });
+        }
+        if (m.hasBuyback) {
+          dDenBase += opHtml('&minus;');
+          dDenBase += termHtml({ math: `${state.buybackSh}(${state.buybackMo}/12)${m.hasDiv && m.buyPre ? divTag : ''}`, bottomLabel: 'Treasury', noteKey: 'buyback' });
+        }
+
+        let dDenWhatIf = '';
+        const appendWhatIfDen = (html, needPlus, isPlusHl) => {
+          if (needPlus && dDenWhatIf) dDenWhatIf += opHtml('+', isPlusHl);
+          dDenWhatIf += html;
+        };
+        if (m.hasOptions) {
+          appendWhatIfDen(termHtml({
+            math: `(${state.optSh} &minus; ${fmtNum(m.optBuyback)})`,
+            bottomLabel: m.optDilutive ? 'Exercise of options' : 'Options (Antidilutive)',
+            strike: !m.optDilutive, isNew: state.stage === 6, noteKey: 'options'
+          }), false, false);
+        }
+        if (m.hasBonds) {
+          const bondsIncluded = m.bondTest && m.bondTest.included;
+          appendWhatIfDen(termHtml({
+            math: `${state.bondSh}`,
+            bottomLabel: bondsIncluded ? 'Conv. of bonds' : 'Bonds (Excluded)',
+            strike: !bondsIncluded, isNew: state.stage === 7 && bondsIncluded, noteKey: 'bonds'
+          }), true, state.stage === 7 && bondsIncluded);
+        }
+        if (m.hasConvPref) {
+          const prefIncluded = m.prefTest && m.prefTest.included;
+          appendWhatIfDen(termHtml({
+            math: `${state.prefConvSh}`,
+            bottomLabel: prefIncluded ? 'Conv. of preferred' : 'Pref. (Excluded)',
+            strike: !prefIncluded, isNew: state.stage === 8 && prefIncluded, noteKey: 'convPref'
+          }), true, state.stage === 8 && prefIncluded);
+        }
+        if (m.hasWarrants) {
+          appendWhatIfDen(termHtml({
+            math: `(${state.warSh} &minus; ${fmtNum(m.warBuyback)})`,
+            bottomLabel: m.warDilutive ? 'Exercise of warrants' : 'Warrants (Antidilutive — Excluded)',
+            strike: !m.warDilutive, isNew: state.stage === 9, noteKey: 'warrants'
+          }), true, state.stage === 9);
+        }
+
+        const firstDenWhatIfHl = state.stage === 6 && m.optDilutive;
+        const dDen =
+          `<div class="inline-flex items-start gap-1 px-2.5 py-1 rounded-xl border border-[var(--primary)]/50 bg-[var(--card)]" title="Carried from Basic EPS Weighted-Avg Shares">${dDenBase}</div>` +
+          opHtml('+', firstDenWhatIfHl) +
+          `<div class="inline-flex items-start gap-1 px-2.5 py-1 rounded-xl border border-[#8b5cf6] bg-[var(--card)]" title="Hypothetical Incremental Potential Shares">${dDenWhatIf}</div>`;
+
+        document.getElementById('diluted-fraction-stage').innerHTML =
+          buildFractionHtml(dNum, dDen, `$${fmtNum(m.dilutedNum)}`, fmtNum(m.dilutedDen), fmtEPS(m.dilutedEps));
+
+        const dilTag = document.getElementById('diluted-tag');
+        if (m.bondTest && !m.bondTest.included) {
+          dilTag.textContent = 'What-If · Order-of-Entry Cutoff Active (Bonds Excluded)';
+          dilTag.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--card)] text-[var(--error)] border border-[var(--error)]';
+        } else {
+          dilTag.textContent = 'Hypothetical "What-If" · Complex Capital Structure';
+          dilTag.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--card)] text-[#8b5cf6] border border-[#8b5cf6]';
+        }
+      }
+
+      renderExplainer(m);
+      renderIncrementalAndRecon(m);
+
+      if (!passMode && !state.revealed) {
+        if (state.stage === 1) {
+          document.getElementById('basic-heading').textContent = 'Basic EPS Formula (Hidden until Reveal)';
+          document.getElementById('basic-tag').textContent = 'Simple Capital Structure';
+          document.getElementById('basic-tag').className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--card)] text-[var(--primary)] border border-[var(--primary)]';
+          document.getElementById('basic-subtitle').textContent =
+            'Set up Basic EPS from actual net income and actual common shares before adding future events.';
+          document.getElementById('basic-fraction-stage').innerHTML =
+            '<div class="p-4 rounded-xl border-2 border-dashed border-[#ec4899] bg-[var(--content)] text-center space-y-1.5">' +
+            '<div class="font-mono text-lg font-extrabold text-[var(--muted-foreground)]">Numerator (?) &divide; Denominator (?) = $?.??</div>' +
+            '<div class="text-xs text-[var(--muted-foreground)]">Ask students to recall the Basic EPS formula from the facts above, then click <strong>Reveal Answer &rarr;</strong>.</div>' +
+            '</div>';
+          document.getElementById('simple-cap-note').classList.add('hidden');
+          document.getElementById('diluted-fraction-block').classList.add('hidden');
+          document.getElementById('term-explainer').classList.add('hidden');
+          document.getElementById('incremental-card').classList.add('hidden');
+        } else if (priorSnap) {
+          document.getElementById('basic-heading').textContent = priorSnap.basicHeading;
+          document.getElementById('basic-tag').textContent = priorSnap.basicTagText;
+          document.getElementById('basic-tag').className = priorSnap.basicTagClass;
+          document.getElementById('basic-subtitle').textContent = priorSnap.basicSubtitle;
+          document.getElementById('simple-cap-note').classList.toggle('hidden', priorSnap.simpleNoteHidden);
+          document.getElementById('basic-fraction-stage').innerHTML = priorSnap.basicHtml;
+          document.getElementById('diluted-fraction-block').classList.toggle('hidden', priorSnap.dilHidden);
+          document.getElementById('diluted-tag').textContent = priorSnap.dilTagText;
+          document.getElementById('diluted-tag').className = priorSnap.dilTagClass;
+          document.getElementById('diluted-bridge').innerHTML = priorSnap.dilBridgeHtml;
+          document.getElementById('diluted-fraction-stage').innerHTML = priorSnap.dilHtml;
+          document.getElementById('incremental-card').classList.toggle('hidden', priorSnap.incHidden);
+          document.getElementById('incremental-chips').innerHTML = priorSnap.incChipsHtml;
+          document.getElementById('recon-tbody').innerHTML = priorSnap.reconBodyHtml;
+          const fn = document.getElementById('recon-footnote');
+          fn.classList.toggle('hidden', priorSnap.reconFootHidden);
+          fn.textContent = priorSnap.reconFootText;
+          document.getElementById('term-explainer').classList.remove('hidden');
+          document.getElementById('explainer-title').textContent =
+            `Showing Step ${priorSnap.priorStage} Baseline (Waiting on Step ${state.stage})`;
+          document.getElementById('explainer-body').textContent =
+            state.stage <= 5
+              ? `Discuss how Step ${state.stage}'s highlighted actual event adjusts Basic EPS above, then click Reveal Answer.`
+              : `Step ${state.stage} adds a hypothetical potential security: Basic EPS stays locked — discuss how DILUTED EPS adjusts above, then click Reveal Answer.`;
+        }
+      } else if (!passMode) {
+        document.getElementById('term-explainer').classList.remove('hidden');
+      }
+    }
+
+    function renderIncrementalAndRecon(m) {
+      const card = document.getElementById('incremental-card');
+      if (m.st < 7) { card.classList.add('hidden'); return; }
+      card.classList.remove('hidden');
+
+      const chipsEl = document.getElementById('incremental-chips');
+      chipsEl.innerHTML = '';
+
+      m.rankedTests.filter(t => t.key !== 'options' || !t.included).forEach(t => {
+        const box = document.createElement('div');
+        box.className = `p-3 rounded-xl border-2 bg-[var(--content)] text-xs space-y-1 ${t.included ? 'border-[var(--success)]' : 'border-[var(--error)]'}`;
+        const fracLine = t.key === 'warrants'
+          ? `${state.warSh}M - ${fmtNum(m.warBuyback)}M = ${fmtNum(m.warNet)}M`
+          : `+$${fmtNum(t.dNum)} / +${fmtNum(t.dDen)} = ${fmtEPS(t.incEps)} vs. ${fmtEPS(t.runningBefore !== undefined ? t.runningBefore : m.basicEps)}`;
+        box.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-extrabold">${t.title}</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--card)] ${t.included ? 'text-[var(--success)]' : 'text-[var(--error)]'}">
+              ${t.included ? 'Dilutive' : 'Excluded'}
+            </span>
+          </div>
+          <div class="font-mono font-bold">${fracLine}</div>
+          <div class="text-[var(--muted-foreground)]">${t.note}</div>
+        `;
+        chipsEl.appendChild(box);
+      });
+
+      const tbody = document.getElementById('recon-tbody');
+      tbody.innerHTML = '';
+      const addRow = (label, num, den, eps, cls = '') => {
+        const tr = document.createElement('tr');
+        tr.className = cls;
+        tr.innerHTML = `<td class="py-1.5 px-3 font-sans">${label}</td><td class="py-1.5 px-3 text-right">${num}</td><td class="py-1.5 px-3 text-right">${den}</td><td class="py-1.5 px-3 text-right font-bold">${eps}</td>`;
+        tbody.appendChild(tr);
+      };
+      addRow('Net income', `$${state.ni}`, '', '');
+      if (m.hasPref) addRow('Preferred dividends', `(${fmtNum(m.prefDiv)})`, '', '');
+      addRow('Basic earnings per share', `$${fmtNum(m.basicNum)}`, fmtNum(m.basicDen), fmtEPS(m.basicEps), 'bg-[var(--content)] font-bold border-y border-[var(--border)]');
+      m.rankedTests.filter(t => t.included).forEach(t => {
+        addRow(t.title.replace(' (TSM)', ''), t.dNum > 0 ? fmtNum(t.dNum) : 'None', fmtNum(t.dDen), '');
+      });
+      addRow('Diluted earnings per share', `$${fmtNum(m.dilutedNum)}`, fmtNum(m.dilutedDen), fmtEPS(m.dilutedEps), 'bg-[var(--content)] font-extrabold text-[var(--primary)] border-t-2 border-[var(--primary)]');
+
+      const excluded = m.rankedTests.filter(t => !t.included);
+      const fn = document.getElementById('recon-footnote');
+      if (excluded.length > 0) {
+        fn.classList.remove('hidden');
+        fn.textContent = `Note: Excluded antidilutive securities — ${excluded.map(e => `${e.title}: ${e.note}`).join('; ')}.`;
+      } else {
+        fn.classList.add('hidden');
+      }
+    }
+
+    function toggleReconciliation() {
+      state.showRecon = !state.showRecon;
+      document.getElementById('recon-drawer').classList.toggle('hidden', !state.showRecon);
+      document.getElementById('btn-toggle-recon').textContent = state.showRecon ? 'Hide Disclosure Reconciliation' : 'Show Disclosure Reconciliation';
+    }
+
+    function toggleEditPanel() { document.getElementById('whatif-drawer').classList.toggle('hidden'); }
+
+    function syncWhatIfInputs() {
+      document.getElementById('in-ni').value = state.ni;
+      document.getElementById('in-tax').value = state.tax;
+      document.getElementById('in-mkt').value = state.mkt;
+      document.getElementById('in-div').value = state.stockDiv;
+      document.getElementById('in-buyback-when').value = String(state.buybackMo);
+      document.getElementById('in-war-strike').value = state.warStrike;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const hookToggle = document.getElementById('toggle-hook-mode');
+      hookToggle.checked = state.hookMode;
+      hookToggle.addEventListener('change', (e) => {
+        state.hookMode = e.target.checked;
+        if (!state.hookMode) {
+          state.revealed = true;
+          state.hintVisible = false;
+        } else {
+          state.revealed = false;
+        }
+        resetHookPromptUi();
+        renderAll();
+      });
+
+      const bindNum = (id, key) => {
+        document.getElementById(id).addEventListener('input', (e) => {
+          const val = parseFloat(e.target.value);
+          if (!isNaN(val)) {
+            state[key] = val;
+            state.revealed = true;
+            state.hintVisible = false;
+            resetHookPromptUi();
+            renderAll();
+          }
+        });
+      };
+      bindNum('in-ni', 'ni');
+      bindNum('in-tax', 'tax');
+      bindNum('in-mkt', 'mkt');
+      bindNum('in-div', 'stockDiv');
+      bindNum('in-war-strike', 'warStrike');
+      document.getElementById('in-buyback-when').addEventListener('change', (e) => {
+        state.buybackMo = parseInt(e.target.value, 10);
+        state.revealed = true;
+        state.hintVisible = false;
+        resetHookPromptUi();
+        renderAll();
+      });
+
+      resetCase();
+    });
+  </script>
+</body>
+</html>
