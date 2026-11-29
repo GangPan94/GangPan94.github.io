@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drink Mixer | Dilutive vs. Antidilutive EPS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .bottle-card {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    @keyframes bubbleRise {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      25% { opacity: 0.75; }
+      85% { opacity: 0.5; }
+      100% { transform: translateY(-130px) scale(1.1); opacity: 0; }
+    }
+    .beer-bubble {
+      animation: bubbleRise 2s infinite ease-in;
+      transform-origin: center;
+    }
+    @keyframes ripplePulse {
+      0% { transform: scaleX(0.6); opacity: 0.75; }
+      100% { transform: scaleX(1.35); opacity: 0; }
+    }
+    .pouring-ripple {
+      animation: ripplePulse 0.55s infinite ease-out;
+      transform-origin: center;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-full flex flex-col font-sans overflow-x-hidden">
+
+  <!-- Minimal Header -->
+  <header class="bg-gradient-to-r from-[#041E42] via-[#0b2b5c] to-[#041E42] text-white border-b-4 border-[#A89968] shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-baseline gap-3 flex-wrap">
+        <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">Drink Mixer</h1>
+        <span class="text-xs sm:text-sm text-slate-300">Drag any bottle over the glass to pour</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-base-cocktail" onclick="startWithCocktail()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white transition">
+          Base Cocktail
+        </button>
+        <button id="btn-sound" onclick="toggleSound()" aria-pressed="true" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 border border-slate-600 text-slate-100 hover:bg-slate-700 inline-flex items-center gap-1.5 transition">
+          <svg id="icon-sound-on" viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-current" aria-hidden="true">
+            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+          </svg>
+          <svg id="icon-sound-off" viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-current hidden" aria-hidden="true">
+            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+          </svg>
+          <span id="label-sound">Sound</span>
+        </button>
+        <button id="btn-undo" onclick="undoLast()" disabled class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 border border-slate-600 text-slate-200 hover:bg-slate-700 disabled:opacity-40 transition">
+          Undo
+        </button>
+        <button id="btn-reset" onclick="resetGlass()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#A89968] text-[#041E42] hover:brightness-105 transition">
+          Empty Glass
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Single-Viewport Workspace -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex-grow w-full flex items-center">
+    <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+
+      <!-- Left: 3 Draggable Bottles -->
+      <section class="lg:col-span-6 grid grid-cols-3 gap-3" aria-label="Drink Bottles">
+
+        <!-- BEER -->
+        <div id="bottle-slot-beer" data-drink="beer" class="bottle-card bg-white rounded-2xl border border-slate-200 shadow-sm p-3 flex flex-col items-center gap-2 cursor-grab active:cursor-grabbing hover:border-amber-400 hover:shadow-md transition">
+          <div id="bottle-svg-beer" class="w-20 h-36 flex items-center justify-center pointer-events-none">
+            <svg viewBox="0 0 100 180" class="w-full h-full drop-shadow-sm">
+              <!-- Cap -->
+              <rect x="40" y="6" width="20" height="7" rx="2" fill="#d97706" />
+              <!-- Neck & Body -->
+              <path d="M41,13 L59,13 L61,52 Q74,66 74,84 L74,164 Q74,173 65,173 L35,173 Q26,173 26,164 L26,84 Q26,66 39,52 Z" fill="#92400e" stroke="#451a03" stroke-width="2" />
+              <!-- Amber liquid highlight -->
+              <path d="M32,88 L68,88 L68,162 Q68,167 63,167 L37,167 Q32,167 32,162 Z" fill="#f59e0b" fill-opacity="0.45" />
+              <!-- Label -->
+              <rect x="30" y="96" width="40" height="44" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" />
+              <text x="50" y="116" text-anchor="middle" font-size="10.5" font-weight="900" fill="#78350f" font-family="sans-serif">BEER</text>
+              <text x="50" y="131" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b45309" font-family="monospace">5% ABV</text>
+              <!-- Glass shine -->
+              <path d="M34,76 Q33,115 33,156" stroke="#ffffff" stroke-opacity="0.32" stroke-width="3" stroke-linecap="round" fill="none" />
+            </svg>
+          </div>
+          <div class="text-center pointer-events-none space-y-1">
+            <div class="text-sm font-extrabold text-slate-900">Beer <span class="text-xs font-bold text-amber-700">&middot; 5%</span></div>
+            <div id="oz-beer" class="text-xs font-mono font-semibold text-slate-500 tabular-nums">0.0 oz</div>
+            <span id="badge-beer" class="inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-full border bg-slate-100 text-slate-500 border-slate-200">Base</span>
+          </div>
+        </div>
+
+        <!-- JAGER -->
+        <div id="bottle-slot-jager" data-drink="jager" class="bottle-card bg-white rounded-2xl border border-slate-200 shadow-sm p-3 flex flex-col items-center gap-2 cursor-grab active:cursor-grabbing hover:border-emerald-700 hover:shadow-md transition">
+          <div id="bottle-svg-jager" class="w-20 h-36 flex items-center justify-center pointer-events-none">
+            <svg viewBox="0 0 100 180" class="w-full h-full drop-shadow-sm">
+              <!-- Cap -->
+              <rect x="40" y="7" width="20" height="14" rx="2" fill="#b91c1c" stroke="#7f1d1d" stroke-width="1.5" />
+              <rect x="39" y="18" width="22" height="5" fill="#fbbf24" />
+              <!-- Iconic dark green square bottle -->
+              <path d="M41,23 L59,23 L60,48 L75,60 Q78,63 78,69 L78,165 Q78,173 70,173 L30,173 Q22,173 22,165 L22,69 Q22,63 25,60 L40,48 Z" fill="#14532d" stroke="#052e16" stroke-width="2" />
+              <!-- Label -->
+              <rect x="27" y="78" width="46" height="66" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" />
+              <rect x="31" y="83" width="38" height="56" rx="2" fill="#3B1707" />
+              <text x="50" y="109" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fde68a" font-family="sans-serif">J&Auml;GER</text>
+              <text x="50" y="125" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fca5a5" font-family="monospace">35% ABV</text>
+              <!-- Shine -->
+              <path d="M29,68 L29,158" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2.5" stroke-linecap="round" fill="none" />
+            </svg>
+          </div>
+          <div class="text-center pointer-events-none space-y-1">
+            <div class="text-sm font-extrabold text-slate-900">J&auml;ger <span class="text-xs font-bold text-stone-700">&middot; 35%</span></div>
+            <div id="oz-jager" class="text-xs font-mono font-semibold text-slate-500 tabular-nums">0.0 oz</div>
+            <span id="badge-jager" class="inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-full border bg-slate-100 text-slate-500 border-slate-200">Base</span>
+          </div>
+        </div>
+
+        <!-- BOURBON -->
+        <div id="bottle-slot-bourbon" data-drink="bourbon" class="bottle-card bg-white rounded-2xl border border-slate-200 shadow-sm p-3 flex flex-col items-center gap-2 cursor-grab active:cursor-grabbing hover:border-orange-600 hover:shadow-md transition">
+          <div id="bottle-svg-bourbon" class="w-20 h-36 flex items-center justify-center pointer-events-none">
+            <svg viewBox="0 0 100 180" class="w-full h-full drop-shadow-sm">
+              <!-- Cork -->
+              <rect x="41" y="6" width="18" height="10" rx="2" fill="#78350f" />
+              <rect x="42" y="15" width="16" height="5" fill="#d97706" />
+              <!-- Broad-shouldered whiskey bottle -->
+              <path d="M41,20 L59,20 L60,46 Q78,56 78,74 L75,165 Q75,173 67,173 L33,173 Q25,173 25,165 L22,74 Q22,56 40,46 Z" fill="#b45309" stroke="#451a03" stroke-width="2" />
+              <!-- Copper glow -->
+              <path d="M29,78 L71,78 L69,163 Q69,167 64,167 L36,167 Q31,167 31,163 Z" fill="#d97706" fill-opacity="0.5" />
+              <!-- Label -->
+              <rect x="28" y="88" width="44" height="54" rx="4" fill="#fffbeb" stroke="#78350f" stroke-width="1.5" />
+              <text x="50" y="111" text-anchor="middle" font-size="7.8" font-weight="900" fill="#7c2d12" font-family="serif">BOURBON</text>
+              <text x="50" y="127" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b45309" font-family="monospace">45% ABV</text>
+              <!-- Shine -->
+              <path d="M30,72 L31,156" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2.5" stroke-linecap="round" fill="none" />
+            </svg>
+          </div>
+          <div class="text-center pointer-events-none space-y-1">
+            <div class="text-sm font-extrabold text-slate-900">Bourbon <span class="text-xs font-bold text-amber-800">&middot; 45%</span></div>
+            <div id="oz-bourbon" class="text-xs font-mono font-semibold text-slate-500 tabular-nums">0.0 oz</div>
+            <span id="badge-bourbon" class="inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-full border bg-slate-100 text-slate-500 border-slate-200">Base</span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Right: Mixing Glass + Live ABV Readout + Scale Bar -->
+      <section class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+
+          <!-- Pour Zone & SVG Mixing Glass -->
+          <div id="pour-zone" class="sm:col-span-6 rounded-2xl border-2 border-dashed border-transparent pt-10 pb-2 px-2 flex flex-col items-center transition-colors">
+            <svg id="mixing-glass-svg" viewBox="0 0 220 230" class="w-48 h-52 overflow-visible" aria-label="Mixing Glass">
+              <defs>
+                <clipPath id="glass-clip">
+                  <polygon points="48,22 172,22 154,200 66,200" />
+                </clipPath>
+                <linearGradient id="glass-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="white" stop-opacity="0.36" />
+                  <stop offset="22%" stop-color="white" stop-opacity="0.06" />
+                  <stop offset="80%" stop-color="white" stop-opacity="0.02" />
+                  <stop offset="100%" stop-color="white" stop-opacity="0.22" />
+                </linearGradient>
+              </defs>
+
+              <g clip-path="url(#glass-clip)">
+                <rect x="35" y="20" width="150" height="182" fill="#f8fafc" />
+                <rect id="glass-liquid" x="35" y="200" width="150" height="0" fill="#F59E0B" />
+                <ellipse id="glass-meniscus" cx="110" cy="200" rx="60" ry="4" fill="#ffffff" fill-opacity="0" />
+                <ellipse id="pour-ripple" cx="110" cy="200" rx="22" ry="3.5" fill="none" stroke="#ffffff" stroke-width="2" opacity="0" />
+                <rect id="glass-foam" x="35" y="200" width="150" height="0" fill="#fef3c7" fill-opacity="0.92" />
+                <g id="beer-bubbles" opacity="0">
+                  <circle cx="84" cy="188" r="2.2" fill="#fffbeb" class="beer-bubble" style="animation-delay: 0s;" />
+                  <circle cx="105" cy="194" r="1.7" fill="#fffbeb" class="beer-bubble" style="animation-delay: 0.5s;" />
+                  <circle cx="126" cy="190" r="2.4" fill="#fffbeb" class="beer-bubble" style="animation-delay: 1s;" />
+                  <circle cx="136" cy="196" r="1.6" fill="#fffbeb" class="beer-bubble" style="animation-delay: 1.4s;" />
+                </g>
+                <polygon points="48,22 172,22 154,200 66,200" fill="url(#glass-sheen)" pointer-events-none" />
+              </g>
+
+              <!-- Ounce Ticks -->
+              <g stroke="#64748b" stroke-width="1.2" font-family="ui-monospace, monospace" font-size="9.5" fill="#64748b">
+                <line x1="158" y1="156" x2="167" y2="156" />
+                <text id="tick-1" x="171" y="159">4 oz</text>
+                <line x1="163" y1="112" x2="172" y2="112" />
+                <text id="tick-2" x="176" y="115">8 oz</text>
+                <line x1="168" y1="68" x2="177" y2="68" />
+                <text id="tick-3" x="181" y="71">12 oz</text>
+                <line x1="172" y1="24" x2="181" y2="24" />
+                <text id="tick-4" x="185" y="27">16 oz</text>
+              </g>
+
+              <!-- Glass Outline & Heavy Base -->
+              <polygon points="46,20 174,20 156,202 64,202" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" />
+              <path d="M64,202 L156,202 L154,215 Q154,219 148,219 L72,219 Q66,219 66,215 Z" fill="#cbd5e1" fill-opacity="0.55" stroke="#334155" stroke-width="2.5" />
+              <ellipse cx="110" cy="20" rx="64" ry="4" fill="none" stroke="#475569" stroke-width="1.5" />
+            </svg>
+          </div>
+
+          <!-- Big Real-Time ABV Display -->
+          <div class="sm:col-span-6 space-y-3 text-center sm:text-left">
+            <div>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Alcohol Content</div>
+              <div class="flex items-baseline justify-center sm:justify-start gap-2 mt-0.5">
+                <span id="readout-abv" class="text-5xl font-black text-[#041E42] tabular-nums tracking-tight">0.0%</span>
+                <span class="text-sm font-extrabold text-slate-500">ABV</span>
+              </div>
+              <div id="readout-proof" class="text-xs font-semibold text-slate-400 tabular-nums mt-0.5">0 Proof</div>
+            </div>
+
+            <div>
+              <span id="delta-badge" class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold border bg-slate-100 text-slate-500 border-slate-200 tabular-nums">
+                Empty Glass
+              </span>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 space-y-1.5">
+              <div class="text-xs font-bold text-slate-700 tabular-nums">
+                Total: <span id="readout-total-oz">0.0 oz</span>
+                <span class="text-slate-400 font-normal">&bull;</span>
+                Alcohol: <span id="readout-alc-oz">0.00 oz</span>
+              </div>
+              <div id="mix-chips" class="flex flex-wrap justify-center sm:justify-start gap-1.5 text-[11px] font-semibold"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Slim ABV Scale Bar -->
+        <div class="pt-2 border-t border-slate-100 space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] font-bold">
+            <span class="text-emerald-700 whitespace-nowrap">&darr; Dilutive</span>
+            <span class="text-slate-400 font-mono whitespace-nowrap">0% &mdash; 50% ABV</span>
+            <span class="text-rose-700 whitespace-nowrap">Antidilutive &uarr;</span>
+          </div>
+
+          <div id="abv-scale" class="relative h-14 bg-slate-100 rounded-xl border border-slate-200 px-4 pt-3 flex items-center">
+            <div class="absolute inset-0 rounded-xl overflow-hidden pointer-events-none">
+              <div id="zone-dilutive" class="absolute inset-y-0 left-0 bg-emerald-100/75" style="width: 0%;"></div>
+              <div id="zone-antidilutive" class="absolute inset-y-0 right-0 bg-rose-100/70" style="width: 0%;"></div>
+            </div>
+
+            <div class="relative w-full h-1.5 bg-slate-300 rounded-full z-10">
+              <div id="pin-beer" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-col items-center" style="left: 10%;">
+                <div class="w-3 h-3 rounded-full border-2 border-white shadow" style="background-color: #F59E0B;"></div>
+                <span class="text-[10px] font-bold text-slate-700 mt-4 whitespace-nowrap">5%</span>
+              </div>
+              <div id="pin-jager" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-col items-center" style="left: 70%;">
+                <div class="w-3 h-3 rounded-full border-2 border-white shadow" style="background-color: #3B1707;"></div>
+                <span class="text-[10px] font-bold text-slate-700 mt-4 whitespace-nowrap">35%</span>
+              </div>
+              <div id="pin-bourbon" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-col items-center" style="left: 90%;">
+                <div class="w-3 h-3 rounded-full border-2 border-white shadow" style="background-color: #B45309;"></div>
+                <span class="text-[10px] font-bold text-slate-700 mt-4 whitespace-nowrap">45%</span>
+              </div>
+
+              <div id="pin-mix" class="hidden absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-col items-center z-20" style="left: 0%;">
+                <span id="pin-mix-label" class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#041E42] text-white -mt-7 mb-1 whitespace-nowrap tabular-nums shadow">0.0%</span>
+                <div class="w-1 h-5 bg-[#041E42] rounded-full"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="py-2.5 text-center text-[11px] text-slate-400">
+    &copy; 2026 Gang (Ernest) Pan
+  </footer>
+
+  <!-- Fixed Pour Stream Overlay -->
+  <svg id="pour-overlay" class="fixed inset-0 w-full h-full pointer-events-none z-40" style="display: none;">
+    <path id="pour-stream-line" d="" fill="none" stroke="#F59E0B" stroke-width="7" stroke-linecap="round" opacity="0.92" />
+  </svg>
+
+  <!-- Floating Drag Bottle Clone -->
+  <div id="drag-ghost" class="fixed top-0 left-0 pointer-events-none z-50 hidden" style="width: 80px; height: 144px; touch-action: none;">
+    <div id="drag-ghost-inner" class="w-full h-full relative" style="transition: transform 0.16s ease-out; transform-origin: 50% 55%;">
+      <div id="drag-ghost-svg" class="w-full h-full"></div>
+      <span id="drag-spout" class="absolute top-[4px] left-1/2 -translate-x-1/2 w-1 h-1"></span>
+    </div>
+  </div>
+
+  <script>
+    const EPSILON = 1e-6;
+
+    const DRINKS = {
+      cocktail: { id: 'cocktail', name: 'Cocktail', abv: 20, color: '#E11D48', rgb: [225, 29, 72] },
+      beer:     { id: 'beer',     name: 'Beer',     abv: 5,  color: '#F59E0B', rgb: [245, 158, 11], pourRate: 3.0, splashOz: 3.0 },
+      jager:    { id: 'jager',    name: 'Jäger',    abv: 35, color: '#3B1707', rgb: [59, 23, 7],   pourRate: 1.6, splashOz: 1.5 },
+      bourbon:  { id: 'bourbon',  name: 'Bourbon',  abv: 45, color: '#B45309', rgb: [180, 83, 9],  pourRate: 1.6, splashOz: 1.5 }
+    };
+    const DRINK_ORDER = ['beer', 'jager', 'bourbon'];
+    const ALL_LIQUIDS = ['cocktail', 'beer', 'jager', 'bourbon'];
+
+    function createInitialState() {
+      return {
+        oz: { cocktail: 0, beer: 0, jager: 0, bourbon: 0 },
+        undoStack: [],
+        lastChange: null
+      };
+    }
+
+    let state = createInitialState();
+
+    function computeMixMetrics(ozMap) {
+      let totalOz = 0;
+      let totalAlc = 0;
+      const perDrink = {};
+
+      for (const id of ALL_LIQUIDS) {
+        const oz = Math.max(0, ozMap[id] || 0);
+        const alc = oz * (DRINKS[id].abv / 100);
+        totalOz += oz;
+        totalAlc += alc;
+        perDrink[id] = { oz, alc };
+      }
+
+      const currentAbv = totalOz > EPSILON ? (totalAlc / totalOz) * 100 : 0;
+      return {
+        totalOz,
+        totalAlc,
+        currentAbv,
+        proof: currentAbv * 2,
+        perDrink
+      };
+    }
+
+    function classifyDrinkAgainstMix(drinkAbv, currentAbv, totalOz) {
+      if (totalOz <= EPSILON) return 'base';
+      if (drinkAbv < currentAbv - EPSILON) return 'dilutive';
+      if (drinkAbv > currentAbv + EPSILON) return 'antidilutive';
+      return 'neutral';
+    }
+
+    function computeBlendedRgb(ozMap, totalOz) {
+      if (totalOz <= EPSILON) return 'rgb(245, 158, 11)';
+      let r = 0, g = 0, b = 0;
+      for (const id of ALL_LIQUIDS) {
+        const w = Math.max(0, ozMap[id] || 0) / totalOz;
+        r += DRINKS[id].rgb[0] * w;
+        g += DRINKS[id].rgb[1] * w;
+        b += DRINKS[id].rgb[2] * w;
+      }
+      return `rgb(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)})`;
+    }
+
+    function snapshotState(targetState) {
+      return {
+        oz: { ...targetState.oz },
+        lastChange: targetState.lastChange ? { ...targetState.lastChange } : null
+      };
+    }
+
+    function applySplashPour(targetState, drinkId, amountOz) {
+      const prevMetrics = computeMixMetrics(targetState.oz);
+      const snap = snapshotState(targetState);
+      targetState.undoStack.push(snap);
+      targetState.oz[drinkId] = Math.max(0, (targetState.oz[drinkId] || 0) + amountOz);
+      const nextMetrics = computeMixMetrics(targetState.oz);
+      targetState.lastChange = {
+        drinkId,
+        beforeTotalOz: prevMetrics.totalOz,
+        beforeAbv: prevMetrics.currentAbv,
+        afterAbv: nextMetrics.currentAbv,
+        abvDelta: nextMetrics.currentAbv - prevMetrics.currentAbv
+      };
+    }
+
+    function undoLastSnapshot(targetState) {
+      if (targetState.undoStack.length === 0) return false;
+      const snap = targetState.undoStack.pop();
+      targetState.oz = { ...snap.oz };
+      targetState.lastChange = snap.lastChange ? { ...snap.lastChange } : null;
+      return true;
+    }
+
+    // --- Visual Geometry Helpers ---
+
+    function getGlassLayout(totalOz) {
+      const capacityOz = totalOz > 16 ? Math.ceil(totalOz / 4) * 4 : 16;
+      const fillFrac = Math.min(1, totalOz / capacityOz);
+      const bottomY = 200;
+      const topY = 24;
+      const liquidHeight = fillFrac * (bottomY - topY);
+      const liquidTopY = bottomY - liquidHeight;
+      return { capacityOz, liquidHeight, liquidTopY };
+    }
+
+    function renderAll() {
+      const metrics = computeMixMetrics(state.oz);
+      const layout = getGlassLayout(metrics.totalOz);
+
+      // Bottle cards & badges
+      for (const id of DRINK_ORDER) {
+        const d = DRINKS[id];
+        const oz = metrics.perDrink[id].oz;
+        document.getElementById(`oz-${id}`).textContent = `${oz.toFixed(1)} oz`;
+
+        const cls = classifyDrinkAgainstMix(d.abv, metrics.currentAbv, metrics.totalOz);
+        const badge = document.getElementById(`badge-${id}`);
+        if (cls === 'dilutive') {
+          badge.className = 'inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-full border bg-emerald-50 text-emerald-800 border-emerald-300';
+          badge.innerHTML = '&#9660; Dilutive';
+        } else if (cls === 'antidilutive') {
+          badge.className = 'inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-full border bg-rose-50 text-rose-800 border-rose-300';
+          badge.innerHTML = '&#9650; Antidilutive';
+        } else if (cls === 'neutral') {
+          badge.className = 'inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-full border bg-slate-100 text-slate-700 border-slate-300';
+          badge.textContent = '= Same';
+        } else {
+          badge.className = 'inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-full border bg-amber-50 text-amber-800 border-amber-200';
+          badge.textContent = 'Base';
+        }
+      }
+
+      // Mixing glass SVG
+      const liquidEl = document.getElementById('glass-liquid');
+      const meniscusEl = document.getElementById('glass-meniscus');
+      const foamEl = document.getElementById('glass-foam');
+      const bubblesEl = document.getElementById('beer-bubbles');
+
+      liquidEl.setAttribute('y', layout.liquidTopY.toFixed(1));
+      liquidEl.setAttribute('height', layout.liquidHeight.toFixed(1));
+      liquidEl.setAttribute('fill', computeBlendedRgb(state.oz, metrics.totalOz));
+
+      if (metrics.totalOz > EPSILON) {
+        meniscusEl.setAttribute('cy', layout.liquidTopY.toFixed(1));
+        meniscusEl.setAttribute('fill-opacity', '0.28');
+      } else {
+        meniscusEl.setAttribute('fill-opacity', '0');
+      }
+
+      const beerShare = metrics.totalOz > EPSILON ? state.oz.beer / metrics.totalOz : 0;
+      const foamH = (state.oz.beer > EPSILON && layout.liquidHeight > 6)
+        ? Math.min(13, Math.max(4, 13 * beerShare))
+        : 0;
+      foamEl.setAttribute('y', Math.max(22, layout.liquidTopY - foamH * 0.55).toFixed(1));
+      foamEl.setAttribute('height', foamH.toFixed(1));
+      bubblesEl.setAttribute('opacity', state.oz.beer > EPSILON ? '0.9' : '0');
+
+      document.getElementById('tick-1').textContent = `${Math.round(layout.capacityOz * 0.25 * 10) / 10} oz`;
+      document.getElementById('tick-2').textContent = `${Math.round(layout.capacityOz * 0.5 * 10) / 10} oz`;
+      document.getElementById('tick-3').textContent = `${Math.round(layout.capacityOz * 0.75 * 10) / 10} oz`;
+      document.getElementById('tick-4').textContent = `${layout.capacityOz} oz`;
+
+      // ABV Hero
+      document.getElementById('readout-abv').textContent = `${metrics.currentAbv.toFixed(1)}%`;
+      document.getElementById('readout-proof').textContent = `${Math.round(metrics.proof)} Proof`;
+      document.getElementById('readout-total-oz').textContent = `${metrics.totalOz.toFixed(1)} oz`;
+      document.getElementById('readout-alc-oz').textContent = `${metrics.totalAlc.toFixed(2)} oz`;
+
+      // Delta Badge
+      const deltaBadge = document.getElementById('delta-badge');
+      if (metrics.totalOz <= EPSILON || !state.lastChange) {
+        deltaBadge.className = 'inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold border bg-slate-100 text-slate-500 border-slate-200 tabular-nums';
+        deltaBadge.textContent = 'Empty Glass';
+      } else if (state.lastChange.beforeTotalOz <= EPSILON) {
+        const dName = DRINKS[state.lastChange.drinkId].name;
+        deltaBadge.className = 'inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold border bg-amber-50 text-amber-900 border-amber-300 tabular-nums';
+        deltaBadge.textContent = `Base: ${dName} (${metrics.currentAbv.toFixed(1)}%)`;
+      } else if (state.lastChange.abvDelta < -EPSILON) {
+        deltaBadge.className = 'inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold border bg-emerald-50 text-emerald-800 border-emerald-300 tabular-nums';
+        deltaBadge.innerHTML = `&#9660; ${state.lastChange.abvDelta.toFixed(1)}% &middot; Dilutive`;
+      } else if (state.lastChange.abvDelta > EPSILON) {
+        deltaBadge.className = 'inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold border bg-rose-50 text-rose-800 border-rose-300 tabular-nums';
+        deltaBadge.innerHTML = `&#9650; +${state.lastChange.abvDelta.toFixed(1)}% &middot; Antidilutive`;
+      } else {
+        deltaBadge.className = 'inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold border bg-slate-100 text-slate-700 border-slate-300 tabular-nums';
+        deltaBadge.textContent = '0.0% · Same';
+      }
+
+      // Mix Chips
+      const chips = ALL_LIQUIDS
+        .filter(id => metrics.perDrink[id].oz > 0.04)
+        .map(id => `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 tabular-nums">${DRINKS[id].name} ${metrics.perDrink[id].oz.toFixed(1)} oz</span>`)
+        .join('');
+      document.getElementById('mix-chips').innerHTML = chips;
+
+      // ABV Scale Bar
+      const mixPin = document.getElementById('pin-mix');
+      const zoneDil = document.getElementById('zone-dilutive');
+      const zoneAnti = document.getElementById('zone-antidilutive');
+      if (metrics.totalOz > EPSILON) {
+        const pct = Math.max(0, Math.min(100, (metrics.currentAbv / 50) * 100));
+        mixPin.classList.remove('hidden');
+        mixPin.style.left = `${Math.max(2, Math.min(98, pct))}%`;
+        document.getElementById('pin-mix-label').textContent = `${metrics.currentAbv.toFixed(1)}%`;
+        zoneDil.style.width = `${pct}%`;
+        zoneAnti.style.width = `${100 - pct}%`;
+      } else {
+        mixPin.classList.add('hidden');
+        zoneDil.style.width = '0%';
+        zoneAnti.style.width = '0%';
+      }
+
+      document.getElementById('btn-undo').disabled = state.undoStack.length === 0;
+    }
+
+    // --- Drag-and-Pour + Click-to-Pour Engine ---
+
+    let activeDrag = null;
+    let autoPourAnim = null;
+
+    function isInsidePourZone(clientX, clientY) {
+      const glassEl = document.getElementById('mixing-glass-svg');
+      const r = glassEl.getBoundingClientRect();
+      return (
+        clientX >= r.left - 70 &&
+        clientX <= r.right + 70 &&
+        clientY >= r.top - 110 &&
+        clientY <= r.bottom + 15
+      );
+    }
+
+    function updatePourOverlay(drinkId, active) {
+      const overlay = document.getElementById('pour-overlay');
+      const stream = document.getElementById('pour-stream-line');
+      const ripple = document.getElementById('pour-ripple');
+      const pourZone = document.getElementById('pour-zone');
+
+      if (!active) {
+        overlay.style.display = 'none';
+        ripple.setAttribute('opacity', '0');
+        ripple.classList.remove('pouring-ripple');
+        if (activeDrag) {
+          pourZone.classList.add('border-amber-300', 'bg-amber-50/40');
+          pourZone.classList.remove('border-emerald-400', 'bg-emerald-50/40', 'border-transparent');
+        } else {
+          pourZone.classList.remove('border-amber-300', 'bg-amber-50/40', 'border-emerald-400', 'bg-emerald-50/40');
+          pourZone.classList.add('border-transparent');
+        }
+        return;
+      }
+
+      pourZone.classList.remove('border-transparent', 'border-amber-300', 'bg-amber-50/40');
+      pourZone.classList.add('border-emerald-400', 'bg-emerald-50/40');
+
+      const spoutRect = document.getElementById('drag-spout').getBoundingClientRect();
+      const glassRect = document.getElementById('mixing-glass-svg').getBoundingClientRect();
+      const metrics = computeMixMetrics(state.oz);
+      const layout = getGlassLayout(metrics.totalOz);
+
+      const svgScale = Math.min(glassRect.width / 220, glassRect.height / 230);
+      const offsetX = (glassRect.width - 220 * svgScale) / 2;
+      const offsetY = (glassRect.height - 230 * svgScale) / 2;
+
+      const startX = spoutRect.left + spoutRect.width / 2;
+      const startY = spoutRect.top + spoutRect.height / 2;
+      const targetX = glassRect.left + offsetX + 110 * svgScale;
+      const targetY = glassRect.top + offsetY + layout.liquidTopY * svgScale;
+
+      const ctrlX = (startX + targetX) * 0.5;
+      const ctrlY = Math.min(startY, targetY) + Math.abs(targetY - startY) * 0.15;
+
+      overlay.style.display = 'block';
+      stream.setAttribute('stroke', DRINKS[drinkId].color);
+      stream.setAttribute('d', `M ${startX.toFixed(1)},${startY.toFixed(1)} Q ${ctrlX.toFixed(1)},${ctrlY.toFixed(1)} ${targetX.toFixed(1)},${targetY.toFixed(1)}`);
+
+      ripple.setAttribute('cy', layout.liquidTopY.toFixed(1));
+      ripple.setAttribute('opacity', '0.8');
+      ripple.classList.add('pouring-ripple');
+    }
+
+    function positionGhost(clientX, clientY, pouring) {
+      const ghost = document.getElementById('drag-ghost');
+      const inner = document.getElementById('drag-ghost-inner');
+      ghost.style.transform = `translate3d(${(clientX - 40).toFixed(1)}px, ${(clientY - 72).toFixed(1)}px, 0)`;
+
+      if (pouring) {
+        const glassRect = document.getElementById('mixing-glass-svg').getBoundingClientRect();
+        const glassCenterX = glassRect.left + glassRect.width / 2;
+        const tilt = clientX <= glassCenterX ? 112 : -112;
+        inner.style.transform = `rotate(${tilt}deg)`;
+      } else {
+        inner.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    // --- Web Audio Bottle-Emptying Bubbling ("Glug-Glug") Synthesizer ---
+
+    function computeBubbleBaseHz(drinkId, fillFrac) {
+      const clamped = Math.max(0, Math.min(1, fillFrac || 0));
+      const startHz = drinkId === 'beer' ? 210 : 165;
+      return startHz + clamped * 130;
+    }
+
+    const pourAudio = (() => {
+      let ctx = null;
+      let masterGain = null;
+      let noiseBuffer = null;
+      let muted = false;
+      let isPlaying = false;
+      let currentDrink = null;
+      let currentFillFrac = 0;
+      let glugTimer = null;
+
+      function ensureContext() {
+        if (ctx) return ctx;
+        if (typeof window === 'undefined') return null;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        try {
+          ctx = new AudioCtx();
+          const sampleRate = ctx.sampleRate;
+          const length = Math.floor(sampleRate * 0.25);
+          noiseBuffer = ctx.createBuffer(1, length, sampleRate);
+          const data = noiseBuffer.getChannelData(0);
+          let prev = 0;
+          for (let i = 0; i < length; i++) {
+            const white = Math.random() * 2 - 1;
+            prev = prev * 0.6 + white * 0.4;
+            data[i] = prev;
+          }
+
+          masterGain = ctx.createGain();
+          masterGain.gain.value = 0;
+          masterGain.connect(ctx.destination);
+          return ctx;
+        } catch (_) {
+          ctx = null;
+          return null;
+        }
+      }
+
+      function triggerGlug(drinkId, fillFrac) {
+        if (!ctx || !masterGain || !isPlaying || muted) return;
+        const now = ctx.currentTime;
+        const isBeer = drinkId === 'beer';
+        const jitter = 0.94 + Math.random() * 0.12;
+        const baseHz = computeBubbleBaseHz(drinkId, fillFrac) * jitter;
+
+        // 1. Main hollow bottle bubble (upward-chirping sine)
+        const osc1 = ctx.createOscillator();
+        const gain1 = ctx.createGain();
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(baseHz, now);
+        osc1.frequency.exponentialRampToValueAtTime(baseHz * 2.15, now + 0.085);
+
+        gain1.gain.setValueAtTime(0.0001, now);
+        gain1.gain.linearRampToValueAtTime(0.32, now + 0.012);
+        gain1.gain.exponentialRampToValueAtTime(0.0001, now + 0.095);
+
+        osc1.connect(gain1);
+        gain1.connect(masterGain);
+        osc1.start(now);
+        osc1.stop(now + 0.105);
+
+        // 2. Secondary neck-resonance overtone bubble
+        const t2 = now + 0.022;
+        const osc2 = ctx.createOscillator();
+        const gain2 = ctx.createGain();
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(baseHz * 1.65, t2);
+        osc2.frequency.exponentialRampToValueAtTime(baseHz * 3.1, t2 + 0.055);
+
+        gain2.gain.setValueAtTime(0.0001, t2);
+        gain2.gain.linearRampToValueAtTime(0.12, t2 + 0.009);
+        gain2.gain.exponentialRampToValueAtTime(0.0001, t2 + 0.062);
+
+        osc2.connect(gain2);
+        gain2.connect(masterGain);
+        osc2.start(t2);
+        osc2.stop(t2 + 0.07);
+
+        // 3. Synced short wet splash pulse (no continuous hiss)
+        if (noiseBuffer) {
+          const splash = ctx.createBufferSource();
+          splash.buffer = noiseBuffer;
+          const bp = ctx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.Q.value = 3.5;
+          bp.frequency.setValueAtTime(450 + Math.max(0, Math.min(1, fillFrac)) * 550, now);
+
+          const splashGain = ctx.createGain();
+          splashGain.gain.setValueAtTime(0.0001, now);
+          splashGain.gain.linearRampToValueAtTime(isBeer ? 0.12 : 0.08, now + 0.014);
+          splashGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+
+          splash.connect(bp);
+          bp.connect(splashGain);
+          splashGain.connect(masterGain);
+          splash.start(now);
+          splash.stop(now + 0.12);
+
+          if (isBeer) {
+            const fizz = ctx.createBufferSource();
+            fizz.buffer = noiseBuffer;
+            const hp = ctx.createBiquadFilter();
+            hp.type = 'highpass';
+            hp.frequency.setValueAtTime(4500, now);
+
+            const fizzGain = ctx.createGain();
+            fizzGain.gain.setValueAtTime(0.0001, now);
+            fizzGain.gain.linearRampToValueAtTime(0.045, now + 0.018);
+            fizzGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+
+            fizz.connect(hp);
+            hp.connect(fizzGain);
+            fizzGain.connect(masterGain);
+            fizz.start(now);
+            fizz.stop(now + 0.13);
+          }
+        }
+      }
+
+      function scheduleNextGlug() {
+        if (!isPlaying || muted) return;
+        const isBeer = currentDrink === 'beer';
+        const minMs = isBeer ? 125 : 165;
+        const spanMs = isBeer ? 50 : 60;
+        const delay = minMs + Math.random() * spanMs;
+        glugTimer = setTimeout(() => {
+          if (!isPlaying || muted) return;
+          triggerGlug(currentDrink, currentFillFrac);
+          scheduleNextGlug();
+        }, delay);
+      }
+
+      return {
+        unlock() {
+          const audioCtx = ensureContext();
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+        },
+        start(drinkId) {
+          if (muted) return;
+          const audioCtx = ensureContext();
+          if (!audioCtx) return;
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+          if (isPlaying && currentDrink === drinkId) return;
+
+          if (glugTimer) {
+            clearTimeout(glugTimer);
+            glugTimer = null;
+          }
+          isPlaying = true;
+          currentDrink = drinkId;
+          masterGain.gain.setTargetAtTime(0.85, audioCtx.currentTime, 0.02);
+          triggerGlug(drinkId, currentFillFrac);
+          scheduleNextGlug();
+        },
+        update(drinkId, fillFrac) {
+          currentFillFrac = Math.max(0, Math.min(1, fillFrac || 0));
+          if (!isPlaying || muted || !ctx) return;
+          if (currentDrink !== drinkId) this.start(drinkId);
+        },
+        stop() {
+          if (glugTimer) {
+            clearTimeout(glugTimer);
+            glugTimer = null;
+          }
+          if (!isPlaying) return;
+          isPlaying = false;
+          currentDrink = null;
+          if (ctx && masterGain) {
+            masterGain.gain.setTargetAtTime(0, ctx.currentTime, 0.05);
+          }
+        },
+        setMuted(nextMuted) {
+          muted = !!nextMuted;
+          if (muted) this.stop();
+        },
+        isMuted() {
+          return muted;
+        },
+        isActive() {
+          return isPlaying;
+        }
+      };
+    })();
+
+    function toggleSound() {
+      const nextMuted = !pourAudio.isMuted();
+      pourAudio.setMuted(nextMuted);
+      if (!nextMuted) pourAudio.unlock();
+
+      const btn = document.getElementById('btn-sound');
+      const iconOn = document.getElementById('icon-sound-on');
+      const iconOff = document.getElementById('icon-sound-off');
+      const label = document.getElementById('label-sound');
+
+      btn.setAttribute('aria-pressed', String(!nextMuted));
+      if (nextMuted) {
+        iconOn.classList.add('hidden');
+        iconOff.classList.remove('hidden');
+        label.textContent = 'Muted';
+        btn.classList.add('opacity-70');
+      } else {
+        iconOn.classList.remove('hidden');
+        iconOff.classList.add('hidden');
+        label.textContent = 'Sound';
+        btn.classList.remove('opacity-70');
+      }
+    }
+
+    function dragFrame(now) {
+      if (!activeDrag) return;
+      const dt = Math.min(0.05, Math.max(0, (now - activeDrag.lastTime) / 1000));
+      activeDrag.lastTime = now;
+
+      const pouring = isInsidePourZone(activeDrag.clientX, activeDrag.clientY);
+      positionGhost(activeDrag.clientX, activeDrag.clientY, pouring);
+
+      if (pouring && dt > 0) {
+        const addOz = dt * DRINKS[activeDrag.drinkId].pourRate;
+        state.oz[activeDrag.drinkId] += addOz;
+        activeDrag.pouredOz += addOz;
+
+        const nextMetrics = computeMixMetrics(state.oz);
+        const layout = getGlassLayout(nextMetrics.totalOz);
+        const fillFrac = Math.min(1, nextMetrics.totalOz / layout.capacityOz);
+
+        pourAudio.start(activeDrag.drinkId);
+        pourAudio.update(activeDrag.drinkId, fillFrac);
+
+        state.lastChange = {
+          drinkId: activeDrag.drinkId,
+          beforeTotalOz: activeDrag.beforeTotalOz,
+          beforeAbv: activeDrag.beforeAbv,
+          afterAbv: nextMetrics.currentAbv,
+          abvDelta: nextMetrics.currentAbv - activeDrag.beforeAbv
+        };
+        renderAll();
+      } else if (!pouring) {
+        pourAudio.stop();
+      }
+
+      updatePourOverlay(activeDrag.drinkId, pouring);
+      activeDrag.rafId = requestAnimationFrame(dragFrame);
+    }
+
+    function startBottleDrag(drinkId, e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      if (autoPourAnim) {
+        cancelAnimationFrame(autoPourAnim);
+        autoPourAnim = null;
+        pourAudio.stop();
+      }
+      e.preventDefault();
+      pourAudio.unlock();
+
+      const prevMetrics = computeMixMetrics(state.oz);
+      const snap = snapshotState(state);
+
+      const ghost = document.getElementById('drag-ghost');
+      document.getElementById('drag-ghost-svg').innerHTML = document.getElementById(`bottle-svg-${drinkId}`).innerHTML;
+      document.getElementById(`bottle-slot-${drinkId}`).classList.add('opacity-35');
+      ghost.classList.remove('hidden');
+
+      activeDrag = {
+        drinkId,
+        startX: e.clientX,
+        startY: e.clientY,
+        clientX: e.clientX,
+        clientY: e.clientY,
+        maxDist: 0,
+        pouredOz: 0,
+        snapshot: snap,
+        beforeTotalOz: prevMetrics.totalOz,
+        beforeAbv: prevMetrics.currentAbv,
+        lastTime: performance.now(),
+        rafId: null
+      };
+
+      positionGhost(e.clientX, e.clientY, false);
+      updatePourOverlay(drinkId, false);
+      activeDrag.rafId = requestAnimationFrame(dragFrame);
+    }
+
+    function onWindowPointerMove(e) {
+      if (!activeDrag) return;
+      activeDrag.clientX = e.clientX;
+      activeDrag.clientY = e.clientY;
+      const dist = Math.hypot(e.clientX - activeDrag.startX, e.clientY - activeDrag.startY);
+      if (dist > activeDrag.maxDist) activeDrag.maxDist = dist;
+    }
+
+    function finishBottleDrag() {
+      if (!activeDrag) return;
+      const finished = activeDrag;
+      activeDrag = null;
+      if (finished.rafId) cancelAnimationFrame(finished.rafId);
+      pourAudio.stop();
+
+      document.getElementById(`bottle-slot-${finished.drinkId}`).classList.remove('opacity-35');
+      document.getElementById('drag-ghost').classList.add('hidden');
+      document.getElementById('drag-ghost-inner').style.transform = 'rotate(0deg)';
+      updatePourOverlay(finished.drinkId, false);
+
+      if (finished.pouredOz > 0.02) {
+        state.undoStack.push(finished.snapshot);
+        renderAll();
+      } else if (finished.maxDist < 8) {
+        startAutoPour(finished.drinkId);
+      }
+    }
+
+    function startAutoPour(drinkId) {
+      const glassRect = document.getElementById('mixing-glass-svg').getBoundingClientRect();
+      const targetX = glassRect.left + glassRect.width * 0.28;
+      const targetY = glassRect.top - 48;
+
+      const prevMetrics = computeMixMetrics(state.oz);
+      const snap = snapshotState(state);
+      state.undoStack.push(snap);
+
+      const ghost = document.getElementById('drag-ghost');
+      document.getElementById('drag-ghost-svg').innerHTML = document.getElementById(`bottle-svg-${drinkId}`).innerHTML;
+      document.getElementById(`bottle-slot-${drinkId}`).classList.add('opacity-35');
+      ghost.classList.remove('hidden');
+
+      pourAudio.unlock();
+      pourAudio.start(drinkId);
+
+      const totalSplash = DRINKS[drinkId].splashOz;
+      const durationMs = 520;
+      const startTime = performance.now();
+      let pouredSoFar = 0;
+
+      function step(now) {
+        const t = Math.min(1, (now - startTime) / durationMs);
+        const addTarget = totalSplash * t;
+        const delta = addTarget - pouredSoFar;
+        pouredSoFar = addTarget;
+        state.oz[drinkId] += delta;
+
+        const nextMetrics = computeMixMetrics(state.oz);
+        const layout = getGlassLayout(nextMetrics.totalOz);
+        pourAudio.update(drinkId, Math.min(1, nextMetrics.totalOz / layout.capacityOz));
+
+        state.lastChange = {
+          drinkId,
+          beforeTotalOz: prevMetrics.totalOz,
+          beforeAbv: prevMetrics.currentAbv,
+          afterAbv: nextMetrics.currentAbv,
+          abvDelta: nextMetrics.currentAbv - prevMetrics.currentAbv
+        };
+
+        positionGhost(targetX, targetY, true);
+        updatePourOverlay(drinkId, true);
+        renderAll();
+
+        if (t < 1) {
+          autoPourAnim = requestAnimationFrame(step);
+        } else {
+          autoPourAnim = null;
+          pourAudio.stop();
+          document.getElementById(`bottle-slot-${drinkId}`).classList.remove('opacity-35');
+          ghost.classList.add('hidden');
+          document.getElementById('drag-ghost-inner').style.transform = 'rotate(0deg)';
+          updatePourOverlay(drinkId, false);
+          renderAll();
+        }
+      }
+
+      autoPourAnim = requestAnimationFrame(step);
+    }
+
+    function applyCocktailBase(targetState) {
+      targetState.oz = { cocktail: 2.0, beer: 0, jager: 0, bourbon: 0 };
+      targetState.undoStack = [];
+      targetState.lastChange = {
+        drinkId: 'cocktail',
+        beforeTotalOz: 0,
+        beforeAbv: 0,
+        afterAbv: 20,
+        abvDelta: 20
+      };
+    }
+
+    function clearActivePourVisuals() {
+      if (autoPourAnim) {
+        cancelAnimationFrame(autoPourAnim);
+        autoPourAnim = null;
+      }
+      pourAudio.stop();
+      for (const id of DRINK_ORDER) {
+        document.getElementById(`bottle-slot-${id}`).classList.remove('opacity-35');
+      }
+      document.getElementById('drag-ghost').classList.add('hidden');
+      document.getElementById('drag-ghost-inner').style.transform = 'rotate(0deg)';
+      updatePourOverlay('beer', false);
+    }
+
+    function startWithCocktail() {
+      clearActivePourVisuals();
+      applyCocktailBase(state);
+      renderAll();
+    }
+
+    function undoLast() {
+      if (undoLastSnapshot(state)) renderAll();
+    }
+
+    function resetGlass() {
+      clearActivePourVisuals();
+      state = createInitialState();
+      renderAll();
+    }
+
+    if (typeof document !== 'undefined') {
+      document.addEventListener('DOMContentLoaded', () => {
+        for (const id of DRINK_ORDER) {
+          const slot = document.getElementById(`bottle-slot-${id}`);
+          slot.addEventListener('pointerdown', (e) => startBottleDrag(id, e));
+        }
+        window.addEventListener('pointermove', onWindowPointerMove);
+        window.addEventListener('pointerup', finishBottleDrag);
+        window.addEventListener('pointercancel', finishBottleDrag);
+        window.addEventListener('blur', () => pourAudio.stop());
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) pourAudio.stop();
+        });
+        renderAll();
+      });
+    }
+  </script>
+</body>
+</html>
