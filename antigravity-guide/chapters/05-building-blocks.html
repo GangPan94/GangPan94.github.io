@@ -686,74 +686,75 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>In the Antigravity workflow, model selection is optimized around Google’s Gemini models:</p>
+<p>In the Antigravity workflow, model selection is optimized around Google’s <strong>Gemini 4</strong> models and <strong>Orchestrator</strong> pairing:</p>
 <ul>
-<li><strong>gemini-3.7-flash (High):</strong> The primary flagship model for high-judgment, reasoning, and complex coding tasks. Highly capable at complex instruction-following.</li>
-<li><strong>gemini-3.1-pro:</strong> The stable mid-tier model in the current lineup. Ideal for review, critique, and general analysis.</li>
-<li><strong>gemini-3.5-flash (Low):</strong> The stable, lowest-tier model in the current lineup. Extremely cost-efficient and ideal for mechanical operations, file checks, and routine formatting.</li>
+<li><strong>Orchestrator (Carbon) (<code>gemini-4-carbon</code>):</strong> High-judgment tier. Pairs Gemini 4 Carbon for read-only planning and gate decisions with Gemini 4 Hydrogen for fast execution, delivering near-Carbon reasoning with ~24% less quota and ~19% faster completion than pure Carbon sessions.</li>
+<li><strong>Gemini 4 Neon (High / Medium) (<code>gemini-4-neon-high</code> / <code>gemini-4-neon-medium</code>):</strong> The workhorse review, critique, and coding tier (1M context, daily quota reset; supports <code>xhigh</code> effort).</li>
+<li><strong>Gemini 4 Hydrogen (Medium) (<code>gemini-4-hydrogen-medium</code>):</strong> The fast, 1M-context mechanical tier (daily quota reset). <strong>Never use Hydrogen below <code>medium</code> effort</strong> (<code>low</code> is disallowed).</li>
 </ul>
 </div>
 </div>
-<p>Not all agents need the same model. Each agent file has a <code>model:</code> field in its YAML frontmatter. By default, all agents use <code>model: inherit</code> (they use whatever model your main session runs). But you can customize this to optimize cost:</p>
+<p>Not all agents need the same model. Each agent file has a <code>model:</code> field (<code>pro</code>, <code>flash</code>, or <code>inherit</code>) and <code>effort:</code> field in its YAML frontmatter. By default, unpinned agents use <code>model: inherit</code> (they use whatever model your main session runs). You can pin tiers to balance quality, speed, and token quotas:</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 24%">
-<col style="width: 42%">
-<col style="width: 11%">
-<col style="width: 22%">
+<col style="width: 16%">
+<col style="width: 27%">
+<col style="width: 40%">
+<col style="width: 15%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Task Type</th>
-<th>Recommended Model</th>
-<th>Why</th>
+<th>Recommended Tier</th>
+<th>Frontmatter / <code>swarm</code> ID</th>
 <th>Examples</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>Complex review / audit</td>
-<td><code>model: gemini-3.7-flash (High)</code></td>
-<td>Needs deep reasoning and synthesis</td>
+<td><strong>Orchestrator (Carbon)</strong></td>
+<td><code>model: pro</code>, <code>effort: high</code> <em>(swarm fallback: <code>gemini-4-neon-high</code>)</em></td>
 <td>claim-verifier, editor, methods-referee</td>
 </tr>
 <tr class="even">
 <td>Review / critique</td>
-<td><code>model: gemini-3.1-pro</code></td>
-<td>Good balance of reasoning ability and cost</td>
+<td><strong>Gemini 4 Neon (High)</strong></td>
+<td><code>model: pro</code>, <code>effort: high</code> <em>(<code>gemini-4-neon-high</code>)</em></td>
 <td>r-reviewer, slide-auditor, proofreader</td>
 </tr>
 <tr class="odd">
 <td>Fast, mechanical work</td>
-<td><code>model: gemini-3.5-flash (Low)</code></td>
-<td>Speed and cost efficiency are paramount</td>
-<td>quarto-fixer, TikZ extraction</td>
+<td><strong>Gemini 4 Hydrogen (Medium)</strong></td>
+<td><code>model: flash</code>, <code>effort: medium</code> <em>(<code>gemini-4-hydrogen-medium</code>; never <code>&lt; medium</code>)</em></td>
+<td>quarto-fixer, promote-memory-council, literature-reviewer</td>
 </tr>
 <tr class="even">
 <td>Default</td>
 <td><code>model: inherit</code></td>
-<td>Uses whatever the main session runs</td>
+<td>Inherits active session model (e.g., <code>Orchestrator (Carbon)</code> or <code>Orchestrator (Neon)</code>)</td>
 <td>any unrouted subagent</td>
 </tr>
 </tbody>
 </table>
-<p><strong>The principle:</strong> Use the highest-tier <code>gemini-3.7-flash (High)</code> model for tasks that require holding multiple large contexts in mind simultaneously (translation, adversarial review, claim verification). Route review/critique tasks to <code>gemini-3.1-pro</code>, and mechanical tasks to the highly cost-efficient <code>gemini-3.5-flash (Low)</code> model. Let everything else inherit.</p>
+<p><strong>The principle:</strong> Use <code>Orchestrator (Carbon)</code> for high-judgment tasks that require holding multiple large contexts in mind simultaneously (adversarial review, editorial gates, claim verification) without burning pure Carbon quotas. Route review/critique tasks to <code>Gemini 4 Neon (High)</code>, and mechanical tasks to <code>Gemini 4 Hydrogen (Medium)</code> (never below <code>medium</code> effort). Let everything else inherit.</p>
 <p>To change an agent’s model, edit its YAML frontmatter:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> quarto-critic</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">model</span><span class="kw">:</span><span class="at"> gemini-3.7-flash (High)</span><span class="co">   # was: inherit</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">model</span><span class="kw">:</span><span class="at"> pro</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">effort</span><span class="kw">:</span><span class="at"> medium</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Cost Savings
+<span class="screen-reader-only">Tip</span>Cost &amp; Quota Savings
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>If you configure model-per-agent, a typical Beamer-to-Quarto translation runs the critic on <code>gemini-3.7-flash (High)</code> (2–4 rounds) while the fixer runs on <code>gemini-3.5-flash (Low)</code> (same rounds). This can save roughly 50–80% compared to running everything on the highest tier, with no quality loss on the fixing step.</p>
+<p>If you configure model-per-agent, a typical Beamer-to-Quarto translation runs <code>quarto-critic</code> on the <code>pro</code> tier (<code>medium</code> effort, 2–4 rounds) while <code>quarto-fixer</code> runs on <code>Gemini 4 Hydrogen (Medium)</code> (<code>model: flash</code>, <code>effort: medium</code>). Pairing <code>Orchestrator (Carbon)</code> for high-judgment planning with <code>Gemini 4 Neon</code> and <code>Gemini 4 Hydrogen (Medium)</code> for execution saves ~24% quota and finishes ~19% faster than pure Carbon sessions while keeping mechanical quality high.</p>
 </div>
 </div>
 </section>
@@ -771,8 +772,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td><code>model</code></td>
-<td>Force a specific model</td>
-<td><code>gemini-3.5-flash (Low)</code>, <code>gemini-3.1-pro</code>, <code>gemini-3.7-flash (High)</code></td>
+<td>Force a specific tier or model</td>
+<td><code>pro</code>, <code>flash</code>, <code>inherit</code> (or <code>gemini-4-neon-high</code> / <code>gemini-4-hydrogen-medium</code> in <code>swarm</code>)</td>
 </tr>
 <tr class="even">
 <td><code>maxTurns</code></td>
@@ -787,7 +788,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="even">
 <td><code>effort</code></td>
 <td>Override reasoning effort</td>
-<td><code>high</code></td>
+<td><code>high</code> (minimum <code>medium</code> for Hydrogen)</td>
 </tr>
 <tr class="odd">
 <td><code>permissionMode</code></td>
@@ -819,10 +820,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Example: a read-only proofreader that can’t edit files:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> proofreader</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">model</span><span class="kw">:</span><span class="at"> gemini-3.7-flash (High)</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">maxTurns</span><span class="kw">:</span><span class="at"> </span><span class="dv">15</span></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">tools</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">"view_file"</span><span class="kw">,</span><span class="at"> </span><span class="st">"grep_search"</span><span class="kw">]</span></span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">model</span><span class="kw">:</span><span class="at"> pro</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">effort</span><span class="kw">:</span><span class="at"> high</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">maxTurns</span><span class="kw">:</span><span class="at"> </span><span class="dv">15</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="fu">tools</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">"view_file"</span><span class="kw">,</span><span class="at"> </span><span class="st">"grep_search"</span><span class="kw">]</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Use <code>maxTurns</code> to prevent review agents from looping indefinitely, and <code>tools</code> to enforce read-only behavior for agents that should only produce reports.</p>
 </section>
 <section id="sec-cost" class="level3" data-number="5.5.5">
@@ -845,24 +847,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>gemini-3.5-flash (Low)</strong></td>
+<td><strong>Gemini 4 Hydrogen (Medium)</strong></td>
 <td>~70%</td>
-<td>Mechanical work: TikZ extraction, citation reformatting, bib validation, proofread fixes, simple file lookups</td>
+<td>Mechanical work: <code>quarto-fixer</code>, <code>promote-memory-council</code>, <code>literature-reviewer</code>, TikZ extraction, citation reformatting, bib validation (never run below <code>medium</code> effort)</td>
 </tr>
 <tr class="even">
-<td><strong>gemini-3.1-pro</strong></td>
+<td><strong>Gemini 4 Neon (High)</strong></td>
 <td>~20%</td>
-<td>Review and critique: r-reviewer, slide-auditor, proofreader, humanize-auditor</td>
+<td>Review and critique: <code>r-reviewer</code>, <code>r-package-reviewer</code>, <code>slide-auditor</code>, <code>proofreader</code>, <code>pedagogy-reviewer</code>, <code>humanize-auditor</code>, <code>beamer-translator</code></td>
 </tr>
 <tr class="odd">
-<td><strong>gemini-3.7-flash (High)</strong></td>
+<td><strong>Orchestrator (Carbon)</strong></td>
 <td>~10%</td>
-<td>High-judgment work: editor, domain-referee, methods-referee, claim-verifier, manuscript review, quarto-critic</td>
+<td>High-judgment work: <code>editor</code>, <code>domain-referee</code>, <code>methods-referee</code>, <code>claim-verifier</code>, <code>quarto-critic</code>, <code>tikz-reviewer</code>, <code>domain-reviewer</code>, <code>sim-reviewer</code>, <code>verifier</code></td>
 </tr>
 </tbody>
 </table>
-<p>Set per-agent via <code>model:</code> in <code>.agents/agents/&lt;name&gt;.md</code> frontmatter. Typical savings vs.&nbsp;all-Pro: <strong>50–80% on routed skills</strong>, with no quality loss on the mechanical tier. This pattern aligns with industry-standard architect/editor splits.</p>
-<p><strong>3. Effort budgeting.</strong> Some Gemini models support customizable reasoning effort levels. Default to <code>medium</code> or standard modes for routine reviews and formatting, and reserve higher effort configurations for deep academic audits, comprehensive paper reviews, or complex codebase refactors.</p>
+<p>Set per-agent via <code>model:</code> and <code>effort:</code> in <code>.agents/agents/&lt;name&gt;.md</code> frontmatter. Typical savings vs.&nbsp;running pure Carbon sessions: cuts quota use and routed skill costs by <strong>50–80%</strong> with no quality loss on the mechanical tier. This pattern aligns with industry-standard architect/editor splits.</p>
+<p><strong>3. Effort budgeting.</strong> Gemini 4 models support customizable reasoning effort levels (<code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code>). Default to <code>medium</code> for mechanical Hydrogen work (<strong>never use <code>low</code> on Hydrogen</strong>), <code>medium</code> or <code>high</code> for routine Neon reviews, and reserve <code>high</code> / <code>xhigh</code> or <code>Orchestrator (Carbon)</code> for deep academic audits, comprehensive paper reviews, or complex codebase refactors.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -938,7 +940,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="odd">
 <td><strong>Auto</strong></td>
 <td><code>auto</code></td>
-<td>Classifier-gated; everything runs unless flagged risky (Mar 2026 Week 13; the <code>--enable-auto-mode</code> flag is no longer required for Max + gemini-3.5-flash (High) users as of Apr 2026 Week 16)</td>
+<td>Classifier-gated; everything runs unless flagged risky (Mar 2026 Week 13; the <code>--enable-auto-mode</code> flag is no longer required for Max + prior-generation <code>gemini-3.5-flash (High)</code> or Gemini 4 users as of Apr 2026 Week 16)</td>
 <td>Long autonomous tasks with safety net — the recommended mode for trusted repos when bypass is too permissive</td>
 </tr>
 <tr class="even">
@@ -1172,25 +1174,25 @@ Orchestrator executes the plan end-to-end --- no prompts.</code></pre>
 <tr class="odd">
 <td><code>low</code></td>
 <td>Minimal</td>
-<td>Quick formatting, grep, file renames</td>
+<td>Quick formatting, grep, file renames (Neon/Carbon only — <strong>never use <code>low</code> with Gemini 4 Hydrogen</strong>)</td>
 <td>$</td>
 </tr>
 <tr class="even">
 <td><code>medium</code></td>
 <td>Standard</td>
-<td>Most tasks (default for gemini-3.7-flash (High))</td>
+<td>Default for <strong>Gemini 4 Hydrogen (Medium)</strong> (strict floor) and standard <strong>Gemini 4 Neon</strong> tasks</td>
 <td>$$</td>
 </tr>
 <tr class="odd">
 <td><code>high</code></td>
 <td>~10k tokens</td>
-<td>Complex derivations, paper reviews</td>
+<td>Complex derivations, paper reviews (<code>Gemini 4 Neon (High)</code>, <code>Orchestrator (Carbon)</code>)</td>
 <td>$$$</td>
 </tr>
 <tr class="even">
 <td><code>xhigh</code></td>
 <td>~20k tokens</td>
-<td><strong>Recommended for gemini-3.7-flash (High) coding</strong> (introduced Apr 2026 Week 16)</td>
+<td><strong>Recommended for deep <code>Gemini 4 Neon</code> coding and hard reviews</strong></td>
 <td>$$$</td>
 </tr>
 <tr class="odd">
@@ -1203,7 +1205,7 @@ Orchestrator executes the plan end-to-end --- no prompts.</code></pre>
 </table>
 <p><strong>How to set effort:</strong></p>
 <ul>
-<li><strong>Per-session:</strong> Type <code>/effort high</code> (or <code>/effort xhigh</code> for gemini-3.7-flash (High) coding work). Typing <code>/effort</code> on its own opens an <strong>interactive slider</strong> (Apr 2026 Week 16).</li>
+<li><strong>Per-session:</strong> Type <code>/effort high</code> (or <code>/effort xhigh</code> for deep <code>Gemini 4 Neon</code> coding work). Typing <code>/effort</code> on its own opens an <strong>interactive slider</strong> (Apr 2026 Week 16).</li>
 <li><strong>Per-skill:</strong> Add <code>effort: high</code> to skill frontmatter (see <a href="08-customizing.html#skill-frontmatter">Skill Frontmatter Reference</a>)</li>
 <li><strong>Keyboard toggle:</strong> <code>Option+T</code> (Mac) / <code>Alt+T</code> (Windows/Linux) toggles extended thinking</li>
 <li><strong>In prompts:</strong> Include “ultrathink” in your prompt to enable extended thinking for that turn. Note: phrases like “think hard” are treated as regular instructions and do <em>not</em> allocate extra thinking tokens</li>
@@ -1220,7 +1222,7 @@ Orchestrator executes the plan end-to-end --- no prompts.</code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Effort levels compose with model selection for fine-grained cost control. For example, <code>gemini-3.5-flash (Low) + high effort</code> costs less than <code>gemini-3.7-flash (High) + low effort</code> but may produce comparable results for bounded tasks like formatting. Use <code>gemini-3.7-flash (High) + max</code> only for tasks that genuinely require deep multi-step reasoning — complex proofs, intricate data pipeline debugging, or comprehensive paper critique.</p>
+<p>Effort levels compose with model selection for fine-grained cost control. For example, <code>Gemini 4 Hydrogen (Medium)</code> (or <code>High</code>) costs less than <code>Gemini 4 Neon (Low)</code> or pure <code>Gemini 4 Carbon</code> sessions while maintaining strong reliability on bounded tasks like formatting and mechanical edits. Never run Hydrogen below <code>medium</code> effort, and prefer <code>Orchestrator (Carbon)</code> over pure Carbon sessions when you want frontier planning with ~24% less quota and ~19% faster execution.</p>
 </div>
 </div>
 </section>
@@ -1262,7 +1264,7 @@ Orchestrator executes the plan end-to-end --- no prompts.</code></pre>
 <li><strong>Evidence</strong> — does it cite the originating incident / file / why?</li>
 <li><strong>Format</strong> — does it follow <code>[LEARN:category] wrong → right</code>?</li>
 </ol>
-<p>Majority (3+ of 5 YES) recommends promotion; the user approves the final move. Critics run in <em>isolated forked contexts</em> — they cannot see each other’s votes — so dimensions are reviewed independently, with zero groupthink. Critics use <code>gemini-3.5-flash (Low)</code> (per the 70/20/10 model routing pattern) since the review is largely mechanical.</p>
+<p>Majority (3+ of 5 YES) recommends promotion; the user approves the final move. Critics run in <em>isolated forked contexts</em> — they cannot see each other’s votes — so dimensions are reviewed independently, with zero groupthink. Critics use <code>Gemini 4 Hydrogen (Medium)</code> (<code>model: flash</code>, <code>effort: medium</code>, per the 70/20/10 model routing pattern) since the review is largely mechanical while keeping the <code>&gt;= medium</code> Hydrogen floor.</p>
 <p>When to run: monthly as memory-maintenance, before sharing a fork, after a paper or course cycle ships, or wired as a recurring automation.</p>
 </section>
 </section>
