@@ -21,7 +21,10 @@ author_profile: true
     <h2><a href="/antigravity-guide/">Agentic Workflows for Accounting Academics</a></h2>
     <p class="project-card__subtitle">Google Antigravity as an Example</p>
     <p>A comprehensive guide to agentic AI workflows for academic research — covering setup, specialized agents (proofreading, visual audit, pedagogy review), adversarial QA loops, quality scoring, research organization, reproducibility compliance, and ecosystem extensions. Uses Google Antigravity as the example platform, with patterns that transfer across agentic coding tools.</p>
-    <p><a href="/antigravity-guide/" class="btn btn--primary">Read more &rarr;</a></p>
+    <p class="project-card__actions">
+      <a href="/antigravity-guide/" class="btn btn--primary">Read more &rarr;</a>
+      <a href="https://github.com/GangPan94/antigravity-academic-suite" class="btn btn--inverse" target="_blank" rel="noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> Companion Agentic Harness &rarr;</a>
+    </p>
   </div>
 
   <!-- To add a new project, copy the div above, update title, link, subtitle, description -->
