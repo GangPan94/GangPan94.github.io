@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>8&nbsp; Collaborating and Integrating Research with GitHub – Agentic Workflows for Accounting Academics</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/09-customizing.html" rel="next">
+<link href="../chapters/07-workflow-patterns.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-c35ff27ce1c8cb6062ab96d79361e3d4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+<!-- PASSWORD GATE START -->
+<div id="ag-gate-overlay" style="position:fixed;top:0;left:0;width:100vw;height:100vh;background:#1a1a2e;z-index:99999;display:flex;align-items:center;justify-content:center;">
+  <div style="max-width:460px;margin:2em auto;padding:2.5em;text-align:center;background:#16213e;border:1px solid #30475e;border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,0.4);">
+    <h2 style="margin-top:0;font-size:1.5em;color:#e0e0e0;font-family:Georgia,serif;">Restricted Content</h2>
+    <p style="color:#a0a0b0;margin-bottom:1.8em;font-size:0.95em;">This chapter is password-protected. Please enter the password to continue.</p>
+    <input type="password" id="ag-pw-input" placeholder="Enter password" style="padding:0.7em 1em;font-size:1.05em;border:1px solid #30475e;border-radius:8px;width:280px;box-sizing:border-box;background:#0d1b2a;color:#e0e0e0;outline:none;" />
+    <br/><br/>
+    <button id="ag-unlock-btn" style="padding:0.7em 2.8em;font-size:1.05em;cursor:pointer;border:none;border-radius:8px;background:#3f72af;color:white;font-weight:600;transition:background 0.2s;" onmouseover="this.style.background='#5a8fd6'" onmouseout="this.style.background='#3f72af'">Unlock</button>
+    <p id="ag-error-msg" style="color:#e74c3c;margin-top:1em;display:none;font-size:0.9em;">Incorrect password. Please try again.</p>
+    <p style="color:#607080;margin-top:1.5em;font-size:0.8em;"><a href="/antigravity-guide/" style="color:#3f72af;text-decoration:none;">&larr; Back to guide overview</a></p>
+  </div>
+</div>
+<script>
+(function() {
+  var bodyContent = document.querySelectorAll('body > *:not(#ag-gate-overlay)');
+  bodyContent.forEach(function(el) { el.style.display = 'none'; });
+
+  function agUnlock() {
+    var pw = document.getElementById('ag-pw-input').value;
+    if (pw === 'ai2026') {
+      document.getElementById('ag-gate-overlay').style.display = 'none';
+      bodyContent.forEach(function(el) { el.style.display = ''; });
+      sessionStorage.setItem('ag-unlocked', 'true');
+    } else {
+      document.getElementById('ag-error-msg').style.display = 'block';
+      document.getElementById('ag-pw-input').value = '';
+      document.getElementById('ag-pw-input').focus();
+    }
+  }
+
+  if (sessionStorage.getItem('ag-unlocked') === 'true') {
+    document.getElementById('ag-gate-overlay').style.display = 'none';
+    bodyContent.forEach(function(el) { el.style.display = ''; });
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    var btn = document.getElementById('ag-unlock-btn');
+    var input = document.getElementById('ag-pw-input');
+    if (input) {
+      input.focus();
+      input.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') agUnlock();
+      });
+    }
+    if (btn) {
+      btn.addEventListener('click', agUnlock);
+    }
+  });
+})();
+</script>
+<!-- PASSWORD GATE END -->
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/08-github-collaboration.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Collaborating and Integrating Research with GitHub</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Agentic Workflows for Accounting Academics</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-why-this-workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction: Why Agentic AI Matters for Scholars</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Getting Started</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-under-the-hood.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Under the Hood: LLM Mechanics &amp; Deterministic Grounding</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-context-and-memory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The Context Window &amp; Memory Architecture</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-building-blocks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The System Components</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-system-in-action.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The System in Action</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-workflow-patterns.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Workflow Patterns</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-github-collaboration.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Collaborating and Integrating Research with GitHub</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-customizing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Customizing for Your Domain</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-ecosystem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Academic AI Ecosystem &amp; Acknowledgments</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-appendix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Appendix: File Reference</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-verification-debt" id="toc-sec-verification-debt" class="nav-link active" data-scroll-target="#sec-verification-debt"><span class="header-section-number">8.1</span> The Core Problem: Verification Debt in AI-Assisted Teams</a></li>
+  <li><a href="#sec-git-backbone" id="toc-sec-git-backbone" class="nav-link" data-scroll-target="#sec-git-backbone"><span class="header-section-number">8.2</span> Git and GitHub as Your Research Backbone</a>
+  <ul class="collapse">
+  <li><a href="#what-goes-in-github-vs.-what-stays-out" id="toc-what-goes-in-github-vs.-what-stays-out" class="nav-link" data-scroll-target="#what-goes-in-github-vs.-what-stays-out"><span class="header-section-number">8.2.1</span> What Goes in GitHub vs.&nbsp;What Stays Out</a></li>
+  </ul></li>
+  <li><a href="#sec-bounded-prs" id="toc-sec-bounded-prs" class="nav-link" data-scroll-target="#sec-bounded-prs"><span class="header-section-number">8.3</span> Bounded Commits and Pull Requests: Paying Down Verification Debt</a>
+  <ul class="collapse">
+  <li><a href="#what-every-pr-summary-should-contain" id="toc-what-every-pr-summary-should-contain" class="nav-link" data-scroll-target="#what-every-pr-summary-should-contain"><span class="header-section-number">8.3.1</span> What Every PR Summary Should Contain</a></li>
+  </ul></li>
+  <li><a href="#sec-issue-ledger" id="toc-sec-issue-ledger" class="nav-link" data-scroll-target="#sec-issue-ledger"><span class="header-section-number">8.4</span> GitHub Issues as Shared Project Memory</a></li>
+  <li><a href="#sec-latex-github" id="toc-sec-latex-github" class="nav-link" data-scroll-target="#sec-latex-github"><span class="header-section-number">8.5</span> Integrating Code, Outputs, and Local LaTeX Manuscripts</a></li>
+  <li><a href="#sec-mixed-teams" id="toc-sec-mixed-teams" class="nav-link" data-scroll-target="#sec-mixed-teams"><span class="header-section-number">8.6</span> Collaborating Across Mixed Coauthor Teams</a>
+  <ul class="collapse">
+  <li><a href="#cross-person-handoffs-with-coauthor-brief" id="toc-cross-person-handoffs-with-coauthor-brief" class="nav-link" data-scroll-target="#cross-person-handoffs-with-coauthor-brief"><span class="header-section-number">8.6.1</span> Cross-Person Handoffs with <code>/coauthor-brief</code></a></li>
+  <li><a href="#team-verification-airgaps" id="toc-team-verification-airgaps" class="nav-link" data-scroll-target="#team-verification-airgaps"><span class="header-section-number">8.6.2</span> Team Verification Airgaps</a></li>
+  </ul></li>
+  <li><a href="#sec-github-walkthrough" id="toc-sec-github-walkthrough" class="nav-link" data-scroll-target="#sec-github-walkthrough"><span class="header-section-number">8.7</span> Worked Walkthrough: One Full Collaborative Cycle</a></li>
+  <li><a href="#sec-github-adoption" id="toc-sec-github-adoption" class="nav-link" data-scroll-target="#sec-github-adoption"><span class="header-section-number">8.8</span> Adoption Ladder &amp; Ready-to-Use Prompts</a>
+  <ul class="collapse">
+  <li><a href="#copy-pasteable-prompts-for-collaborating-via-github" id="toc-copy-pasteable-prompts-for-collaborating-via-github" class="nav-link" data-scroll-target="#copy-pasteable-prompts-for-collaborating-via-github"><span class="header-section-number">8.8.1</span> Copy-Pasteable Prompts for Collaborating via GitHub</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-github-collaboration" class="quarto-section-identifier"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Collaborating and Integrating Research with GitHub</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>In <a href="07-workflow-patterns.html" class="quarto-xref"><span>Chapter 7</span></a>, we focused on how a single scholar orchestrates agentic workflows—from plan-first development and replication-first coding to Git worktrees and automated quality checks. Most accounting and finance papers, however, are not written alone. You work with coauthors across institutions, supervise research assistants, respond to referee reports over multiple rounds, and maintain empirical pipelines alongside a local LaTeX manuscript.</p>
+<p>This chapter shows how to turn <strong>GitHub</strong> from an intimidating software-engineering tool into the integration backbone of an AI-assisted research team. Building on Paul Goldsmith-Pinkham’s <a href="https://paulgp.substack.com/p/integration-and-collaboration-in"><em>Integration and Collaboration in AI Research Work</em></a> (<em>A Causal Affair</em>), the core principle is straightforward: <strong>agentic AI makes generating code cheap, so your collaboration workflow must make verification cheap too.</strong></p>
+<section id="sec-verification-debt" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="sec-verification-debt"><span class="header-section-number">8.1</span> The Core Problem: Verification Debt in AI-Assisted Teams</h2>
+<p>Every empirical scholar already knows the pain of managing collaboration through shared cloud folders—files named <code>clean_compustat_v4_final_EP.do</code>, silent overwrites when two coauthors edit the same script, and numbers pasted into a manuscript weeks after the underlying sample changed.</p>
+<p>Agentic coding magnifies that fragility unless you change how work is packaged and reviewed. AI collapses the marginal cost of <em>producing</em> data cleaning scripts, robustness specifications, and LaTeX tables, while the human cognitive cost of <em>verifying</em> that those outputs are economically sensible and bug-free barely moves. When an agent runs unchecked in a long autonomous burst (“YOLO mode”) and drops 600 lines of refactored code into a shared folder, you and your coauthors accumulate <strong>verification debt</strong>: a growing backlog of plausible-looking results that nobody has truly audited.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dimension</th>
+<th>Traditional Shared Folders (Dropbox / Drive)</th>
+<th>Unchecked AI (“YOLO Mode”)</th>
+<th>GitHub-Integrated Agentic Workflow</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Audit trail</strong></td>
+<td>File timestamps and <code>_v2</code> suffixes; no line-level history</td>
+<td>One giant unreviewed rewrite across multiple scripts</td>
+<td>Small, narrative commits tied to a specific task or issue</td>
+</tr>
+<tr class="even">
+<td><strong>Conflict risk</strong></td>
+<td>Conflicted copies when two coauthors edit concurrently</td>
+<td>Agent silently overwrites local edits or mixes unrelated fixes</td>
+<td>Isolated branches (<code>feat/...</code>) merged only after diff review</td>
+</tr>
+<tr class="odd">
+<td><strong>Verification debt</strong></td>
+<td>Moderate, limited by human coding speed</td>
+<td>Severe—code arrives faster than humans can inspect it</td>
+<td>Controlled via bounded PRs, attrition logs, and check summaries</td>
+</tr>
+<tr class="even">
+<td><strong>Code–manuscript sync</strong></td>
+<td>Manual copy-paste from logs into <code>.tex</code> tables</td>
+<td>Numbers drift whenever a script is re-run ad hoc</td>
+<td>Scripts export <code>.tex</code> tables/macros directly; local LaTeX <code>\input{}</code>s them</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Supervising AI Like an RA
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Treat an AI agent the way you treat a sharp first-year research assistant (see also <a href="01-why-this-workflow.html#sec-human-role" class="quarto-xref"><span>Section 1.6</span></a>). You do not ask an RA to disappear for two weeks and email back a finished paper; you assign bounded tasks, inspect intermediate sample-attrition tables, push back on edge cases, and sign off before merging results into the main draft. GitHub gives both you and your coauthors the exact ledger needed to supervise agents—and each other—at that granularity.</p>
+</div>
+</div>
+</section>
+<section id="sec-git-backbone" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="sec-git-backbone"><span class="header-section-number">8.2</span> Git and GitHub as Your Research Backbone</h2>
+<p>You do not need to memorize obscure Git flags to use GitHub effectively. Your agent already knows <code>git</code> and the GitHub CLI (<code>gh</code>). Your job is to understand six plain-English concepts so you can direct the workflow and read the review trail:</p>
+<div data-tbl-colwidths="[22, 78]">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 78%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Plain-English Meaning for Researchers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Repository (Repo)</strong></td>
+<td>The shared project folder (scripts, local <code>.tex</code> manuscript, <code>GEMINI.md</code>, rules) tracked with full version history on GitHub.</td>
+</tr>
+<tr class="even">
+<td><strong>Commit</strong></td>
+<td>A named, permanent snapshot of changes (introduced in <a href="01-why-this-workflow.html" class="quarto-xref"><span>Chapter 1</span></a>)—like a save point with a clear explanation of <em>why</em> those lines changed. Each commit receives a short unique ID, called a <strong>commit hash</strong> (e.g., <code>a3f91c2</code>), so you can point to that exact version later.</td>
+</tr>
+<tr class="odd">
+<td><strong>Diff</strong></td>
+<td>A side-by-side red/green view showing every line added or removed since the last snapshot, so you can verify an edit in two minutes instead of re-reading an entire file.</td>
+</tr>
+<tr class="even">
+<td><strong>Branch</strong></td>
+<td>A temporary, parallel workspace copied from <code>main</code> where you or an agent test a new specification or referee revision without disturbing the stable paper draft.</td>
+</tr>
+<tr class="odd">
+<td><strong>Pull Request (PR)</strong></td>
+<td>A structured review package asking to merge a branch into <code>main</code>—displaying the diffs, sample-attrition impact, and verification commands run.</td>
+</tr>
+<tr class="even">
+<td><strong>Issue</strong></td>
+<td>A permanent ticket tracking a bug, referee comment, robustness request, or coauthor decision so feedback never gets buried in email or Slack.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Because Antigravity can execute <code>git</code> and <code>gh</code> inside your terminal sandbox, the traditional CLI barrier disappears: you ask in plain English (<em>“Inspect <code>git diff</code>, check whether our Winsorization cutoff changed, and open a PR summarizing the sample counts”</em>), and the agent prepares the mechanics while you focus on the economics.</p>
+<section id="what-goes-in-github-vs.-what-stays-out" class="level3" data-number="8.2.1">
+<h3 data-number="8.2.1" class="anchored" data-anchor-id="what-goes-in-github-vs.-what-stays-out"><span class="header-section-number">8.2.1</span> What Goes in GitHub vs.&nbsp;What Stays Out</h3>
+<p>For accounting and finance scholars, the single most important GitHub rule is separating <strong>code and narrative</strong> (which belong in Git) from <strong>raw data, restricted extracts, and secrets</strong> (which must never leave approved storage):</p>
+<p><strong>Track in GitHub (Committed):</strong></p>
+<ul>
+<li>Analysis scripts (<code>scripts/01_clean.py</code>, <code>.R</code>, <code>.do</code>)</li>
+<li>Local LaTeX manuscript (<code>Paper/main.tex</code>, <code>.bib</code>)</li>
+<li>Generated table/figure fragments (<code>output/tables/*.tex</code>, <code>output/figures/*.pdf</code>)</li>
+<li>Project constitution &amp; rules (<code>GEMINI.md</code>, <code>.agents/rules/</code>, <code>MEMORY.md</code>)</li>
+<li>Environment lockfiles (<code>renv.lock</code>, <code>uv.lock</code>, <code>requirements.txt</code>)</li>
+</ul>
+<p><strong>Keep Out of GitHub (<code>.gitignore</code>d):</strong></p>
+<ul>
+<li>WRDS, Compustat, CRSP, TAQ, or IBES raw data extracts</li>
+<li>Proprietary, Data Use Agreement (DUA), or IRB-restricted datasets</li>
+<li>API keys, WRDS credentials, <code>.env</code> files</li>
+<li>Machine-specific memory &amp; caches (<code>.agents/state/</code>, <code>.Rhistory</code>, <code>__pycache__/</code>)</li>
+<li>LaTeX build intermediates (<code>*.aux</code>, <code>*.log</code>, <code>*.fls</code>, <code>*.synctex.gz</code>, <code>*.bbl</code>)</li>
+</ul>
+<p>Add a project <code>.gitignore</code> on Day 1—and have your agent verify it before your first push:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Raw &amp; restricted empirical data</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">data/raw/</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">data/restricted/</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">*.sas7bdat</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">*.dta</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">*.parquet</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">*.rds</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ex">*.csv</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Secrets &amp; local machine state</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="ex">.env</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="ex">.env.*</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="ex">.agents/state/</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="ex">*.local.*</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># LaTeX build artifacts (keep .tex and .bib tracked)</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="ex">*.aux</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="ex">*.bbl</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="ex">*.blg</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="ex">*.fdb_latexmk</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="ex">*.fls</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="ex">*.log</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="ex">*.out</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="ex">*.synctex.gz</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="ex">*.toc</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Never Commit Restricted Data or Credentials
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Once a file containing WRDS extracts, proprietary firm identifiers, or an API key is pushed to a GitHub commit, deleting it in a later commit does <strong>not</strong> remove it from Git history. Always configure <code>.gitignore</code> before running <code>git add</code>, and store raw or licensed datasets in your university server, WRDS workspace, or encrypted institutional drive—referenced via local environment variables rather than committed paths.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-bounded-prs" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="sec-bounded-prs"><span class="header-section-number">8.3</span> Bounded Commits and Pull Requests: Paying Down Verification Debt</h2>
+<p>The antidote to verification debt is making every unit of AI-generated work <strong>small enough to inspect in five minutes</strong>. Follow one simple rule: <strong>one task = one branch = one Pull Request.</strong></p>
+<p>Give branches descriptive names tied to the research task rather than generic labels:</p>
+<ul>
+<li><code>feat/modified-jones-accruals</code> — implementing a new empirical measure</li>
+<li><code>fix/compustat-gvkey-dedup</code> — repairing a panel merge duplicate</li>
+<li><code>rev/r1-referee-2-winsorization</code> — addressing a specific referee comment</li>
+</ul>
+<p>Inside a branch, instruct Antigravity to commit at explicit analytical checkpoints—never one mega-commit at the end:</p>
+<ol type="1">
+<li><strong>Checkpoint 1 (Sample construction):</strong> Data filtering and merge logic, committed alongside an updated sample-attrition log.</li>
+<li><strong>Checkpoint 2 (Estimation):</strong> Regression specification and standard-error clustering changes.</li>
+<li><strong>Checkpoint 3 (Outputs &amp; manuscript):</strong> Regenerated <code>.tex</code> tables/macros in <code>output/</code> and the matching <code>\input{}</code> edits + local LaTeX compilation check.</li>
+</ol>
+<pre><code>main (stable, verified draft &amp; baseline tables)
+  │
+  ├──► branch: feat/new-robustness
+  │       ├── commit 1: filter &amp; log sample attrition
+  │       ├── commit 2: estimate model &amp; export output/tables/tab4_rob.tex
+  │       └── commit 3: \input{tab4_rob} in Paper/main.tex + local xelatex build
+  │
+  ▼
+Pull Request (PR) opened with Verification Summary
+  │   ├── What changed &amp; why
+  │   ├── Sample N before vs. after (with drop reasons)
+  │   ├── Key coefficient deltas &amp; commands run
+  │   └── Coauthor (or fresh-context reviewer) inspects diff on GitHub
+  │
+  ├──► Inline review comment: "Winsorize at 1%/99% by fiscal year"
+  │       └── commit 4: patch winsorization + re-run table &amp; local LaTeX
+  │
+  ▼
+Approved &amp; Merged back into main (Issue auto-closed)</code></pre>
+<section id="what-every-pr-summary-should-contain" class="level3" data-number="8.3.1">
+<h3 data-number="8.3.1" class="anchored" data-anchor-id="what-every-pr-summary-should-contain"><span class="header-section-number">8.3.1</span> What Every PR Summary Should Contain</h3>
+<p>When Antigravity finishes a branch and opens a Pull Request with <code>gh pr create</code>, require it to populate a verification checklist so your coauthor can audit the scientific impact before reading a single line of code:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Closes #12: Adds lagged-total-assets deflator robustness specification to Table 4.</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">## Sample Attrition &amp; Data Checks</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Baseline Compustat/CRSP sample: 18,410 firm-years.</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>After requiring non-missing lagged <span class="in">`at`</span>: 16,925 firm-years (1,485 dropped; 8.1%).</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Panel uniqueness verified on <span class="in">`(gvkey, fyear)`</span>: 0 duplicates.</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Headline Result Impact</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Main coefficient on <span class="in">`Treat × Post`</span>: <span class="in">`-0.042`</span> (<span class="in">`t = -3.00`</span>) vs. <span class="in">`-0.039`</span> (<span class="in">`t = -2.84`</span>) under lagged assets.</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Verification Commands Run</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`python scripts/02_build_sample.py`</span> — exit 0; attrition table logged to <span class="in">`output/logs/attrition_tab4.txt`</span>.</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`Rscript scripts/04_table4_robustness.R`</span> — exit 0; regenerated <span class="in">`output/tables/tab4_rob.tex`</span>.</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`cd Paper &amp;&amp; latexmk -xelatex main.tex`</span> — compiled cleanly with 0 undefined references.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If you are iterating on two major changes locally at the same time (for instance, refactoring a data pipeline while drafting slides), pair branches with the <strong>Git worktrees</strong> workflow (<code>worktree.baseRef</code>) covered in <a href="07-workflow-patterns.html" class="quarto-xref"><span>Chapter 7</span></a> so parallel sessions never step on each other’s uncommitted files.</p>
+</section>
+</section>
+<section id="sec-issue-ledger" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="sec-issue-ledger"><span class="header-section-number">8.4</span> GitHub Issues as Shared Project Memory</h2>
+<p>In multi-author projects, bugs and research decisions die in email threads and chat windows. A coauthor spots a suspicious jump in sample size, mentions it on Slack, someone patches a script locally, and three months later nobody remembers why the sample changed—or worse, a later refactor reintroduces the exact same bug.</p>
+<p>Use <strong>GitHub Issues</strong> as your team’s permanent ledger:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situation</th>
+<th>Open a GitHub Issue?</th>
+<th>How to Handle It</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bug in code or tables already on <code>main</code></td>
+<td><strong>Yes</strong> (before fixing)</td>
+<td>Document the defect first, then fix on a branch referencing the issue</td>
+</tr>
+<tr class="even">
+<td>Referee comment or robustness request</td>
+<td><strong>Yes</strong></td>
+<td>One issue per referee point (or round checklist) so nothing gets dropped during R&amp;R</td>
+</tr>
+<tr class="odd">
+<td>Blocking coauthor design decision</td>
+<td><strong>Yes</strong></td>
+<td>State the options and what waits on the owner’s call</td>
+</tr>
+<tr class="even">
+<td>Mistake caught and fixed inside an unmerged PR</td>
+<td><strong>No</strong></td>
+<td>The branch commits and PR discussion already record it</td>
+</tr>
+</tbody>
+</table>
+<p>Following the Issue Ledger standard from <code>AntigravitySetup</code> (<code>.agents/rules/issue-ledger.md</code> and <code>/issues</code>), a useful issue states specific facts rather than vague guesses:</p>
+<ul>
+<li><strong>Exact revision &amp; scope:</strong> Which commit ID (hash) or branch exhibits the problem, and which table/claim is affected.</li>
+<li><strong>Observed vs.&nbsp;expected behavior with a denominator:</strong> Write <em>“430 of 962 firm-years in fiscal year 2021 dropped due to missing SIC code”</em>, not <em>“some observations disappeared.”</em></li>
+<li><strong>Acceptance criteria:</strong> What check must pass before the issue can be closed.</li>
+</ul>
+<p>This turns issue resolution into a closed loop for Antigravity: you can tell the agent <em>“Read Issue #14 with <code>gh issue view 14</code>, reproduce the duplicate <code>gvkey</code>-<code>fyear</code> rows, fix it on a new branch, and open a PR that closes #14.”</em></p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Data Hygiene in Issues
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Never paste restricted data values, firm names from confidential datasets, file paths to live protected extracts, or screenshots of raw DUA tables into GitHub Issues or PR comments. Describe defects safely (using only counts, percentages, variable names, and aggregate diagnostics).</p>
+</div>
+</div>
+</section>
+<section id="sec-latex-github" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="sec-latex-github"><span class="header-section-number">8.5</span> Integrating Code, Outputs, and Local LaTeX Manuscripts</h2>
+<p>The biggest source of silent errors in accounting papers is the gap between <strong>where numbers are computed</strong> (Python, R, or Stata) and <strong>where numbers are reported</strong> (your LaTeX manuscript). When both live in the same GitHub repository—compiled locally with XeLaTeX or <code>latexmk</code>—every table, figure, and inline statistic traces cleanly to the exact code commit that produced it.</p>
+<p>Organize the repository so scripts write machine-generated fragments into <code>output/</code> and <code>Paper/main.tex</code> pulls them in automatically:</p>
+<pre class="text"><code>project-repo/
+├── GEMINI.md                     # Shared project rules &amp; conventions
+├── .gitignore                    # Blocks raw data, secrets, LaTeX build clutter
+├── scripts/
+│   ├── 01_build_sample.py        # Outputs sample attrition log + clean panel
+│   ├── 02_main_regressions.R     # Writes output/tables/tab2_main.tex &amp; macros
+│   └── 03_event_study_plot.R     # Writes output/figures/fig1_trends.pdf
+├── output/
+│   ├── tables/
+│   │   └── tab2_main.tex         # Generated regression table (never hand-edited)
+│   ├── macros/
+│   │   └── numbers.tex           # \newcommand{\NFinalSample}{14,820}
+│   └── figures/
+│       └── fig1_trends.pdf
+└── Paper/
+    ├── main.tex                  # Local LaTeX manuscript (\input{../output/...})
+    └── references.bib</code></pre>
+<p>Three habits make local LaTeX + GitHub collaboration painless for every coauthor:</p>
+<ol type="1">
+<li><strong>Write one sentence per line in <code>.tex</code> prose.</strong> Wrapping paragraphs manually at 80 characters turns a three-word edit into a 15-line diff. Putting each sentence on its own line makes GitHub PR diffs surgical and prevents merge conflicts when two coauthors revise adjacent sentences.</li>
+<li><strong>Never hand-edit generated tables.</strong> If a decimal format, column header, or footnote in <code>output/tables/tab2_main.tex</code> needs to change, edit the script that generates it and re-run—never tweak the <code>.tex</code> fragment directly. Pair tables with scalar macros in <code>output/macros/numbers.tex</code> (for example, <code>\NFinalSample</code> and <code>\MainATT</code>) so inline text numbers update automatically alongside your tables.</li>
+<li><strong>Compile and audit locally before opening a PR.</strong> Every empirical PR that updates outputs should include a local LaTeX compilation (<code>cd Paper &amp;&amp; latexmk -xelatex main.tex</code> or the 3-pass XeLaTeX build) plus the <code>/audit-reproducibility</code> check and <code>passport.yaml</code> ledger covered in <a href="07-workflow-patterns.html" class="quarto-xref"><span>Chapter 7</span></a>.</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Optional Guardrails: Pre-Commit Hooks &amp; GitHub Actions
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Once your team is comfortable with branches and PRs, you can automate basic hygiene without slowing anyone down:</p>
+<ul>
+<li><strong>Local pre-commit hooks (run on your own computer):</strong> Small scripts in <code>.githooks/pre-commit</code> that run automatically before <code>git commit</code> finishes—blocking accidental commits of large data files, verifying skill/rule sync, or running fast quality checks.</li>
+<li><strong>GitHub Actions (run automatically on GitHub’s cloud servers):</strong> Built-in cloud automation configured in <code>.github/workflows/</code>. Whenever someone opens or updates a Pull Request, GitHub automatically spins up a temporary cloud computer to run quick, data-free checks—such as confirming that <code>Paper/main.tex</code> compiles cleanly with XeLaTeX or that unit tests pass on tiny synthetic sample data—and displays a green checkmark or red X right on the PR (never touching restricted empirical data).</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="sec-mixed-teams" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="sec-mixed-teams"><span class="header-section-number">8.6</span> Collaborating Across Mixed Coauthor Teams</h2>
+<p>Real coauthor teams rarely use identical setups. You might use Antigravity with Python and <code>pyfixest</code>, your coauthor might run Claude Code or Cursor with Stata, and a senior coauthor might edit <code>Paper/main.tex</code> locally in VS Code or TeXShop while reviewing PRs in the GitHub browser without ever running <code>git</code> from a terminal.</p>
+<p>GitHub handles mixed setups smoothly because each collaborator’s local tooling stays out of the way. Following the <code>.gitignore</code> boundary in <a href="#sec-git-backbone" class="quarto-xref"><span>Section 8.2</span></a>—so personal scratch notes (<code>.agents/state/personal-memory.md</code>), local data paths (<code>.env</code>), and machine-specific IDE settings (<code>.vscode/</code>) stay untracked—lets everyone use their preferred editor, statistical software, and AI harness on the same repository. When coauthors use different AI tools (such as Antigravity alongside Claude Code or Codex), keep one canonical set of shared project rules in the repo and have each tool’s instruction file (<code>GEMINI.md</code>, <code>CLAUDE.md</code>, or <code>AGENTS.md</code>) point to those same conventions so every agent enforces identical coding and table standards.</p>
+<section id="cross-person-handoffs-with-coauthor-brief" class="level3" data-number="8.6.1">
+<h3 data-number="8.6.1" class="anchored" data-anchor-id="cross-person-handoffs-with-coauthor-brief"><span class="header-section-number">8.6.1</span> Cross-Person Handoffs with <code>/coauthor-brief</code></h3>
+<p>As projects span weeks across machines and coauthors, reading raw <code>git log</code> output is a slow way to catch someone up. <code>AntigravitySetup</code> distinguishes two handoff tools:</p>
+<ul>
+<li><strong><code>/checkpoint</code></strong> is for <em>your own</em> resume point at the end of a session (“where was I?”).</li>
+<li><strong><code>/coauthor-brief</code></strong> is for <em>someone else</em> starting on a branch or taking over a workstream (“what changed since last week, what is verified vs.&nbsp;still inferred, what needs my decision, and how do I run it locally?”).</li>
+</ul>
+<p>Before handing off a PR or switching primary drivers on a draft, ask Antigravity to run <code>/coauthor-brief</code>. It inspects the recent git delta, summarizes reproducibility status with explicit <code>measured</code> (command-verified) versus <code>inferred</code> labels, records environment restore commands (<code>renv::restore()</code>, <code>uv sync</code>), and reminds collaborators of restricted-data access steps without exposing any restricted values.</p>
+</section>
+<section id="team-verification-airgaps" class="level3" data-number="8.6.2">
+<h3 data-number="8.6.2" class="anchored" data-anchor-id="team-verification-airgaps"><span class="header-section-number">8.6.2</span> Team Verification Airgaps</h3>
+<p>Finally, agree upfront on two lightweight team norms (“airgaps”) that prevent AI speed from turning into shared errors:</p>
+<ol type="1">
+<li><strong>No direct pushes of unreviewed AI refactors to <code>main</code>.</strong> Any PR touching data cleaning or estimation must include a before/after sample-attrition table and pass a diff check by a second pair of eyes (either a coauthor or a fresh-context review pass).</li>
+<li><strong>Keep <code>main</code> compilable.</strong> Before merging any PR, confirm that <code>Paper/main.tex</code> builds locally to PDF with zero missing <code>\input{}</code> files or broken citations.</li>
+</ol>
+</section>
+</section>
+<section id="sec-github-walkthrough" class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="sec-github-walkthrough"><span class="header-section-number">8.7</span> Worked Walkthrough: One Full Collaborative Cycle</h2>
+<p>To see every piece work together, trace a realistic accounting robustness task—adding a lagged-total-assets deflator check to a modified Jones discretionary-accruals specification on a Compustat/CRSP panel:</p>
+<ol type="1">
+<li><strong>Coauthor opens Issue #12:</strong> Your coauthor reviews the draft and opens a GitHub Issue: <em>“Table 4 currently scales accruals by contemporaneous total assets. Let’s add a robustness column scaling by lagged total assets (<code>at_{t-1}</code>), log exact sample attrition, and update Table 4 in <code>Paper/main.tex</code>.”</em></li>
+<li><strong>You launch a bounded branch in Antigravity:</strong> You ask Antigravity: <em>“Read Issue #12 (<code>gh issue view 12</code>), create branch <code>feat/lagged-assets-deflator</code>, and implement the robustness check in three checkpointed commits: (1) sample construction with attrition log, (2) estimation + <code>output/tables/tab4_rob.tex</code>, (3) <code>\input{}</code> check and local XeLaTeX build.”</em></li>
+<li><strong>Antigravity executes and opens a PR:</strong> The agent commits each stage cleanly and opens a Pull Request (<code>Closes #12</code>) reporting:
+<ul>
+<li><em>Sample attrition:</em> <code>18,410 → 16,925 firm-years</code> (<code>1,485</code> dropped due to missing <code>at_{t-1}</code>; <code>0</code> duplicate <code>gvkey</code>-<code>fyear</code> keys).</li>
+<li><em>Estimate comparison:</em> Main coefficient moves from <code>-0.042</code> (<code>t = -3.00</code>) to <code>-0.039</code> (<code>t = -2.84</code>).</li>
+<li><em>Build check:</em> <code>latexmk -xelatex main.tex</code> succeeded locally.</li>
+</ul></li>
+<li><strong>Coauthor reviews the diff on GitHub:</strong> Your coauthor opens the PR in the browser, verifies the attrition counts and regression script diff in three minutes, and leaves one inline comment on the PR: <em>“Let’s Winsorize the lagged-scaled accruals at 1%/99% by fiscal year rather than pooled.”</em></li>
+<li><strong>Follow-up commit, re-compile, and merge:</strong> You tell Antigravity: <em>“Address my coauthor’s review comment on the open PR, push a single follow-up commit, re-export Table 4, and recompile <code>Paper/main.tex</code>.”</em> Antigravity patches the Winsorization, updates the PR summary with the revised numbers, your coauthor clicks <strong>Approve &amp; Merge</strong>, and GitHub automatically closes Issue #12.</li>
+</ol>
+</section>
+<section id="sec-github-adoption" class="level2" data-number="8.8">
+<h2 data-number="8.8" class="anchored" data-anchor-id="sec-github-adoption"><span class="header-section-number">8.8</span> Adoption Ladder &amp; Ready-to-Use Prompts</h2>
+<p>You do not need to adopt every GitHub feature on Day 1. Move up the ladder as your project—and coauthor team—grows:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>Team Setup</th>
+<th>Practices to Adopt</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Stage 1: Solo Safety Net</strong></td>
+<td>1 researcher</td>
+<td>Private GitHub repo, data/secrets <code>.gitignore</code>, agent-written commits on <code>main</code>, local LaTeX <code>\input{}</code> tables</td>
+</tr>
+<tr class="even">
+<td><strong>Stage 2: Coauthor Visibility</strong></td>
+<td>2–3 coauthors</td>
+<td>Shared private repo, GitHub Issues for referee/team tasks, <code>/coauthor-brief</code> for handoffs</td>
+</tr>
+<tr class="odd">
+<td><strong>Stage 3: Full Verification Discipline</strong></td>
+<td>Active multi-author / R&amp;R</td>
+<td>Feature branches + Pull Requests with mandatory attrition summaries, diff reviews, and protected <code>main</code></td>
+</tr>
+</tbody>
+</table>
+<section id="copy-pasteable-prompts-for-collaborating-via-github" class="level3" data-number="8.8.1">
+<h3 data-number="8.8.1" class="anchored" data-anchor-id="copy-pasteable-prompts-for-collaborating-via-github"><span class="header-section-number">8.8.1</span> Copy-Pasteable Prompts for Collaborating via GitHub</h3>
+<section id="initialize-git-github-safely-for-an-empirical-project" class="level4" data-number="8.8.1.1">
+<h4 data-number="8.8.1.1" class="anchored" data-anchor-id="initialize-git-github-safely-for-an-empirical-project"><span class="header-section-number">8.8.1.1</span> 1. Initialize Git &amp; GitHub Safely for an Empirical Project</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>Initialize this project as a private GitHub repository (<span class="in">`gh repo create`</span>). First inspect the folder and create/update <span class="in">`.gitignore`</span> so all raw/restricted datasets (<span class="in">`data/`</span>, <span class="in">`*.dta`</span>, <span class="in">`*.sas7bdat`</span>, <span class="in">`*.parquet`</span>, <span class="in">`*.csv`</span>), credentials (<span class="in">`.env*`</span>), <span class="in">`.agents/state/`</span>, and LaTeX build artifacts (<span class="in">`*.aux`</span>, <span class="in">`*.log`</span>, <span class="in">`*.synctex.gz`</span>) are strictly ignored. Show me <span class="in">`git status`</span> and let me confirm no data or secrets are staged before making the initial commit and pushing.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="work-a-github-issue-into-a-bounded-pull-request" class="level4" data-number="8.8.1.2">
+<h4 data-number="8.8.1.2" class="anchored" data-anchor-id="work-a-github-issue-into-a-bounded-pull-request"><span class="header-section-number">8.8.1.2</span> 2. Work a GitHub Issue into a Bounded Pull Request</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>Read GitHub Issue #<span class="co">[</span><span class="ot">ISSUE_NUMBER</span><span class="co">]</span> using <span class="in">`gh issue view [ISSUE_NUMBER]`</span>. Create a new branch from <span class="in">`main`</span> named <span class="in">`feat/[short-slug]`</span>, and implement the task in small, logical commits (sample construction + attrition log first, estimation + <span class="in">`output/tables/*.tex`</span> export second, local LaTeX <span class="in">`\input{}`</span> + <span class="in">`latexmk -xelatex`</span> verification third). Open a Pull Request referencing <span class="in">`Closes #[ISSUE_NUMBER]`</span> with before/after sample <span class="in">`N`</span>, drop reasons, headline coefficient deltas, and the exact commands you ran.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="review-a-coauthors-pull-request-with-a-fresh-verification-lens" class="level4" data-number="8.8.1.3">
+<h4 data-number="8.8.1.3" class="anchored" data-anchor-id="review-a-coauthors-pull-request-with-a-fresh-verification-lens"><span class="header-section-number">8.8.1.3</span> 3. Review a Coauthor’s Pull Request with a Fresh Verification Lens</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>Check out PR #<span class="co">[</span><span class="ot">PR_NUMBER</span><span class="co">]</span> (<span class="in">`gh pr checkout [PR_NUMBER]`</span>) and inspect the full diff against <span class="in">`main`</span>. Verify: (1) whether sample construction or merge keys changed and if attrition is explicitly logged, (2) whether any generated <span class="in">`.tex`</span> table in <span class="in">`output/`</span> was hand-edited instead of regenerated by script, (3) whether <span class="in">`Paper/main.tex`</span> compiles cleanly locally, and (4) whether any restricted data or secrets were accidentally staged. Summarize findings concisely so I can post review feedback on GitHub.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="address-pr-feedback-hand-off-to-a-coauthor" class="level4" data-number="8.8.1.4">
+<h4 data-number="8.8.1.4" class="anchored" data-anchor-id="address-pr-feedback-hand-off-to-a-coauthor"><span class="header-section-number">8.8.1.4</span> 4. Address PR Feedback &amp; Hand Off to a Coauthor</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>Read the review comments on our open PR (<span class="in">`gh pr view [PR_NUMBER] --comments`</span>). Apply the requested changes cleanly, re-run the affected analysis scripts and local XeLaTeX build, and commit the fix with a clear summary of what changed in the tables and sample counts. Then run <span class="in">`/coauthor-brief`</span> for <span class="in">`[COAUTHOR_NAME]`</span> summarizing what is measured vs. inferred and what awaits their sign-off before merging.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<hr>
+<p>With collaboration and verification anchored in GitHub, the final chapter (<a href="09-customizing.html" class="quarto-xref"><span>Chapter 9</span></a>) turns to customizing this setup for your own subdiscipline, journal targets, and domain conventions.</p>
+
+
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/07-workflow-patterns.html" class="pagination-link" aria-label="Workflow Patterns">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Workflow Patterns</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/09-customizing.html" class="pagination-link" aria-label="Customizing for Your Domain">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Customizing for Your Domain</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

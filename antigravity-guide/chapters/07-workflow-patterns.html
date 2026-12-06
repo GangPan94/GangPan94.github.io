@@ -68,7 +68,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../chapters/08-customizing.html" rel="next">
+<link href="../chapters/08-github-collaboration.html" rel="next">
 <link href="../chapters/06-system-in-action.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -230,7 +230,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/05-building-blocks.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The Building Blocks</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The System Components</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -247,8 +247,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/08-customizing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Customizing for Your Domain</span></span></a>
+  <a href="../chapters/08-github-collaboration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Collaborating and Integrating Research with GitHub</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-customizing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Customizing for Your Domain</span></span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -262,20 +268,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/09-ecosystem.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Academic AI Setups &amp; Ecosystem</span></span></a>
+  <a href="../chapters/10-ecosystem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Academic AI Ecosystem &amp; Acknowledgments</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/10-appendix.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/11-appendix.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Appendix: File Reference</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/11-acknowledgments.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Standing on Shoulders</span></span></a>
   </div>
 </li>
       </ul>
@@ -391,7 +391,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="context-preservation" class="level3" data-number="7.1.3">
 <h3 data-number="7.1.3" class="anchored" data-anchor-id="context-preservation"><span class="header-section-number">7.1.3</span> Context Preservation</h3>
 <p>Plans are saved to disk specifically so they survive context compression. The rule: <strong>avoid <code>/clear</code></strong> — prefer auto-compression. Use <code>/clear</code> only when context is genuinely polluted.</p>
-<p>For details on how the system automatically preserves and restores context during compaction, see <a href="05-building-blocks.html#context-survival-system-advanced">Context Survival System</a> in the Building Blocks section.</p>
+<p>For details on how the system automatically preserves and restores context during compaction, see <a href="05-building-blocks.html#context-survival-system-advanced">Context Survival System</a> in the System Components chapter.</p>
 </section>
 <section id="session-logging" class="level3" data-number="7.1.4">
 <h3 data-number="7.1.4" class="anchored" data-anchor-id="session-logging"><span class="header-section-number">7.1.4</span> Session Logging</h3>
@@ -589,7 +589,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><strong><a href="https://github.com/pedrohcgs/antigravity-my-workflow/tree/main/templates/tikz-snippets"><code>templates/tikz-snippets/</code></a></strong> — 8 production-ready standalone diagrams (DAG basic, DAG mediation, two-period DiD, event study, timeline, regression scatter, 3-step flowchart, supply-demand). Each embeds the prevention rules (explicit node dimensions, coordinate map, directional edge labels) by construction.</li>
 <li><strong>Rules <code>tikz-prevention.md</code> + <code>tikz-measurement.md</code></strong> — Upstream authoring rules (P1–P6) and the six-pass collision protocol with formulas (Bézier depth, character widths, 0.4 cm boundary clearance). Adapted from Scott Cunningham’s <a href="https://github.com/scunning1975/MixtapeTools">MixtapeTools</a>.</li>
-<li><strong><a href="10-appendix.html#all-skills"><code>new-diagram</code></a> skill</strong> — Scaffolds from the gallery, runs the P3/P4 grep pre-check before compiling, invokes <code>tikz-reviewer</code> with measurement citations, loops until APPROVED.</li>
+<li><strong><a href="11-appendix.html#all-skills"><code>new-diagram</code></a> skill</strong> — Scaffolds from the gallery, runs the P3/P4 grep pre-check before compiling, invokes <code>tikz-reviewer</code> with measurement citations, loops until APPROVED.</li>
 </ul>
 <p>For existing diagrams in a Beamer deck, <code>extract-tikz</code> runs the same pre-check plus the SVG pipeline.</p>
 </div>
@@ -609,6 +609,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         +-- Fixer: applies fixes
         +-- Critic: re-audits
         +-- ... (until APPROVED or 5 rounds)</code></pre>
+<p><strong>Sync vs.&nbsp;translate:</strong> The <code>translate-to-quarto</code> skill is for full initial translation of a new lecture; once the Quarto mirror exists, the <code>beamer-quarto-sync</code> rule handles incremental edits automatically (fix a typo in Beamer, and the same fix goes to Quarto). Translate once, sync thereafter.</p>
 </section>
 <section id="pattern-5-replication-first-coding" class="level2" data-number="7.5">
 <h2 data-number="7.5" class="anchored" data-anchor-id="pattern-5-replication-first-coding"><span class="header-section-number">7.5</span> Pattern 5: Replication-First Coding</h2>
@@ -639,7 +640,7 @@ Phase 4: Only then extend
 <p>In one course, we discovered that a widely-used R package silently produced <strong>incorrect estimates</strong> due to a subtle specification issue. This bug was caught 3 times in different scripts. Without the replication-first protocol, these wrong numbers would have been taught to PhD students.</p>
 </div>
 </div>
-<p><strong>Source-language coverage:</strong> The pattern is language-agnostic. The template ships <a href="10-appendix.html#all-skills"><code>data-analysis</code></a> for R-first projects and <a href="10-appendix.html#all-skills"><code>stata-replication</code></a> (v1.9.0) for Stata-first projects (mirrors <code>data-analysis</code> exactly; same numbered-pipeline shape, different language; executes via the <code>stata-mcp</code> MCP server). Python-first projects follow the same convention with the path <code>scripts/python/_outputs/</code>. For Stata users, <a href=".agents/rules/stata-code-conventions.md"><code>stata-code-conventions.md</code></a> (v1.9.0) codifies the header (<code>version 18</code>, <code>clear all</code>, <code>set seed</code>/<code>set sortseed</code>), numbered pipeline (00–99), <code>esttab</code> for <code>\input{}</code> tables, clustering discipline (<code>reghdfe</code>), balance via <code>iebaltab</code>, and AEA Data Editor compliance.</p>
+<p><strong>Source-language coverage:</strong> The pattern is language-agnostic. The template ships <a href="11-appendix.html#all-skills"><code>data-analysis</code></a> for R-first projects and <a href="11-appendix.html#all-skills"><code>stata-replication</code></a> (v1.9.0) for Stata-first projects (mirrors <code>data-analysis</code> exactly; same numbered-pipeline shape, different language; executes via the <code>stata-mcp</code> MCP server). Python-first projects follow the same convention with the path <code>scripts/python/_outputs/</code>. For Stata users, <a href=".agents/rules/stata-code-conventions.md"><code>stata-code-conventions.md</code></a> (v1.9.0) codifies the header (<code>version 18</code>, <code>clear all</code>, <code>set seed</code>/<code>set sortseed</code>), numbered pipeline (00–99), <code>esttab</code> for <code>\input{}</code> tables, clustering discipline (<code>reghdfe</code>), balance via <code>iebaltab</code>, and AEA Data Editor compliance.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -651,7 +652,7 @@ Phase 4: Only then extend
 </div>
 <div class="callout-body-container callout-body">
 <p>Replication-first verifies the <em>current</em> state. A separate question: how do we keep manuscript and code in sync over the lifetime of a paper, especially during R&amp;R?</p>
-<p>The answer is a per-paper <code>quality_reports/passports/&lt;paper-slug&gt;.yaml</code> that records, for each numeric claim in the manuscript, the script + line + output that produced it. Schema includes <code>tolerance</code>, <code>last_verified_on</code>, <code>status</code> (PASS / FAIL / STALE / UNVERIFIED). <a href="10-appendix.html#all-skills"><code>audit-reproducibility</code></a> reads and rewrites the passport in place; <a href="10-appendix.html#all-skills"><code>commit</code></a> reads it to block commits when a load-bearing claim is FAIL or STALE.</p>
+<p>The answer is a per-paper <code>quality_reports/passports/&lt;paper-slug&gt;.yaml</code> that records, for each numeric claim in the manuscript, the script + line + output that produced it. Schema includes <code>tolerance</code>, <code>last_verified_on</code>, <code>status</code> (PASS / FAIL / STALE / UNVERIFIED). <a href="11-appendix.html#all-skills"><code>audit-reproducibility</code></a> reads and rewrites the passport in place; <a href="11-appendix.html#all-skills"><code>commit</code></a> reads it to block commits when a load-bearing claim is FAIL or STALE.</p>
 <p>Starter file: <a href="templates/passport-template.yaml"><code>templates/passport-template.yaml</code></a>. Copy once per paper. Pattern attributed to <a href="https://github.com/Imbad0202/academic-research-skills">Imbad0202/academic-research-skills</a> “Material Passport” concept (scope-reduced for this template: numeric claims only).</p>
 </div>
 </div>
@@ -1140,7 +1141,7 @@ interview-me ──────────┘         ↑               ↑
 </div>
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>For a production-grade paper pipeline, a dedicated fork takes these same skills and wraps them in full research infrastructure: 6 worker-critic agent pairs plus specialized agents (data-engineer, referees, verifier), simulated blind peer review, weighted aggregate scoring, journal targeting, and R&amp;R response routing. If your primary output is research papers, see <a href="09-ecosystem.html">The Ecosystem</a> for details.</p>
+<p>For a production-grade paper pipeline, a dedicated fork takes these same skills and wraps them in full research infrastructure: 6 worker-critic agent pairs plus specialized agents (data-engineer, referees, verifier), simulated blind peer review, weighted aggregate scoring, journal targeting, and R&amp;R response routing. If your primary output is research papers, see <a href="10-ecosystem.html">The Ecosystem</a> for details.</p>
 </div>
 </div>
 </div>
@@ -2175,8 +2176,8 @@ research-spec.md  ─────────────→  preregistration-dr
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../chapters/08-customizing.html" class="pagination-link" aria-label="Customizing for Your Domain">
-        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Customizing for Your Domain</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../chapters/08-github-collaboration.html" class="pagination-link" aria-label="Collaborating and Integrating Research with GitHub">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Collaborating and Integrating Research with GitHub</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

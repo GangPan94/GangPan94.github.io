@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>5&nbsp; The Building Blocks – Agentic Workflows for Accounting Academics</title>
+<title>5&nbsp; The System Components – Agentic Workflows for Accounting Academics</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -172,7 +172,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/05-building-blocks.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The Building Blocks</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/05-building-blocks.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The System Components</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -230,7 +230,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/05-building-blocks.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The Building Blocks</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The System Components</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -247,8 +247,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/08-customizing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Customizing for Your Domain</span></span></a>
+  <a href="../chapters/08-github-collaboration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Collaborating and Integrating Research with GitHub</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-customizing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Customizing for Your Domain</span></span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -262,20 +268,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/09-ecosystem.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Academic AI Setups &amp; Ecosystem</span></span></a>
+  <a href="../chapters/10-ecosystem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Academic AI Ecosystem &amp; Acknowledgments</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/10-appendix.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/11-appendix.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Appendix: File Reference</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/11-acknowledgments.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Standing on Shoulders</span></span></a>
   </div>
 </li>
       </ul>
@@ -299,23 +299,33 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#example-articles-you-might-define" id="toc-example-articles-you-might-define" class="nav-link" data-scroll-target="#example-articles-you-might-define"><span class="header-section-number">5.3.1</span> Example Articles You Might Define</a></li>
   </ul></li>
-  <li><a href="#skills---reusable-slash-commands" id="toc-skills---reusable-slash-commands" class="nav-link" data-scroll-target="#skills---reusable-slash-commands"><span class="header-section-number">5.4</span> Skills — Reusable Slash Commands</a></li>
-  <li><a href="#agents---specialized-reviewers" id="toc-agents---specialized-reviewers" class="nav-link" data-scroll-target="#agents---specialized-reviewers"><span class="header-section-number">5.5</span> Agents — Specialized Reviewers</a>
+  <li><a href="#skills---reusable-slash-commands" id="toc-skills---reusable-slash-commands" class="nav-link" data-scroll-target="#skills---reusable-slash-commands"><span class="header-section-number">5.4</span> Skills — Reusable Slash Commands</a>
   <ul class="collapse">
-  <li><a href="#agent-anatomy" id="toc-agent-anatomy" class="nav-link" data-scroll-target="#agent-anatomy"><span class="header-section-number">5.5.1</span> Agent Anatomy</a></li>
-  <li><a href="#the-monolithic-audit-anti-pattern-vs.-fresh-context-isolation" id="toc-the-monolithic-audit-anti-pattern-vs.-fresh-context-isolation" class="nav-link" data-scroll-target="#the-monolithic-audit-anti-pattern-vs.-fresh-context-isolation"><span class="header-section-number">5.5.2</span> The Monolithic Audit Anti-Pattern vs.&nbsp;Fresh-Context Isolation</a></li>
-  <li><a href="#multi-model-strategy-cost-vs-quality" id="toc-multi-model-strategy-cost-vs-quality" class="nav-link" data-scroll-target="#multi-model-strategy-cost-vs-quality"><span class="header-section-number">5.5.3</span> Multi-Model Strategy: Cost vs.&nbsp;Quality</a></li>
-  <li><a href="#sec-agent-config" id="toc-sec-agent-config" class="nav-link" data-scroll-target="#sec-agent-config"><span class="header-section-number">5.5.4</span> Advanced Agent Configuration</a></li>
-  <li><a href="#sec-cost" id="toc-sec-cost" class="nav-link" data-scroll-target="#sec-cost"><span class="header-section-number">5.5.5</span> Cost-Conscious Composition: Caching, Routing, and Diagnostics</a></li>
+  <li><a href="#example-a-minimal-skill.md-compile-latex" id="toc-example-a-minimal-skill.md-compile-latex" class="nav-link" data-scroll-target="#example-a-minimal-skill.md-compile-latex"><span class="header-section-number">5.4.1</span> Example: A Minimal <code>SKILL.md</code> (<code>compile-latex</code>)</a></li>
   </ul></li>
-  <li><a href="#settings---permissions-and-hooks" id="toc-settings---permissions-and-hooks" class="nav-link" data-scroll-target="#settings---permissions-and-hooks"><span class="header-section-number">5.6</span> Settings — Permissions and Hooks</a>
+  <li><a href="#mcp-servers---external-tools-on-demand" id="toc-mcp-servers---external-tools-on-demand" class="nav-link" data-scroll-target="#mcp-servers---external-tools-on-demand"><span class="header-section-number">5.5</span> MCP Servers &amp; Plugins — External Tools on Demand</a>
   <ul class="collapse">
-  <li><a href="#the-six-layer-permission-stack" id="toc-the-six-layer-permission-stack" class="nav-link" data-scroll-target="#the-six-layer-permission-stack"><span class="header-section-number">5.6.1</span> The Six-Layer Permission Stack</a></li>
-  <li><a href="#troubleshooting-prompts-fire-despite-bypasspermissions" id="toc-troubleshooting-prompts-fire-despite-bypasspermissions" class="nav-link" data-scroll-target="#troubleshooting-prompts-fire-despite-bypasspermissions"><span class="header-section-number">5.6.2</span> Troubleshooting: Prompts Fire Despite <code>bypassPermissions</code></a></li>
-  <li><a href="#the-plan-bypass-handoff-recommended-daily-driver" id="toc-the-plan-bypass-handoff-recommended-daily-driver" class="nav-link" data-scroll-target="#the-plan-bypass-handoff-recommended-daily-driver"><span class="header-section-number">5.6.3</span> The Plan → Bypass Handoff (Recommended Daily Driver)</a></li>
-  <li><a href="#sec-session-management" id="toc-sec-session-management" class="nav-link" data-scroll-target="#sec-session-management"><span class="header-section-number">5.6.4</span> Session Management</a></li>
+  <li><a href="#where-mcp-servers-are-configured-mcp_config.json" id="toc-where-mcp-servers-are-configured-mcp_config.json" class="nav-link" data-scroll-target="#where-mcp-servers-are-configured-mcp_config.json"><span class="header-section-number">5.5.1</span> Where MCP Servers Are Configured (<code>mcp_config.json</code>)</a></li>
+  <li><a href="#example-the-templates-bundled-wrds-mcp-plugin" id="toc-example-the-templates-bundled-wrds-mcp-plugin" class="nav-link" data-scroll-target="#example-the-templates-bundled-wrds-mcp-plugin"><span class="header-section-number">5.5.2</span> Example: The Template’s Bundled WRDS MCP Plugin</a></li>
+  <li><a href="#academic-mcp-servers-referenced-by-this-template" id="toc-academic-mcp-servers-referenced-by-this-template" class="nav-link" data-scroll-target="#academic-mcp-servers-referenced-by-this-template"><span class="header-section-number">5.5.3</span> Academic MCP Servers Referenced by This Template</a></li>
+  <li><a href="#plugins-packaging-reusable-bundles" id="toc-plugins-packaging-reusable-bundles" class="nav-link" data-scroll-target="#plugins-packaging-reusable-bundles"><span class="header-section-number">5.5.4</span> Plugins — Packaging Reusable Bundles</a></li>
+  <li><a href="#how-mcp-connects-to-skills-subagents-and-permissions" id="toc-how-mcp-connects-to-skills-subagents-and-permissions" class="nav-link" data-scroll-target="#how-mcp-connects-to-skills-subagents-and-permissions"><span class="header-section-number">5.5.5</span> How MCP Connects to Skills, Subagents, and Permissions</a></li>
   </ul></li>
-  <li><a href="#sec-effort" id="toc-sec-effort" class="nav-link" data-scroll-target="#sec-effort"><span class="header-section-number">5.7</span> Effort Levels — Cost vs.&nbsp;Thoroughness</a></li>
+  <li><a href="#agents---specialized-reviewers" id="toc-agents---specialized-reviewers" class="nav-link" data-scroll-target="#agents---specialized-reviewers"><span class="header-section-number">5.6</span> Agents — Specialized Reviewers</a>
+  <ul class="collapse">
+  <li><a href="#agent-anatomy" id="toc-agent-anatomy" class="nav-link" data-scroll-target="#agent-anatomy"><span class="header-section-number">5.6.1</span> Agent Anatomy</a></li>
+  <li><a href="#the-monolithic-audit-anti-pattern-vs.-fresh-context-isolation" id="toc-the-monolithic-audit-anti-pattern-vs.-fresh-context-isolation" class="nav-link" data-scroll-target="#the-monolithic-audit-anti-pattern-vs.-fresh-context-isolation"><span class="header-section-number">5.6.2</span> The Monolithic Audit Anti-Pattern vs.&nbsp;Fresh-Context Isolation</a></li>
+  <li><a href="#multi-model-strategy-cost-vs-quality" id="toc-multi-model-strategy-cost-vs-quality" class="nav-link" data-scroll-target="#multi-model-strategy-cost-vs-quality"><span class="header-section-number">5.6.3</span> Multi-Model Strategy: Cost vs.&nbsp;Quality</a></li>
+  <li><a href="#sec-agent-config" id="toc-sec-agent-config" class="nav-link" data-scroll-target="#sec-agent-config"><span class="header-section-number">5.6.4</span> Advanced Agent Configuration</a></li>
+  <li><a href="#sec-cost" id="toc-sec-cost" class="nav-link" data-scroll-target="#sec-cost"><span class="header-section-number">5.6.5</span> Quota- and Cost-Conscious Composition: Caching, Routing, and Diagnostics</a></li>
+  </ul></li>
+  <li><a href="#settings---permissions-and-hooks" id="toc-settings---permissions-and-hooks" class="nav-link" data-scroll-target="#settings---permissions-and-hooks"><span class="header-section-number">5.7</span> Settings — Permissions and Presets</a>
+  <ul class="collapse">
+  <li><a href="#permission-presets" id="toc-permission-presets" class="nav-link" data-scroll-target="#permission-presets"><span class="header-section-number">5.7.1</span> Permission Presets</a></li>
+  <li><a href="#precedence-troubleshooting-unexpected-prompts" id="toc-precedence-troubleshooting-unexpected-prompts" class="nav-link" data-scroll-target="#precedence-troubleshooting-unexpected-prompts"><span class="header-section-number">5.7.2</span> Precedence &amp; Troubleshooting Unexpected Prompts</a></li>
+  <li><a href="#the-plan-execute-workflow-recommended-daily-driver" id="toc-the-plan-execute-workflow-recommended-daily-driver" class="nav-link" data-scroll-target="#the-plan-execute-workflow-recommended-daily-driver"><span class="header-section-number">5.7.3</span> The Plan → Execute Workflow (Recommended Daily Driver)</a></li>
+  <li><a href="#sec-session-management" id="toc-sec-session-management" class="nav-link" data-scroll-target="#sec-session-management"><span class="header-section-number">5.7.4</span> Session Management</a></li>
+  </ul></li>
   <li><a href="#memory---cross-session-persistence" id="toc-memory---cross-session-persistence" class="nav-link" data-scroll-target="#memory---cross-session-persistence"><span class="header-section-number">5.8</span> Memory — Cross-Session Persistence</a>
   <ul class="collapse">
   <li><a href="#level-3-memory-project-corrections-memory.md" id="toc-level-3-memory-project-corrections-memory.md" class="nav-link" data-scroll-target="#level-3-memory-project-corrections-memory.md"><span class="header-section-number">5.8.1</span> Level 3 Memory: Project Corrections (<code>MEMORY.md</code>)</a></li>
@@ -333,7 +343,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span id="sec-blocks" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The Building Blocks</span></span></h1>
+<h1 class="title"><span id="sec-blocks" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The System Components</span></span></h1>
 </div>
 
 
@@ -351,13 +361,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>In <a href="04-context-and-memory.html">Chapter 4</a>, we established the core principles of working memory, the three-tier memory hierarchy, and the power of <strong>Progressive Disclosure</strong> in preserving the LLM’s finite attention budget.</p>
-<p>Now, we translate those principles into concrete code, configuration files, and workflows. Antigravity organizes progressive disclosure across <strong>five foundational configuration layers</strong> that work together like the operating system for your research repository:</p>
+<p>Now, we translate those principles into concrete code, configuration files, and workflows. Antigravity organizes progressive disclosure across <strong>six foundational configuration layers</strong> that work together like the operating system for your research repository:</p>
 <ol type="1">
 <li><strong>The Constitutional Core (<code>GEMINI.md</code>):</strong> Always-on foundational standards and project layout (Tier 1 of Progressive Disclosure).</li>
 <li><strong>Domain Rules (<code>.agents/rules/</code>):</strong> Path-scoped guidelines that load just-in-time when matching files are edited (Tier 2).</li>
 <li><strong>Modular Skills (<code>.agents/skills/</code>):</strong> Multi-step procedural workflows invoked on-demand via slash commands (Tier 2).</li>
+<li><strong>MCP Servers &amp; Plugins (<code>.agents/plugins/*/mcp_config.json</code> &amp; <code>~/.gemini/config/mcp_config.json</code>):</strong> Standardized bridges to external databases and research services whose tool schemas load on demand (Tier 3).</li>
 <li><strong>Specialized Subagents (<code>.agents/agents/</code>):</strong> Fresh-context reviewers deployed when tasks satisfy the Subagent Justification Test.</li>
-<li><strong>Settings &amp; Lifecycle Hooks (<code>.agents/settings.json</code>):</strong> Deterministic permission boundaries and event-driven automation that run outside the context window.</li>
+<li><strong>Settings &amp; Lifecycle Hooks (<code>.agents/settings.json</code> &amp; <code>.agents/hooks.json</code>):</strong> Deterministic permission boundaries and event-driven automation that run outside the context window.</li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -381,58 +392,66 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="gemini.md-your-projects-constitution" class="level2" data-number="5.1">
 <h2 data-number="5.1" class="anchored" data-anchor-id="gemini.md-your-projects-constitution"><span class="header-section-number">5.1</span> GEMINI.md — Your Project’s Constitution</h2>
 <p><code>GEMINI.md</code> is the single most important file in your repository. It embodies <strong>Tier 1 (The Constitutional Core)</strong> of Progressive Disclosure. Gemini reads it at the start of every session.</p>
-<p>As introduced in <a href="04-context-and-memory.html#the-rule-budget--progressive-disclosure">Chapter 4</a>, LLMs operate under a finite <strong>rule budget</strong>: <strong>Gemini reliably follows about 100–150 custom instructions.</strong> Your system prompt already uses ~50, leaving ~100–150 for your project. GEMINI.md and always-on rules share this budget.</p>
-<p>This means GEMINI.md should be a <strong>slim constitution</strong> — short directives and pointers, not comprehensive documentation. Aim for ~120 lines:</p>
+<p>As introduced in <a href="04-context-and-memory.html#the-rule-budget--progressive-disclosure">Chapter 4</a>, always-loaded instructions operate under a tight <strong>rule budget</strong>: keep <code>GEMINI.md</code> <strong>under 200 lines</strong> (ideally <strong>~100–150 lines</strong>) and limit always-on directives to roughly <strong>15–20 core constraints</strong>. Past ~200 lines, context bloat raises inference costs by <strong>20%+</strong> and can hurt task accuracy (<a href="https://arxiv.org/abs/2602.11988">Gloaguen et al., 2026</a>; <a href="https://arxiv.org/abs/2606.15828">dos Santos et al., 2026</a>), while stacking interacting rules still triggers silent rule drops (<a href="https://arxiv.org/abs/2608.02639">Anand &amp; Chattaraj, 2026</a>). <code>GEMINI.md</code> and always-on rules share both this attention budget and Antigravity’s hard cap (<strong>24 KB per file; 20,000 tokens combined</strong>).</p>
+<p>This means <code>GEMINI.md</code> should be a <strong>slim constitution</strong> — short directives and pointers, not comprehensive documentation. Aim for ~120–160 lines:</p>
 <ul>
-<li><strong>Core principles</strong> — 4–5 bullets (plan-first, verify-after, quality gates, LEARN tags)</li>
+<li><strong>Scope discipline</strong> — do only what was asked; ask before adding adjacent files or tooling</li>
+<li><strong>Core principles &amp; pointers</strong> — 5 bullets (plan-first, verify-after, single source of truth, quality gates, LEARN tags) plus short links to verification, writing, and repo-hygiene rules</li>
 <li><strong>Folder structure</strong> — where everything lives</li>
-<li><strong>Commands</strong> — compilation, deployment, key tools</li>
-<li><strong>Customization tables</strong> — Beamer environments, CSS classes</li>
-<li><strong>Current state</strong> — what’s done, what’s in progress</li>
-<li><strong>Skill quick reference</strong> — table of available skills</li>
+<li><strong>Commands &amp; quality thresholds</strong> — compilation/deployment shell commands and advisory 80/90/95 score gates</li>
+<li><strong>Skills quick reference</strong> — workflow-grouped slash commands (pointing to <code>README.md</code> for the full index)</li>
+<li><strong>Customization tables &amp; current state</strong> — Beamer environments, CSS classes, and lecture/paper status</li>
 </ul>
 <p>Move everything else into <code>.agents/rules/</code> files (with path-scoping so they only load when relevant).</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># GEMINI.MD --- My Project</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># GEMINI.md --- Academic Project Development with Antigravity</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>**Project:** <span class="co">[</span><span class="ot">Your Project Name</span><span class="co">]</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>**Institution:** <span class="co">[</span><span class="ot">Your Institution</span><span class="co">]</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Core Principles</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Plan-first** — enter plan mode before non-trivial tasks</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Verify-after** — compile/render and check before reporting done</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Quality gates** — 80 to commit, 90 for PR, 95 for excellence</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**LEARN tags** — persist corrections in MEMORY.md</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**Single source of truth** — Beamer is authoritative; derive, don't duplicate</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quick Reference</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Command <span class="pp">|</span> What It Does <span class="pp">|</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="pp">|---------|-------------|</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`compile-latex [file]`</span> <span class="pp">|</span> 3-pass XeLaTeX compilation <span class="pp">|</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`proofread [file]`</span> <span class="pp">|</span> Grammar/typo review <span class="pp">|</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`deploy [Lecture]`</span> <span class="pp">|</span> Render and deploy to GitHub Pages <span class="pp">|</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>**Project:** <span class="co">[</span><span class="ot">YOUR PROJECT NAME</span><span class="co">]</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>**Institution:** <span class="co">[</span><span class="ot">YOUR INSTITUTION</span><span class="co">]</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>**Branch:** main</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## Scope Discipline</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>**Do exactly what was asked — nothing adjacent.** Before adding anything not named in the request, ask.</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">## Core Principles</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Plan first** -- enter plan mode before non-trivial tasks; save plans to <span class="in">`quality_reports/plans/`</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Verify after** -- compile or render <span class="in">`.tex`</span>, <span class="in">`.qmd`</span>, and <span class="in">`.R`</span> changes before reporting done</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Single source of truth** -- Beamer <span class="in">`.tex`</span> is authoritative; Quarto <span class="in">`.qmd`</span> derives from it</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Quality gates** -- nothing ships below 80/100 (80 commit / 90 PR / 95 excellence)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**[LEARN] tags** -- save corrections to <span class="in">`MEMORY.md`</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>Pointers: <span class="in">`verification-ladder.md`</span> · <span class="in">`writing-with-ai.md`</span> · <span class="in">`repo-hygiene.md`</span> · <span class="in">`quality_reports/qualification/LEDGER.md`</span> (<span class="in">`/vaccinate`</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="fu">## Skills Quick Reference</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Slides / teaching:** <span class="in">`/create-lecture`</span> <span class="in">`/compile-latex`</span> <span class="in">`/deploy`</span> <span class="in">`/qa-quarto`</span> <span class="in">`/econ-slides`</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Papers / review:** <span class="in">`/review-paper`</span> <span class="in">`/econ-referee`</span> <span class="in">`/verify-claims`</span> <span class="in">`/proofread`</span> <span class="in">`/humanize`</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Data / reproducibility:** <span class="in">`/data-analysis`</span> <span class="in">`/audit-reproducibility`</span> <span class="in">`/replication-package`</span> <span class="in">`/wrds`</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Meta / workflow:** <span class="in">`/onboard`</span> <span class="in">`/commit`</span> <span class="in">`/learn`</span> <span class="in">`/checkpoint`</span> <span class="in">`/context-status`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="rules---domain-knowledge-that-auto-loads" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="rules---domain-knowledge-that-auto-loads"><span class="header-section-number">5.2</span> Rules — Domain Knowledge That Auto-Loads</h2>
+<p>Rules are Markdown files in <code>.agents/rules/</code> that encode your project’s standards and load automatically as Gemini works. To keep context lean, most rules are <em>path-scoped</em>—the practical mechanism behind <strong>Tier 2 of Progressive Disclosure</strong> (<a href="04-context-and-memory.html#the-architecture-of-progressive-disclosure">Chapter 4</a>). Adding a <code>paths:</code> field to a rule’s YAML frontmatter tells Gemini to load it only when working on matching files, preventing context pollution and preserving the agent’s attention budget.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Keep It Lean
+<span class="screen-reader-only">Note</span>What Is YAML Frontmatter?
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>GEMINI.md loads every session. If it exceeds ~150 lines, Gemini starts ignoring rules silently. Put detailed standards in path-scoped rules (<code>.agents/rules/</code>) instead — they only load when Gemini works on matching files, so they don’t compete for attention.</p>
+<p><strong>YAML</strong> stands for <strong>YAML Ain’t Markup Language</strong> (originally <em>Yet Another Markup Language</em>)—a lightweight, human-readable format for writing structured <code>key: value</code> settings using plain text and indentation.</p>
+<p>In Markdown files (including rules, skills, and agents), <strong>YAML frontmatter</strong> is the short configuration block placed at the very top of the file between two triple-dash (<code>---</code>) lines. Antigravity reads this header to learn metadata—such as which file paths trigger a rule, or a skill’s name and description—before reading the Markdown instructions below it.</p>
 </div>
 </div>
-</section>
-<section id="rules---domain-knowledge-that-auto-loads" class="level2" data-number="5.2">
-<h2 data-number="5.2" class="anchored" data-anchor-id="rules---domain-knowledge-that-auto-loads"><span class="header-section-number">5.2</span> Rules — Domain Knowledge That Auto-Loads</h2>
-<p>Rules are markdown files in <code>.agents/rules/</code> that Gemini loads automatically. They encode your project’s standards. Path-scoping is the practical mechanism that implements <strong>Tier 2 of Progressive Disclosure</strong> (introduced in <a href="04-context-and-memory.html#the-architecture-of-progressive-disclosure">Chapter 4</a>): rules with a <code>paths:</code> YAML frontmatter only load when Gemini works on matching files, preventing context pollution and preserving the agent’s attention budget.</p>
+</div>
 <p><strong>Always-on rules</strong> (no <code>paths:</code> frontmatter) load every session. Keep these few and focused:</p>
 <pre><code>.agents/rules/
 ├── plan-first-workflow.md       # ~83 lines — plan before you build
 ├── orchestrator-protocol.md     # ~42 lines — contractor mode loop
-├── session-logging.md           # ~23 lines — three logging triggers
-└── meta-governance.md           # ~251 lines — template vs working project</code></pre>
+└── session-logging.md           # ~23 lines — three logging triggers</code></pre>
 <p><strong>Path-scoped rules</strong> load only when relevant:</p>
 <pre><code>.agents/rules/
 ├── r-code-conventions.md        # paths: ["**/*.R"] — R standards
@@ -442,8 +461,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 ├── exploration-folder-protocol.md  # paths: ["explorations/**"] — sandbox rules
 ├── orchestrator-research.md     # paths: ["scripts/**/*.R", "explorations/**"] — simple loop
 └── ...20 path-scoped rules total</code></pre>
-<p>The first three always-on rules total ~148 lines of actionable instructions. <code>meta-governance</code> is a reference document for the template’s dual nature (working project vs.&nbsp;public template) and loads passively. Path-scoped rules add rich, domain-specific guidance exactly when Gemini needs it.</p>
-<p><strong>Sync vs.&nbsp;translate:</strong> The <code>beamer-quarto-sync</code> rule handles incremental edits — fix a typo in Beamer, same fix goes to Quarto. The <code>translate-to-quarto</code> skill is for full initial translation of a new lecture. Translate once, sync thereafter.</p>
+<p>These three always-on rules total ~148 lines of actionable instructions. Path-scoped rules add rich, domain-specific guidance exactly when Gemini needs it.</p>
 <p><strong>Why rules matter:</strong> Without them, Gemini will use generic defaults. With them, Gemini follows <em>your</em> standards consistently across sessions.</p>
 <section id="example-path-scoped-r-code-conventions-rule" class="level3" data-number="5.2.1">
 <h3 data-number="5.2.1" class="anchored" data-anchor-id="example-path-scoped-r-code-conventions-rule"><span class="header-section-number">5.2.1</span> Example: Path-Scoped R Code Conventions Rule</h3>
@@ -491,21 +509,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="skills---reusable-slash-commands" class="level2" data-number="5.4">
 <h2 data-number="5.4" class="anchored" data-anchor-id="skills---reusable-slash-commands"><span class="header-section-number">5.4</span> Skills — Reusable Slash Commands</h2>
 <p>Skills represent <strong>Tier 2 (Modular Execution)</strong> of Progressive Disclosure: multi-step, expert procedural workflows that remain dormant on disk until explicitly invoked via <code>/command</code>. By keeping deep recipes out of <code>GEMINI.md</code>, skills incur zero static prompt overhead until needed.</p>
-<p>Each skill lives in <code>.agents/skills/[name]/SKILL.md</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> compile-latex</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> Compile LaTeX with 3-pass XeLaTeX + bibtex</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">argument-hint</span><span class="kw">:</span><span class="at"> </span><span class="st">"[filename without .tex extension]"</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<p>Each skill lives in <code>.agents/skills/[name]/SKILL.md</code>.</p>
+<section id="example-a-minimal-skill.md-compile-latex" class="level3" data-number="5.4.1">
+<h3 data-number="5.4.1" class="anchored" data-anchor-id="example-a-minimal-skill.md-compile-latex"><span class="header-section-number">5.4.1</span> Example: A Minimal <code>SKILL.md</code> (<code>compile-latex</code>)</h3>
+<p>For illustration, here is a simplified example of a <code>SKILL.md</code> file showing its two parts — YAML frontmatter at the top, followed by the step-by-step workflow instructions:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="an">name:</span><span class="co"> compile-latex</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> Compile LaTeX with 3-pass XeLaTeX + bibtex</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="an">argument-hint:</span><span class="co"> "[filename without .tex extension]"</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Steps:</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="at">1. cd to Slides/</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="at">2. Run xelatex pass 1</span></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="at">3. Run bibtex</span></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="at">4. Run xelatex pass 2</span></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="at">5. Run xelatex pass 3</span></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="at">6. Check for errors</span></span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="at">7. Report results</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="fu"># Steps:</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>cd to Slides/</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Run xelatex pass 1</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Run bibtex</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Run xelatex pass 2</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Run xelatex pass 3</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>Check for errors</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="ss">7. </span>Report results</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Skills you get in the template:</strong></p>
 <table class="caption-top table">
 <colgroup>
@@ -564,17 +585,127 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Built-In Skills
+<span class="screen-reader-only">Note</span>Built-In Slash Commands &amp; Skills
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Antigravity ships with built-in skills beyond this template’s 131: <code>/batch</code> orchestrates parallel refactoring across your codebase (using git worktrees for isolation), <code>/simplify</code> runs 3-agent code review and applies fixes, and <code>/debug</code> helps troubleshoot sessions. These complement the academic skills above.</p>
+<p>Beyond this template’s 141 academic skills, Antigravity ships with built-in slash commands—such as <code>/plan</code> (step-by-step planning before editing), <code>/grill-me</code> (interactive design interview), <code>/goal</code> (autonomous long-running execution), <code>/teamwork</code> (multi-agent collaboration), <code>/boost</code> (deep multi-perspective reasoning), <code>/compact</code> (context summarization), <code>/schedule</code> (timers and recurring jobs), and <code>/learn</code> (saving corrections)—plus built-in skills for automation, interactive visualizations (<code>generative_ui</code>), and migrating settings from other agents.</p>
 </div>
 </div>
 </section>
-<section id="agents---specialized-reviewers" class="level2" data-number="5.5">
-<h2 data-number="5.5" class="anchored" data-anchor-id="agents---specialized-reviewers"><span class="header-section-number">5.5</span> Agents — Specialized Reviewers</h2>
-<p>Agents are the real power of this system. Each agent is an expert in one dimension of quality:</p>
+</section>
+<section id="mcp-servers---external-tools-on-demand" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="mcp-servers---external-tools-on-demand"><span class="header-section-number">5.5</span> MCP Servers &amp; Plugins — External Tools on Demand</h2>
+<p>While skills encode <em>procedures</em> inside the repository, many academic workflows also need live access to external systems—institutional databases like WRDS, local statistical engines like Stata, SEC EDGAR filings, or your email and calendar. The <strong><a href="https://modelcontextprotocol.io">Model Context Protocol (MCP)</a></strong> is an open standard that gives Antigravity a structured, two-way bridge to external tools and data sources (see <a href="https://antigravity.google/docs/mcp">MCP in Antigravity</a>).</p>
+<p>In <a href="04-context-and-memory.html#the-architecture-of-progressive-disclosure">Chapter 4</a>, we introduced <strong>Tier 3 (Deferred Tools)</strong> of Progressive Disclosure. MCP is how Tier 3 operates in practice: rather than dumping dozens of verbose API specifications into <code>GEMINI.md</code> at session startup, Antigravity registers lightweight tool names first and retrieves full JSON parameter schemas only when Gemini actually invokes a tool.</p>
+<section id="where-mcp-servers-are-configured-mcp_config.json" class="level3" data-number="5.5.1">
+<h3 data-number="5.5.1" class="anchored" data-anchor-id="where-mcp-servers-are-configured-mcp_config.json"><span class="header-section-number">5.5.1</span> Where MCP Servers Are Configured (<code>mcp_config.json</code>)</h3>
+<p>MCP servers are declared in JSON under an <code>mcpServers</code> map in <code>mcp_config.json</code>, at either project or machine scope:</p>
+<ul>
+<li><strong>Project-scoped (via plugin):</strong> <code>.agents/plugins/&lt;plugin_name&gt;/mcp_config.json</code> paired with a <code>plugin.json</code> manifest. Checking this into Git means coauthors automatically inherit the server wiring when they open the repository.</li>
+<li><strong>Global (machine-wide):</strong> <code>~/.gemini/config/mcp_config.json</code>. Servers here apply across every Antigravity workspace on your computer—ideal for personal tools such as Stata, reference managers, or email/calendar integrations.</li>
+</ul>
+<p>An MCP server either runs <strong>locally on your computer</strong> (launched via a <code>command</code> and <code>args</code>, such as <code>wrds-mcp</code> or <code>stata-mcp</code>) or connects to a <strong>hosted web service</strong> (via a <code>url</code>, such as Notion). To inspect which servers are active and which tools they expose in a running session, open <strong>Additional Options (<code>...</code>) → MCP Servers</strong> in the Antigravity App.</p>
+</section>
+<section id="example-the-templates-bundled-wrds-mcp-plugin" class="level3" data-number="5.5.2">
+<h3 data-number="5.5.2" class="anchored" data-anchor-id="example-the-templates-bundled-wrds-mcp-plugin"><span class="header-section-number">5.5.2</span> Example: The Template’s Bundled WRDS MCP Plugin</h3>
+<p>This template ships a ready-to-use <strong>WRDS MCP</strong> server in <code>mcp/wrds-mcp/</code> and wires it into the workspace as a project plugin under <code>.agents/plugins/wrds-tools/</code>:</p>
+<pre class="text"><code>.agents/plugins/wrds-tools/
+├── plugin.json          # Declares the plugin manifest
+└── mcp_config.json      # Wires the bundled mcp/wrds-mcp server</code></pre>
+<p>Inside <code>.agents/plugins/wrds-tools/mcp_config.json</code>, the server runs as a local Python process:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"mcpServers"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"wrds"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"command"</span><span class="fu">:</span> <span class="st">"python3"</span><span class="fu">,</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"args"</span><span class="fu">:</span> <span class="ot">[</span><span class="st">"-m"</span><span class="ot">,</span> <span class="st">"wrds_mcp.server"</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"env"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"PYTHONPATH"</span><span class="fu">:</span> <span class="st">"${workspaceFolder}/mcp/wrds-mcp"</span><span class="fu">,</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"WRDS_USERNAME"</span><span class="fu">:</span> <span class="st">"${env:WRDS_USERNAME}"</span><span class="fu">,</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"WRDS_PASSWORD"</span><span class="fu">:</span> <span class="st">"${env:WRDS_PASSWORD}"</span><span class="fu">,</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"WRDS_TUNNEL_PORT"</span><span class="fu">:</span> <span class="st">"49600"</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Once connected (after starting the included SSH tunnel script <code>mcp/wrds-mcp/tunnel/tunnel_up.sh</code> to satisfy Duo MFA), the server exposes nine specialized tools—including <code>wrds_list_libraries</code>, <code>wrds_list_tables</code>, <code>wrds_describe_table</code>, <code>wrds_sample_data</code>, <code>wrds_run_sql</code>, <code>wrds_download_data</code>, <code>wrds_get_crsp_returns</code>, <code>wrds_get_compustat</code>, and <code>wrds_merge_crsp_compustat</code>.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Credential Hygiene in <code>mcp_config.json</code>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Never hardcode institutional passwords, database credentials, or API tokens inside a repository’s <code>mcp_config.json</code>. Always reference local shell environment variables (such as <code>${env:WRDS_USERNAME}</code> and <code>${env:WRDS_PASSWORD}</code>) so secrets stay out of Git history and shared forks.</p>
+</div>
+</div>
+</section>
+<section id="academic-mcp-servers-referenced-by-this-template" class="level3" data-number="5.5.3">
+<h3 data-number="5.5.3" class="anchored" data-anchor-id="academic-mcp-servers-referenced-by-this-template"><span class="header-section-number">5.5.3</span> Academic MCP Servers Referenced by This Template</h3>
+<p>Only <code>wrds</code> ships bundled and pre-wired in this template; the other MCP servers below are external integrations that template skills know how to use once you install or connect them in your own Antigravity setup.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Server</th>
+<th>Status in Template</th>
+<th>Paired Skill(s) &amp; Rules</th>
+<th>Academic Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>wrds</code></td>
+<td><strong>Bundled &amp; wired</strong> (<code>mcp/wrds-mcp/</code> + <code>.agents/plugins/wrds-tools/</code>)</td>
+<td><code>/wrds</code></td>
+<td>Compustat, CRSP, CCM merges, schema browsing, read-only WRDS SQL queries</td>
+</tr>
+<tr class="even">
+<td><code>stata-mcp</code></td>
+<td><strong>Bring your own</strong> (add <code>uvx stata-mcp</code> in <code>~/.gemini/config/mcp_config.json</code>)</td>
+<td><code>/stata-replication</code>, <code>stata-code-conventions.md</code></td>
+<td>Command-guarded Stata <code>.do</code> execution with RAM monitoring</td>
+</tr>
+<tr class="odd">
+<td><code>sec-edgar-mcp</code></td>
+<td><strong>Bring your own</strong> (add <code>uvx sec-edgar-mcp</code> in <code>~/.gemini/config/mcp_config.json</code>)</td>
+<td><code>/sec-edgar</code></td>
+<td>Live SEC filings, XBRL financial facts, and Forms 3/4/5</td>
+</tr>
+<tr class="even">
+<td>Gmail, Google Calendar, Notion</td>
+<td><strong>Bring your own</strong> (connect via Antigravity plugins or <code>~/.gemini/config/mcp_config.json</code>)</td>
+<td><code>/triage-inbox</code>, <code>notion-research-documentation</code></td>
+<td>Inbox/calendar triage and structured research note retrieval</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="plugins-packaging-reusable-bundles" class="level3" data-number="5.5.4">
+<h3 data-number="5.5.4" class="anchored" data-anchor-id="plugins-packaging-reusable-bundles"><span class="header-section-number">5.5.4</span> Plugins — Packaging Reusable Bundles</h3>
+<p>In Antigravity, a <strong>plugin</strong> (<code>.agents/plugins/&lt;name&gt;/</code> in a repo, or <code>~/.gemini/config/plugins/&lt;name&gt;/</code> globally) is a portable folder marked by a <code>plugin.json</code> manifest that can bundle <code>mcp_config.json</code>, <code>hooks.json</code>, <code>rules/</code>, and <code>skills/</code> into one toggleable unit. Individual users can enable or disable any plugin in Antigravity Settings or via the CLI (<code>agy plugin enable</code> / <code>agy plugin disable</code>), and those on/off preferences are saved outside the plugin directory so updates never overwrite them.</p>
+</section>
+<section id="how-mcp-connects-to-skills-subagents-and-permissions" class="level3" data-number="5.5.5">
+<h3 data-number="5.5.5" class="anchored" data-anchor-id="how-mcp-connects-to-skills-subagents-and-permissions"><span class="header-section-number">5.5.5</span> How MCP Connects to Skills, Subagents, and Permissions</h3>
+<p>MCP does not replace the other configuration layers—it slots into them:</p>
+<ul>
+<li><strong>Skills supply domain guardrails:</strong> An MCP server gives Gemini <em>access</em> to a database; the companion skill supplies the research discipline (for example, <code>/wrds</code> enforces standard Compustat <code>INDL</code>/<code>STD</code>/<code>D</code>/<code>C</code> and CRSP filters plus sample inspection before reporting query success).</li>
+<li><strong>Subagents scope MCP access:</strong> Custom agents in <code>.agents/agents/&lt;name&gt;.md</code> can declare <code>mcpServers:</code> in their YAML frontmatter (see <a href="#sec-agent-config">Advanced Agent Configuration</a>) so only designated agents can invoke external services.</li>
+<li><strong>Permissions gate every call:</strong> Under <strong>Default</strong> and <strong>Auto</strong> permission presets, MCP tool calls prompt for approval unless explicitly covered by an <code>mcp(...)</code> rule (see <a href="#settings---permissions-and-hooks">Settings — Permissions and Presets</a>).</li>
+</ul>
+</section>
+</section>
+<section id="agents---specialized-reviewers" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="agents---specialized-reviewers"><span class="header-section-number">5.6</span> Agents — Specialized Reviewers</h2>
+<p>Subagents are isolated, single-purpose sessions defined in <code>.agents/agents/</code>. Rather than handling everything in the main conversation, each agent focuses on one specific dimension of review or specialized work:</p>
 <pre><code>.agents/agents/
 +-- proofreader.md        # Grammar, typos, consistency
 +-- slide-auditor.md      # Visual layout, overflow, spacing
@@ -592,32 +723,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 +-- paper-reviewer.md     # Gates workstream completion
 +-- coder.md              # Runs computational experiments
 +-- lean-prover.md        # Formalizes proofs in Lean 4</code></pre>
-<section id="agent-anatomy" class="level3" data-number="5.5.1">
-<h3 data-number="5.5.1" class="anchored" data-anchor-id="agent-anatomy"><span class="header-section-number">5.5.1</span> Agent Anatomy</h3>
+<section id="agent-anatomy" class="level3" data-number="5.6.1">
+<h3 data-number="5.6.1" class="anchored" data-anchor-id="agent-anatomy"><span class="header-section-number">5.6.1</span> Agent Anatomy</h3>
 <p>Each agent file has YAML frontmatter + detailed instructions:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="an">name:</span><span class="co"> proofreader</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> Reviews slides for grammar, typos, and consistency</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu"># Proofreader Agent</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="fu">## Role</span></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>You are an expert academic proofreader reviewing lecture slides.</span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="fu">## What to Check</span></span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Grammar and spelling errors</span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Inconsistent notation</span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Missing or broken citations</span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Content overflow (text exceeding slide bounds)</span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a><span class="fu">## Report Format</span></span>
-<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>Save findings to: quality_reports/<span class="co">[</span><span class="ot">FILENAME</span><span class="co">]</span>_report.md</span>
-<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a><span class="fu">## Severity Levels</span></span>
-<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Critical:** Math errors, broken citations</span>
-<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Major:** Grammar errors, overflow</span>
-<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Minor:** Style inconsistencies</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="an">name:</span><span class="co"> proofreader</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> Reviews slides for grammar, typos, and consistency</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="fu"># Proofreader Agent</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="fu">## Role</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>You are an expert academic proofreader reviewing lecture slides.</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="fu">## What to Check</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Grammar and spelling errors</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Inconsistent notation</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Missing or broken citations</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Content overflow (text exceeding slide bounds)</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a><span class="fu">## Report Format</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>Save findings to: quality_reports/<span class="co">[</span><span class="ot">FILENAME</span><span class="co">]</span>_report.md</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a><span class="fu">## Severity Levels</span></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Critical:** Math errors, broken citations</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Major:** Grammar errors, overflow</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Minor:** Style inconsistencies</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -633,8 +764,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="the-monolithic-audit-anti-pattern-vs.-fresh-context-isolation" class="level3" data-number="5.5.2">
-<h3 data-number="5.5.2" class="anchored" data-anchor-id="the-monolithic-audit-anti-pattern-vs.-fresh-context-isolation"><span class="header-section-number">5.5.2</span> The Monolithic Audit Anti-Pattern vs.&nbsp;Fresh-Context Isolation</h3>
+<section id="the-monolithic-audit-anti-pattern-vs.-fresh-context-isolation" class="level3" data-number="5.6.2">
+<h3 data-number="5.6.2" class="anchored" data-anchor-id="the-monolithic-audit-anti-pattern-vs.-fresh-context-isolation"><span class="header-section-number">5.6.2</span> The Monolithic Audit Anti-Pattern vs.&nbsp;Fresh-Context Isolation</h3>
 <p>When presented with a comprehensive academic audit, the intuitive beginner approach is to give a single agent one massive prompt:</p>
 <blockquote class="blockquote">
 <p><em>“Please review this paper for econometric identification, proofread all grammar, check that all 80 citations exist in the .bib file, verify the TikZ diagram layouts, and improve the writing style.”</em></p>
@@ -644,8 +775,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Attention Splitting:</strong> Conditioned on a massive prompt with competing goals, the model skims the paper, catches a few surface typos, and completely overlooks the wrong subscript in Equation 14 or the missing citation in Section 4.</li>
 <li><strong>Self-Confirmation Bias:</strong> If the same agent that wrote the text or derived the equations reviews them in the same session, it instinctively defends its earlier logic and rubber-stamps its own output.</li>
 </ol>
-<section id="multi-agent-context-isolation-for-audits" class="level4" data-number="5.5.2.1">
-<h4 data-number="5.5.2.1" class="anchored" data-anchor-id="multi-agent-context-isolation-for-audits"><span class="header-section-number">5.5.2.1</span> Multi-Agent Context Isolation for Audits</h4>
+<section id="multi-agent-context-isolation-for-audits" class="level4" data-number="5.6.2.1">
+<h4 data-number="5.6.2.1" class="anchored" data-anchor-id="multi-agent-context-isolation-for-audits"><span class="header-section-number">5.6.2.1</span> Multi-Agent Context Isolation for Audits</h4>
 <p>The architectural solution is <strong>fresh-context subagent isolation</strong>. Instead of one agent doing five review jobs with divided attention and confirmation bias, the orchestrator dispatches <strong>multiple specialized subagents in parallel</strong>:</p>
 <pre><code>                                 ┌───────────────────────┐
                                  │   Orchestrator Agent  │
@@ -674,8 +805,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Because each subagent starts with a clean context window, it operates at maximum attention capacity, completely free from context pollution.</p>
 </section>
 </section>
-<section id="multi-model-strategy-cost-vs-quality" class="level3" data-number="5.5.3">
-<h3 data-number="5.5.3" class="anchored" data-anchor-id="multi-model-strategy-cost-vs-quality"><span class="header-section-number">5.5.3</span> Multi-Model Strategy: Cost vs.&nbsp;Quality</h3>
+<section id="multi-model-strategy-cost-vs-quality" class="level3" data-number="5.6.3">
+<h3 data-number="5.6.3" class="anchored" data-anchor-id="multi-model-strategy-cost-vs-quality"><span class="header-section-number">5.6.3</span> Multi-Model Strategy: Cost vs.&nbsp;Quality</h3>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -686,64 +817,76 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>In the Antigravity workflow, model selection is optimized around Google’s <strong>Gemini 4</strong> models and <strong>Orchestrator</strong> pairing:</p>
+<p>Antigravity’s model selector centers on the <strong>Gemini 4</strong> lineup and <strong>Orchestrator</strong> pairing (see <a href="https://antigravity.google/docs/models">Choose a model</a> and the <a href="https://antigravity.google/docs/changelog">Changelog</a> for live updates):</p>
 <ul>
-<li><strong>Orchestrator (Carbon) (<code>gemini-4-carbon</code>):</strong> High-judgment tier. Pairs Gemini 4 Carbon for read-only planning and gate decisions with Gemini 4 Hydrogen for fast execution, delivering near-Carbon reasoning with ~24% less quota and ~19% faster completion than pure Carbon sessions.</li>
-<li><strong>Gemini 4 Neon (High / Medium) (<code>gemini-4-neon-high</code> / <code>gemini-4-neon-medium</code>):</strong> The workhorse review, critique, and coding tier (1M context, daily quota reset; supports <code>xhigh</code> effort).</li>
-<li><strong>Gemini 4 Hydrogen (Medium) (<code>gemini-4-hydrogen-medium</code>):</strong> The fast, 1M-context mechanical tier (daily quota reset). <strong>Never use Hydrogen below <code>medium</code> effort</strong> (<code>low</code> is disallowed).</li>
+<li><strong>Orchestrator (recommended default on paid plans):</strong> Pairs a top-tier <strong>planner</strong> model (<strong>Gemini 4 Neon</strong> by default, <strong>Gemini 4 Carbon</strong>, or <strong>Claude Opus 5.5</strong>) with a faster <strong>executor</strong> model (<strong>Gemini 4 Hydrogen</strong> by default, <strong>Gemini 4 Neon</strong>, or <strong>Claude Sonnet 5.5</strong>) inside a single conversation. Configure defaults under <strong>Settings → Models → Orchestrator Settings</strong> (or hover <strong>Orchestrator</strong> in the model selector to override the planner for a single conversation). <em>(On Gemini Enterprise, Orchestrator is fixed to Gemini 4 Carbon High + Gemini 4 Hydrogen High.)</em></li>
+<li><strong>Gemini 4 Carbon:</strong> Deepest frontier reasoning tier for long-horizon architecture, complex proofs, and rigorous audits (<code>Low</code>, <code>Medium</code> [default], and <code>High</code> thinking levels; paid Google AI Pro, Ultra, and Enterprise).</li>
+<li><strong>Gemini 4 Neon:</strong> Default workhorse model for coding, review, and critique on paid Google AI Pro, Ultra, and Enterprise (<code>Low</code>, <code>Medium</code>, <code>High</code>, and <code>Extra</code> thinking levels).</li>
+<li><strong>Gemini 4 Hydrogen:</strong> Fast everyday execution tier available on all plans and default for Free, Google AI Plus, and standard Pro trials (<code>Low</code>, <code>Medium</code>, <code>High</code>, and <code>Extra</code> thinking levels). For reliable mechanical edits, keep Hydrogen at <strong><code>Medium</code> or above</strong> rather than <code>Low</code>.</li>
 </ul>
 </div>
 </div>
-<p>Not all agents need the same model. Each agent file has a <code>model:</code> field (<code>pro</code>, <code>flash</code>, or <code>inherit</code>) and <code>effort:</code> field in its YAML frontmatter. By default, unpinned agents use <code>model: inherit</code> (they use whatever model your main session runs). You can pin tiers to balance quality, speed, and token quotas:</p>
+<p>Not every agent needs the heaviest model—but it helps to distinguish <strong>session-level model selection</strong> from <strong>subagent YAML frontmatter</strong>:</p>
+<ul>
+<li>In a custom subagent file (<code>.agents/agents/&lt;name&gt;.md</code>), the <code>model:</code> field does <strong>not</strong> take literal Gemini 4 names (like <code>gemini-4-carbon</code>) and there is no <code>effort:</code> frontmatter key. Instead, Antigravity accepts three <strong>generation-agnostic tier aliases</strong>: <code>inherit</code> (default), <code>pro</code>, or <code>flash</code>. Using tier aliases keeps your agent files working across future model generations without rewriting them.</li>
+<li>Google does not publish a locked 1-to-1 mapping from <code>pro</code> to a single Gemini 4 model—Antigravity resolves <code>pro</code> on the backend to its current Pro-tier reasoning default (typically Neon or Carbon depending on plan/surface) and <code>flash</code> to its fast tier (Hydrogen). Whenever you need to pin <strong>Carbon vs.&nbsp;Neon vs.&nbsp;Hydrogen</strong> explicitly—or tune thinking levels—set the model in your <strong>session model selector or Orchestrator Settings</strong> with <code>model: inherit</code>, or pin explicit model names per worker in <strong><code>/swarm</code></strong>.</li>
+</ul>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 16%">
-<col style="width: 27%">
-<col style="width: 40%">
-<col style="width: 15%">
+<col style="width: 10%">
+<col style="width: 31%">
+<col style="width: 28%">
+<col style="width: 20%">
+<col style="width: 9%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Task Type</th>
-<th>Recommended Tier</th>
-<th>Frontmatter / <code>swarm</code> ID</th>
+<th>Recommended Gemini 4 Model / Mode</th>
+<th>Subagent <code>model:</code> Frontmatter</th>
+<th>How to Pin Explicitly</th>
 <th>Examples</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Complex review / audit</td>
-<td><strong>Orchestrator (Carbon)</strong></td>
-<td><code>model: pro</code>, <code>effort: high</code> <em>(swarm fallback: <code>gemini-4-neon-high</code>)</em></td>
-<td>claim-verifier, editor, methods-referee</td>
+<td>High-judgment / complex audit</td>
+<td><strong>Orchestrator (Carbon)</strong> or <strong>Gemini 4 Carbon</strong></td>
+<td><code>pro</code> <em>(or <code>inherit</code>)</em></td>
+<td>Session picker, Orchestrator Settings, or <code>/swarm</code></td>
+<td><code>claim-verifier</code>, <code>editor</code>, <code>methods-referee</code></td>
 </tr>
 <tr class="even">
 <td>Review / critique</td>
-<td><strong>Gemini 4 Neon (High)</strong></td>
-<td><code>model: pro</code>, <code>effort: high</code> <em>(<code>gemini-4-neon-high</code>)</em></td>
-<td>r-reviewer, slide-auditor, proofreader</td>
+<td><strong>Gemini 4 Neon</strong> (<code>High</code>)</td>
+<td><code>pro</code> <em>(or <code>inherit</code>)</em></td>
+<td>Session picker or <code>/swarm</code></td>
+<td><code>r-reviewer</code>, <code>slide-auditor</code>, <code>proofreader</code></td>
 </tr>
 <tr class="odd">
 <td>Fast, mechanical work</td>
-<td><strong>Gemini 4 Hydrogen (Medium)</strong></td>
-<td><code>model: flash</code>, <code>effort: medium</code> <em>(<code>gemini-4-hydrogen-medium</code>; never <code>&lt; medium</code>)</em></td>
-<td>quarto-fixer, promote-memory-council, literature-reviewer</td>
+<td><strong>Gemini 4 Hydrogen</strong> (<code>Medium</code>+)</td>
+<td><code>flash</code></td>
+<td>Session picker or <code>/swarm</code></td>
+<td><code>quarto-fixer</code>, <code>promote-memory-council</code>, <code>literature-reviewer</code></td>
 </tr>
 <tr class="even">
-<td>Default</td>
-<td><code>model: inherit</code></td>
-<td>Inherits active session model (e.g., <code>Orchestrator (Carbon)</code> or <code>Orchestrator (Neon)</code>)</td>
-<td>any unrouted subagent</td>
+<td>Match active session</td>
+<td>Active session model</td>
+<td><code>inherit</code> <em>(default)</em></td>
+<td>Inherits your current session model / Orchestrator setup</td>
+<td>Any unrouted subagent</td>
 </tr>
 </tbody>
 </table>
-<p><strong>The principle:</strong> Use <code>Orchestrator (Carbon)</code> for high-judgment tasks that require holding multiple large contexts in mind simultaneously (adversarial review, editorial gates, claim verification) without burning pure Carbon quotas. Route review/critique tasks to <code>Gemini 4 Neon (High)</code>, and mechanical tasks to <code>Gemini 4 Hydrogen (Medium)</code> (never below <code>medium</code> effort). Let everything else inherit.</p>
-<p>To change an agent’s model, edit its YAML frontmatter:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> quarto-critic</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">model</span><span class="kw">:</span><span class="at"> pro</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">effort</span><span class="kw">:</span><span class="at"> medium</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>The principle:</strong> Run your main session on <strong>Orchestrator</strong> (Carbon or Neon planner + Hydrogen executor) so planning stays sharp without burning flagship quota on routine edits. Pin review subagents to <code>model: pro</code>, mechanical fixers to <code>model: flash</code>, and leave general-purpose subagents on <code>model: inherit</code>.</p>
+<p>To assign a tier to a custom subagent, set <code>model:</code> in its YAML frontmatter:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> quarto-critic</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> Adversarial Quarto vs. Beamer visual parity reviewer</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">model</span><span class="kw">:</span><span class="at"> pro</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="fu">subagent</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -754,84 +897,112 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>If you configure model-per-agent, a typical Beamer-to-Quarto translation runs <code>quarto-critic</code> on the <code>pro</code> tier (<code>medium</code> effort, 2–4 rounds) while <code>quarto-fixer</code> runs on <code>Gemini 4 Hydrogen (Medium)</code> (<code>model: flash</code>, <code>effort: medium</code>). Pairing <code>Orchestrator (Carbon)</code> for high-judgment planning with <code>Gemini 4 Neon</code> and <code>Gemini 4 Hydrogen (Medium)</code> for execution saves ~24% quota and finishes ~19% faster than pure Carbon sessions while keeping mechanical quality high.</p>
+<p>Pairing <strong>Orchestrator</strong> in your main session (Carbon or Neon for planning, Hydrogen for execution) with tier-routed subagents (<code>model: pro</code> for <code>quarto-critic</code>, <code>model: flash</code> for <code>quarto-fixer</code>) keeps review quality high while cutting quota consumption and turnaround time compared to running every turn on pure Carbon.</p>
 </div>
 </div>
 </section>
-<section id="sec-agent-config" class="level3" data-number="5.5.4">
-<h3 data-number="5.5.4" class="anchored" data-anchor-id="sec-agent-config"><span class="header-section-number">5.5.4</span> Advanced Agent Configuration</h3>
-<p>Beyond model selection, agent definitions support several configuration fields:</p>
+<section id="sec-agent-config" class="level3" data-number="5.6.4">
+<h3 data-number="5.6.4" class="anchored" data-anchor-id="sec-agent-config"><span class="header-section-number">5.6.4</span> Advanced Agent Configuration</h3>
+<p>Antigravity’s official custom subagent schema (<a href="https://antigravity.google/docs/subagents">Custom subagents</a>) supports nine YAML frontmatter fields in <code>.agents/agents/&lt;name&gt;.md</code>:</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Field</th>
+<th>Default</th>
 <th>Purpose</th>
 <th>Example</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
+<td><code>name</code></td>
+<td><em>(required)</em></td>
+<td>Unique agent identifier</td>
+<td><code>proofreader</code></td>
+</tr>
+<tr class="even">
+<td><code>description</code></td>
+<td><em>(required)</em></td>
+<td>Tells the planner when to delegate to this agent</td>
+<td><code>"Reviews slides for grammar and notation"</code></td>
+</tr>
+<tr class="odd">
 <td><code>model</code></td>
-<td>Force a specific tier or model</td>
-<td><code>pro</code>, <code>flash</code>, <code>inherit</code> (or <code>gemini-4-neon-high</code> / <code>gemini-4-hydrogen-medium</code> in <code>swarm</code>)</td>
-</tr>
-<tr class="even">
-<td><code>maxTurns</code></td>
-<td>Limit agent iterations</td>
-<td><code>10</code> (prevents runaway loops)</td>
-</tr>
-<tr class="odd">
-<td><code>isolation</code></td>
-<td>Run in a git worktree</td>
-<td><code>worktree</code> (see <a href="07-workflow-patterns.html#pattern-12-branch-isolation">Pattern 12</a>)</td>
-</tr>
-<tr class="even">
-<td><code>effort</code></td>
-<td>Override reasoning effort</td>
-<td><code>high</code> (minimum <code>medium</code> for Hydrogen)</td>
-</tr>
-<tr class="odd">
-<td><code>permissionMode</code></td>
-<td>Restrict permissions</td>
-<td><code>plan</code> (read-only agent)</td>
+<td><code>inherit</code></td>
+<td>Coarse model tier (<code>inherit</code>, <code>flash</code>, or <code>pro</code>)</td>
+<td><code>pro</code></td>
 </tr>
 <tr class="even">
 <td><code>tools</code></td>
-<td>Whitelist specific tools</td>
-<td><code>["view_file", "grep_search", "run_command"]</code></td>
+<td><code>[]</code></td>
+<td>Explicit allowlist of exact Antigravity tool names</td>
+<td><code>["read_file", "run_command"]</code></td>
 </tr>
 <tr class="odd">
-<td><code>disallowedTools</code></td>
-<td>Blacklist specific tools</td>
-<td><code>["replace_file_content", "write_to_file"]</code></td>
+<td><code>mainAgent</code></td>
+<td><code>true</code></td>
+<td>Allow selecting as the primary chat agent</td>
+<td><code>false</code></td>
 </tr>
 <tr class="even">
-<td><code>skills</code></td>
-<td>Make specific skills available</td>
-<td><code>["compile-latex"]</code></td>
+<td><code>subagent</code></td>
+<td><code>true</code></td>
+<td>Allow invoking via <code>invoke_subagent</code></td>
+<td><code>true</code></td>
 </tr>
 <tr class="odd">
-<td><code>background</code></td>
-<td>Run concurrently</td>
-<td><code>true</code></td>
+<td><code>commandExecutionPolicy</code></td>
+<td><code>sandbox</code></td>
+<td>Shell auto-execution policy (<code>off</code>, <code>auto</code>, <code>eager</code>, <code>sandbox</code>)</td>
+<td><code>off</code></td>
+</tr>
+<tr class="even">
+<td><code>mcpServers</code></td>
+<td><code>[]</code></td>
+<td>Custom MCP servers attached to this subagent</td>
+<td><code>[]</code></td>
+</tr>
+<tr class="odd">
+<td><code>skills</code> / <code>plugins</code></td>
+<td><code>[]</code></td>
+<td>Skill paths or plugin dependencies</td>
+<td><code>["skills/compile-latex"]</code></td>
 </tr>
 </tbody>
 </table>
-<p>Example: a read-only proofreader that can’t edit files:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> proofreader</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">model</span><span class="kw">:</span><span class="at"> pro</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">effort</span><span class="kw">:</span><span class="at"> high</span></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">maxTurns</span><span class="kw">:</span><span class="at"> </span><span class="dv">15</span></span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="fu">tools</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">"view_file"</span><span class="kw">,</span><span class="at"> </span><span class="st">"grep_search"</span><span class="kw">]</span></span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Use <code>maxTurns</code> to prevent review agents from looping indefinitely, and <code>tools</code> to enforce read-only behavior for agents that should only produce reports.</p>
+<p>Example: a read-only proofreader that can read files but cannot edit them or run shell commands:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> proofreader</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> Reviews lecture slides for grammar, typos, overflow, and notation consistency</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="fu">model</span><span class="kw">:</span><span class="at"> pro</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="fu">subagent</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="fu">mainAgent</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="fu">commandExecutionPolicy</span><span class="kw">:</span><span class="at"> </span><span class="ch">off</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="fu">tools</span><span class="kw">:</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> read_file</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Two operational details to keep in mind:</p>
+<ul>
+<li><strong>Use exact Antigravity tool names in <code>tools:</code></strong> (such as <code>read_file</code>, <code>edit_file</code>, <code>write_file</code>, <code>run_command</code>, <code>send_message</code>). Per the official docs, unmapped or legacy tool names (like <code>view_file</code>) can cause a subagent to hang.</li>
+<li><strong>Workspace isolation and permissions are inherited at invocation time:</strong> Subagents automatically inherit their parent’s sandbox and permission boundaries, and Git worktree isolation (<code>branch</code>), shared repository storage (<code>share</code>), or shared workspace (<code>inherit</code>) is chosen when <code>invoke_subagent</code> is called rather than as a YAML frontmatter field.</li>
+</ul>
 </section>
-<section id="sec-cost" class="level3" data-number="5.5.5">
-<h3 data-number="5.5.5" class="anchored" data-anchor-id="sec-cost"><span class="header-section-number">5.5.5</span> Cost-Conscious Composition: Caching, Routing, and Diagnostics</h3>
-<p>Cost is invisible until you look at the monthly invoice. Three levers, in order of impact:</p>
-<p><strong>1. Context caching.</strong> As detailed in <a href="04-context-and-memory.html#sec-caching-economics">Chapter 4</a>, prompt caching slashes input token costs by 75%–90% and keeps latency under 3 seconds when preserving prefix stability within the 1-hour TTL window. Antigravity manages cache alignment automatically behind the scenes; keeping base rules stable and executing tasks in an unbroken loop maximizes cache hits.</p>
-<p><strong>2. Per-agent model routing.</strong> The Multi-Model Strategy table above lists the principle; the <strong>70/20/10 pattern</strong> is the operational form:</p>
+<section id="sec-cost" class="level3" data-number="5.6.5">
+<h3 data-number="5.6.5" class="anchored" data-anchor-id="sec-cost"><span class="header-section-number">5.6.5</span> Quota- and Cost-Conscious Composition: Caching, Routing, and Diagnostics</h3>
+<p>Token usage is invisible until you hit a quota cap mid-session—or, if you use pay-as-you-go API billing, until the monthly invoice arrives. Whether you are stretching a subscription plan (Google AI Pro or Ultra) or managing API spend, three levers govern how far your budget goes, in order of impact:</p>
+<section id="context-caching" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="context-caching">1. Context Caching</h4>
+<p>As detailed in <a href="04-context-and-memory.html#sec-caching-economics">Chapter 4</a>, prompt caching slashes effective token burn (and API input costs) by 75%–90% and keeps latency under 3 seconds when preserving prefix stability within the 1-hour TTL window. Antigravity manages cache alignment automatically behind the scenes; keeping base rules stable and executing tasks in an unbroken loop maximizes cache hits.</p>
+</section>
+<section id="per-agent-model-routing" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="per-agent-model-routing">2. Per-Agent Model Routing</h4>
+<p>The Multi-Model Strategy table above lists the principle; the <strong>70/20/10 pattern</strong> is the operational form:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -863,214 +1034,174 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>Set per-agent via <code>model:</code> and <code>effort:</code> in <code>.agents/agents/&lt;name&gt;.md</code> frontmatter. Typical savings vs.&nbsp;running pure Carbon sessions: cuts quota use and routed skill costs by <strong>50–80%</strong> with no quality loss on the mechanical tier. This pattern aligns with industry-standard architect/editor splits.</p>
-<p><strong>3. Effort budgeting.</strong> Gemini 4 models support customizable reasoning effort levels (<code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code>). Default to <code>medium</code> for mechanical Hydrogen work (<strong>never use <code>low</code> on Hydrogen</strong>), <code>medium</code> or <code>high</code> for routine Neon reviews, and reserve <code>high</code> / <code>xhigh</code> or <code>Orchestrator (Carbon)</code> for deep academic audits, comprehensive paper reviews, or complex codebase refactors.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Monitoring: Session Stats
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>You can monitor session token usage and costs via standard platform developer dashboards. Review your usage after any large <code>review-paper --peer</code> pipeline to verify that your Context Caching hit rate is healthy and your model routing is working correctly.</p>
-</div>
-</div>
+<p>Set coarse tiers per-agent via <code>model:</code> in <code>.agents/agents/&lt;name&gt;.md</code> frontmatter (<code>pro</code>, <code>flash</code>, or <code>inherit</code>), and configure exact Gemini 4 models and thinking levels in Orchestrator Settings, the session model picker, or <code>/swarm</code>. Routing routine, mechanical steps to Hydrogen (<code>flash</code>) instead of running every turn on pure Carbon preserves flagship quota and reduces API spend without degrading mechanical tasks—the same architect/editor split widely used across multi-model coding workflows.</p>
+</section>
+<section id="sec-effort" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="sec-effort">3. Thinking-Level Budgeting</h4>
+<p>Thinking levels (see <a href="https://antigravity.google/docs/models">Choose a model</a>) control how deeply the active model reasons per turn before acting. Available levels depend on the model:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Level</th>
+<th>Supported Gemini 4 Models</th>
+<th>Academic Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Low</code></td>
+<td>Carbon, Neon, Hydrogen</td>
+<td>Quick lookups, syntax checks, minor formatting <em>(avoid on Hydrogen for multi-step edits—use <code>Medium</code>+)</em></td>
+</tr>
+<tr class="even">
+<td><code>Medium</code> <em>(default)</em></td>
+<td>Carbon, Neon, Hydrogen</td>
+<td>Standard baseline for <strong>Gemini 4 Hydrogen</strong> mechanical tasks and everyday <strong>Gemini 4 Neon</strong> work</td>
+</tr>
+<tr class="odd">
+<td><code>High</code></td>
+<td>Carbon, Neon, Hydrogen</td>
+<td>Complex derivations, paper reviews, multi-file debugging</td>
+</tr>
+<tr class="even">
+<td><code>Extra</code></td>
+<td>Neon, Hydrogen</td>
+<td>Deep coding, tough reviews, and hard proofs when standard <code>High</code> isn’t enough</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How to set thinking levels in the Antigravity App:</strong></p>
+<ul>
+<li><strong>Single-model conversations:</strong> Pick the model and thinking level (<code>Low</code>, <code>Medium</code>, <code>High</code>, or <code>Extra</code>) in the model selector under the prompt box.</li>
+<li><strong>Orchestrator conversations:</strong> Configure separate <strong>Orchestrator Model</strong> (planner) and <strong>Executor Model</strong> thinking levels under <strong>Settings → Models → Orchestrator Settings</strong>, or hover <strong>Orchestrator</strong> in the model selector to override the planner for the current conversation.</li>
+</ul>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Google API Quota Limits
+<span class="screen-reader-only">Warning</span>Subscription Quotas &amp; API Rate Limits
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Headless subprocess runs (<code>antigravity -p</code>) and parallel subagent spawning can consume API rate limits (TPM/RPM) and quotas quickly. If your pipeline fails with rate-limiting errors (HTTP 429), configure exponential backoff in your client configuration or request a quota increase in Google AI Studio or GCP Console. See <code>TROUBLESHOOTING.md</code> for details.</p>
+<p>Parallel subagent spawning and multi-agent runs (<code>/swarm</code>, <code>/teamwork</code>, <code>/boost</code>) can burn through subscription model quotas—or API rate limits (TPM/RPM)—much faster than single-turn chat. On a subscription, route routine steps to <strong>Gemini 4 Hydrogen</strong> or <strong>Orchestrator</strong> (or wait for the quota reset) when you approach your cap; on API billing, configure exponential backoff or request a quota increase in Google AI Studio or GCP Console if you hit HTTP 429 errors. See <code>TROUBLESHOOTING.md</code> for details.</p>
 </div>
 </div>
 </section>
 </section>
-<section id="settings---permissions-and-hooks" class="level2" data-number="5.6">
-<h2 data-number="5.6" class="anchored" data-anchor-id="settings---permissions-and-hooks"><span class="header-section-number">5.6</span> Settings — Permissions and Hooks</h2>
-<p><code>.agents/settings.json</code> controls what Gemini is allowed to do. Here is <code>json {   "permissions": {     "defaultMode": "bypassPermissions",     "allow": [       "view_file",       "write_to_file",       "replace_file_content",       "multi_replace_file_content",       "run_command",       "list_dir",       "grep_search",       "invoke_subagent"     ]   } }</code></p>
-<p><strong>Permission modes.</strong> Antigravity has five permission modes that control how much autonomy Gemini gets:</p>
+</section>
+<section id="settings---permissions-and-hooks" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="settings---permissions-and-hooks"><span class="header-section-number">5.7</span> Settings — Permissions and Presets</h2>
+<p>Antigravity governs what Gemini can read, edit, and execute through a unified permission engine with three access lists—<strong>Deny</strong>, <strong>Ask</strong>, and <strong>Allow</strong>—evaluated in strict precedence order: <strong>Deny &gt; Ask &gt; Allow</strong> (see <a href="https://antigravity.google/docs/permissions">Agent permissions</a> and <a href="https://antigravity.google/docs/settings">Settings</a>).</p>
+<p>In the <strong>Antigravity App</strong>, you configure global defaults in <strong>Settings → General → Global Permissions</strong> (<code>Cmd+,</code>), override them per workspace under <strong>Settings → Projects</strong>, or adjust fine-grained rules using <code>action(target)</code> patterns—such as <code>command(...)</code>, <code>read_file(...)</code>, <code>write_file(...)</code>, <code>read_url(...)</code>, and <code>mcp(...)</code>:</p>
+<ul>
+<li><strong>Allow:</strong> e.g., <code>command(git)</code>, <code>command(quarto render)</code>, <code>read_url(antigravity.google)</code></li>
+<li><strong>Ask:</strong> e.g., <code>command(git push)</code></li>
+<li><strong>Deny:</strong> e.g., <code>command(rm -rf)</code>, <code>command(sudo)</code>, <code>read_file(~/.ssh)</code></li>
+</ul>
+<section id="permission-presets" class="level3" data-number="5.7.1">
+<h3 data-number="5.7.1" class="anchored" data-anchor-id="permission-presets"><span class="header-section-number">5.7.1</span> Permission Presets</h3>
+<p>Rather than configuring every tool by hand, choose one of the App’s four <strong>Permission Presets</strong> (globally in <strong>Settings</strong>, per project under <strong>Settings → Projects</strong>, or directly from the permissions picker above the message box) and layer explicit <code>Deny</code>, <code>Ask</code>, and <code>Allow</code> rules on top:</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 13%">
-<col style="width: 32%">
-<col style="width: 23%">
-<col style="width: 30%">
+<col style="width: 11%">
+<col style="width: 26%">
+<col style="width: 27%">
+<col style="width: 18%">
+<col style="width: 15%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Mode</th>
-<th>Internal Name</th>
-<th>Behavior</th>
-<th>When to Use</th>
+<th>Preset</th>
+<th>Terminal Sandbox</th>
+<th>Terminal Commands</th>
+<th>File Access</th>
+<th>MCP &amp; Web</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Normal</strong></td>
-<td><code>default</code></td>
-<td>Asks before risky actions</td>
-<td>Day-to-day work — approve each edit</td>
+<td><strong>Request Review</strong></td>
+<td>Disabled</td>
+<td>Always ask</td>
+<td>Workspace only</td>
+<td>Ask</td>
 </tr>
 <tr class="even">
-<td><strong>Auto-accept edits</strong></td>
-<td><code>acceptEdits</code></td>
-<td>Auto-approves file edits</td>
-<td>Trusted batch operations (rename across 20 files)</td>
-</tr>
-<tr class="odd">
-<td><strong>Don’t ask</strong></td>
-<td><code>dontAsk</code></td>
-<td>Auto-denies tools unless pre-approved in allowlist</td>
-<td>Restricted environments where only allowlisted tools run</td>
-</tr>
-<tr class="even">
-<td><strong>Plan</strong></td>
-<td><code>plan</code></td>
-<td>Read-only — no edits allowed</td>
-<td>Exploring code, reviewing before acting</td>
+<td><strong>Default</strong> <em>(default)</em></td>
+<td>Enabled</td>
+<td>Allowed in sandbox; ask outside</td>
+<td>Workspace + temp dirs</td>
+<td>Ask</td>
 </tr>
 <tr class="odd">
 <td><strong>Auto</strong></td>
-<td><code>auto</code></td>
-<td>Classifier-gated; everything runs unless flagged risky (Mar 2026 Week 13; the <code>--enable-auto-mode</code> flag is no longer required for Max + prior-generation <code>gemini-3.5-flash (High)</code> or Gemini 4 users as of Apr 2026 Week 16)</td>
-<td>Long autonomous tasks with safety net — the recommended mode for trusted repos when bypass is too permissive</td>
+<td>Enabled</td>
+<td>Allowed in sandbox; auto-evaluated outside (safe/reversible proceed; risky ask)</td>
+<td>Workspace + temp dirs</td>
+<td>Ask</td>
 </tr>
 <tr class="even">
-<td><strong>Bypass</strong></td>
-<td><code>bypassPermissions</code></td>
-<td>Skips all permission prompts</td>
-<td>CI/CD pipelines, headless scripts (still prompts on protected paths: <code>.git</code>, <code>.vscode</code>, <code>.idea</code>, <code>.husky</code>, <code>.agents</code> minus carve-outs <code>commands</code>/<code>agents</code>/<code>skills</code>/<code>worktrees</code>)</td>
+<td><strong>Turbo</strong></td>
+<td>Disabled</td>
+<td>Allowed (unrestricted)</td>
+<td>Full filesystem</td>
+<td>Allowed</td>
 </tr>
 </tbody>
 </table>
-<p>Set via CLI flag (<code>antigravity --permission-mode plan</code>), the <code>/config</code> command, or <code>permissions.defaultMode</code> in <code>settings.json</code>.</p>
-<section id="the-six-layer-permission-stack" class="level3" data-number="5.6.1">
-<h3 data-number="5.6.1" class="anchored" data-anchor-id="the-six-layer-permission-stack"><span class="header-section-number">5.6.1</span> The Six-Layer Permission Stack</h3>
-<p>Permission mode is not resolved from a single file. Antigravity honors <strong>six layers</strong>, with later layers overriding earlier ones:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>#</th>
-<th>Layer</th>
-<th>Location</th>
-<th>Key</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>1</td>
-<td>VSCode user</td>
-<td><code>~/Library/Application Support/Code/User/settings.json</code> (macOS), <code>~/.config/Code/User/settings.json</code> (Linux), <code>%APPDATA%/Code/User/settings.json</code> (Windows)</td>
-<td><code>antigravity.initialPermissionMode</code></td>
-</tr>
-<tr class="even">
-<td>2</td>
-<td>VSCode workspace</td>
-<td><code>&lt;repo&gt;/.vscode/settings.json</code></td>
-<td><code>antigravity.initialPermissionMode</code></td>
-</tr>
-<tr class="odd">
-<td>3</td>
-<td>CLI user</td>
-<td><code>~/.agents/settings.json</code></td>
-<td><code>permissions.defaultMode</code></td>
-</tr>
-<tr class="even">
-<td>4</td>
-<td>CLI project</td>
-<td><code>&lt;repo&gt;/.agents/settings.json</code></td>
-<td><code>permissions.defaultMode</code></td>
-</tr>
-<tr class="odd">
-<td>5</td>
-<td>CLI project-local (gitignored)</td>
-<td><code>&lt;repo&gt;/.agents/settings.local.json</code></td>
-<td><code>permissions.defaultMode</code></td>
-</tr>
-<tr class="even">
-<td>6</td>
-<td><strong>In-session runtime</strong></td>
-<td>(ephemeral)</td>
-<td>toggled via <code>Shift+Tab</code> / <code>/permission-mode</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Layer 6 is authoritative</strong> and catches most users off-guard. <code>initialPermissionMode</code> only fires at <strong>session start</strong> — if you (or <code>Shift+Tab</code>) change modes mid-session, every file-level layer is ignored until the session ends.</p>
+<blockquote class="blockquote">
+<p><strong>Where is Plan mode?</strong> In the Antigravity App, planning is separate from permission presets: type <code>/plan</code> in the prompt box (or use <strong>Orchestrator</strong>, which starts every turn with a read-only planning phase) to inspect files and review an Implementation Plan artifact before any edits happen.</p>
+</blockquote>
 </section>
-<section id="troubleshooting-prompts-fire-despite-bypasspermissions" class="level3" data-number="5.6.2">
-<h3 data-number="5.6.2" class="anchored" data-anchor-id="troubleshooting-prompts-fire-despite-bypasspermissions"><span class="header-section-number">5.6.2</span> Troubleshooting: Prompts Fire Despite <code>bypassPermissions</code></h3>
-<p>This is the single most common source of confusion. Work through the checklist in order:</p>
+<section id="precedence-troubleshooting-unexpected-prompts" class="level3" data-number="5.7.2">
+<h3 data-number="5.7.2" class="anchored" data-anchor-id="precedence-troubleshooting-unexpected-prompts"><span class="header-section-number">5.7.2</span> Precedence &amp; Troubleshooting Unexpected Prompts</h3>
+<p>When Antigravity decides whether to run an action or pause for approval, settings resolve in a clear hierarchy:</p>
 <ol type="1">
-<li><strong>Look at the status line</strong> at the top of the Antigravity panel. With this repo’s <code>statusLine</code> configured, it prints <code>[BYPASS]</code>, <code>[PLAN]</code>, <code>[AUTO-EDIT]</code>, or <code>[PROMPT]</code> for the four standard modes. Any other mode Antigravity reports (e.g., <code>dontAsk</code>) is shown as a bracketed raw name like <code>[dontAsk]</code>. If it doesn’t say <code>[BYPASS]</code>, you have an in-session override — press <code>Shift+Tab</code> to cycle modes until you land on bypass.</li>
-<li><strong>Run <code>permission-check</code></strong> to see every layer’s value, the resolved merged state, and any drift (e.g., project says bypass but project-local says default).</li>
-<li><strong>Check for stale sessions.</strong> If settings changed recently but the session predates the change, it still runs under the old mode. Reload the window (<code>Cmd+Shift+P</code> → “Developer: Reload Window”) and start a new session.</li>
-<li><strong>Check <code>deny</code> lists.</strong> A match in any layer’s <code>deny</code> blocks the tool regardless of <code>allow</code> entries elsewhere.</li>
-<li><strong>VSCode vs CLI split.</strong> If the VSCode layers say bypass but no CLI layer does, a terminal-launched Antigravity will still prompt. Align them.</li>
+<li><strong>Global Permissions</strong> — Your baseline preset and global rules in <strong>Settings → General → Global Permissions</strong>.</li>
+<li><strong>Project Override</strong> — Per-project settings under <strong>Settings → Projects</strong> (new projects default to <em>Inherit Global</em>).</li>
+<li><strong>Fine-grained rules (<code>Deny &gt; Ask &gt; Allow</code>)</strong> — Always override presets. A single matching <code>Deny</code> or <code>Ask</code> rule blocks or prompts even under <strong>Auto</strong>.</li>
+<li><strong>Message-box permissions picker</strong> — Quick preset switch above the prompt box (updates your project preset if overridden, or your global preset otherwise).</li>
+</ol>
+<p>If prompts fire more often than expected:</p>
+<ol type="1">
+<li><strong>Check the permissions picker</strong> above the prompt box to confirm which preset is active for the current project.</li>
+<li><strong>Check your Global / Project rules:</strong> A broad <code>Ask</code> or <code>Deny</code> rule (such as <code>command(*)</code>) always beats an <code>Allow</code> rule.</li>
+<li><strong>Check whether a command leaves the sandbox:</strong> Under <strong>Default</strong> and <strong>Auto</strong>, commands that need network access or files outside your workspace must run outside the terminal sandbox—prompting for approval unless covered by an <code>Allow</code> rule or cleared by <strong>Auto</strong>’s safety check.</li>
 </ol>
 </section>
-<section id="the-plan-bypass-handoff-recommended-daily-driver" class="level3" data-number="5.6.3">
-<h3 data-number="5.6.3" class="anchored" data-anchor-id="the-plan-bypass-handoff-recommended-daily-driver"><span class="header-section-number">5.6.3</span> The Plan → Bypass Handoff (Recommended Daily Driver)</h3>
-<p>Plan mode and bypass permissions sound like opposites, but they chain into a single workflow that gives you a <strong>review-before-execute convenience</strong>: you see the approach before any edits happen, then execution runs without per-tool prompts.</p>
+<section id="the-plan-execute-workflow-recommended-daily-driver" class="level3" data-number="5.7.3">
+<h3 data-number="5.7.3" class="anchored" data-anchor-id="the-plan-execute-workflow-recommended-daily-driver"><span class="header-section-number">5.7.3</span> The Plan → Execute Workflow (Recommended Daily Driver)</h3>
+<p>Combining read-only planning with sandboxed execution gives you <strong>review-before-execute convenience</strong>: you verify the approach before any file changes, then let routine workspace edits and sandboxed builds run smoothly.</p>
+<ul>
+<li><strong>With Orchestrator:</strong> Every turn automatically opens with a read-only planning phase before handing off to the executor.</li>
+<li><strong>With <code>/plan</code>:</strong> Type <code>/plan &lt;task&gt;</code> (or <code>/plan</code> alone for interactive discovery) to explore read-only and draft a reviewable <strong>Implementation Plan</strong> artifact; leave inline comments if needed, then click <strong>Proceed</strong> to execute under <strong>Default</strong> or <strong>Auto</strong> (sandboxed) rather than disabling all guardrails.</li>
+</ul>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Plan approval is not an enforcement boundary
+<span class="screen-reader-only">Warning</span>Plan approval is not a security boundary
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Approving an implementation plan artifact releases the session to your <code>defaultMode</code> — typically <code>bypassPermissions</code>. Once there, any subsequent tool call (replace_file_content, write_to_file, run_command) executes under the full allowlist in your <code>settings.json</code>, not a scope derived from the plan. A mistaken implementation can still edit unrelated files or run destructive shell commands with no second checkpoint.</p>
-<p>Treat this flow as a convenience pattern, not a security control. If you need a hard enforcement boundary, keep <code>defaultMode: "default"</code> and approve each high-risk tool individually, or run the whole session in <code>plan</code> mode and copy actions out manually.</p>
+<p>Clicking <strong>Proceed</strong> on a plan releases the session to your active permission preset. Under permissive settings—especially <strong>Turbo</strong>—subsequent <code>edit_file</code>, <code>write_file</code>, and <code>run_command</code> calls run under your full permission scope, not a scope mechanically restricted to the plan text. A mistaken implementation can still edit unrelated files or run unwanted commands.</p>
+<p>Treat planning as a workflow alignment step, not a hard security control. Keep the <strong>Terminal sandbox</strong> enabled (<strong>Default</strong> or <strong>Auto</strong>), add <code>Deny</code> rules for destructive commands and sensitive directories (<code>~/.ssh</code>, credentials), or switch to <strong>Request Review</strong> when working on high-risk changes.</p>
 </div>
 </div>
-<p>The flow:</p>
-<pre><code>Start session in plan mode  (Shift+Tab at startup, or antigravity --permission-mode plan)
-     |
-     | Read-only exploration + planning
-     |   Gemini can view_file, grep_search, run_command readonly, spawn Explore/Plan agents
-     |   Gemini CANNOT edit files (except the plan artifact itself)
-     |
-     v
-Plan drafted as implementation_plan.md artifact (with RequestFeedback: true)
-     |
-     v
-User approves plan via interactive UI Proceed button
-     |
-     v
-Antigravity proceeds with execution in defaultMode.
-     |
-     | If defaultMode = bypassPermissions, execution now runs
-     | without approval prompts.
-     v
-Orchestrator executes the plan end-to-end --- no prompts.</code></pre>
-<p><strong>Why this is the recommended daily flow:</strong></p>
-<ul>
-<li>You always see the approach before any edits happen (plan mode is read-only).</li>
-<li>Once you approve, every downstream action — edits, bash, multi-file refactors — runs without interruption.</li>
-<li>No need to remember to toggle bypass mid-session. The handoff is automatic.</li>
-<li>Fits cleanly with the plan-first rule enforced by this repo.</li>
-</ul>
-<p><strong>Prerequisite:</strong> your <code>defaultMode</code> must be <code>bypassPermissions</code> in at least one CLI layer (typically the project or project-local layer). Without that, exiting plan mode returns you to <code>default</code> and you’re back to per-tool prompts.</p>
+<p><strong>Where plans are saved:</strong> Antigravity stores its internal conversation artifacts under <code>~/.gemini/antigravity/brain/&lt;conversation-id&gt;</code>. To keep project plans version-controlled alongside your paper and code, this template’s <code>plan-first-workflow</code> rule instructs Gemini to save durable plans in <code>quality_reports/plans/</code>.</p>
 </section>
-<section id="sec-session-management" class="level3" data-number="5.6.4">
-<h3 data-number="5.6.4" class="anchored" data-anchor-id="sec-session-management"><span class="header-section-number">5.6.4</span> Session Management</h3>
-<p>A handful of recent Mar–Apr 2026 commands cut friction in the actual editing loop. Worth knowing before you reach for them in a panic:</p>
+<section id="sec-session-management" class="level3" data-number="5.7.4">
+<h3 data-number="5.7.4" class="anchored" data-anchor-id="sec-session-management"><span class="header-section-number">5.7.4</span> Session Management</h3>
+<p>A handful of built-in App slash commands and sidebar workflows cut friction during long editing and research sessions (see <a href="https://antigravity.google/docs/slash-commands">Slash commands overview</a>):</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -1079,152 +1210,61 @@ Orchestrator executes the plan end-to-end --- no prompts.</code></pre>
 </colgroup>
 <thead>
 <tr class="header">
-<th>Command / shortcut</th>
-<th>What it does</th>
-<th>When to reach for it</th>
+<th>Command / Workflow</th>
+<th>What It Does</th>
+<th>When to Reach for It</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
+<td><code>/plan</code> &amp; <code>/grill-me</code></td>
+<td>Explores read-only and drafts an Implementation Plan artifact (<code>/grill-me</code> interviews you one question at a time first)</td>
+<td>Before complex refactors, unfamiliar code, or underspecified analysis</td>
+</tr>
+<tr class="even">
 <td><code>/btw &lt;question&gt;</code></td>
-<td>Asks a side question whose answer appears in a dismissible overlay — never enters conversation history</td>
-<td>Quick “what does X do?” / “is this version compatible?” questions you don’t want bloating context</td>
-</tr>
-<tr class="even">
-<td><code>Esc Esc</code> or <code>/rewind</code></td>
-<td>Opens the rewind menu — restore conversation, code, or both to a prior checkpoint</td>
-<td>Tried something risky, want to undo cleanly without <code>git reset</code> (checkpoints are NOT git — only Gemini-made changes are tracked)</td>
+<td>Asks a side question in a read-only fork without interrupting or cluttering the main thread</td>
+<td>Quick <em>“what does X do?”</em> or syntax questions you don’t want bloating active context</td>
 </tr>
 <tr class="odd">
-<td><code>/clear</code></td>
-<td>Resets the conversation context entirely</td>
-<td>Switching to an unrelated task; long session with cluttered context</td>
+<td><code>/compact [instruction]</code></td>
+<td>Summarizes the conversation so far into a checkpoint to free context space</td>
+<td>Guided preservation before continuing a long task (e.g., <code>/compact focus on the identification changes</code>)</td>
 </tr>
 <tr class="even">
-<td><code>/compact &lt;instruction&gt;</code></td>
-<td>Guided summarization of the current conversation</td>
-<td>“Compact, focusing on the API changes” — selective preservation before continuing on the same task</td>
+<td><code>/goal &lt;objective&gt;</code></td>
+<td>Keeps the agent working autonomously until the objective is verified complete</td>
+<td><em>“All R scripts run cleanly and Figure 3 renders without overflow”</em></td>
 </tr>
 <tr class="odd">
-<td><code>Ctrl+G</code> (in plan mode)</td>
-<td>Opens the in-progress plan file in <code>$EDITOR</code> for direct editing before approval</td>
-<td>You want to surgically tweak the plan without typing instructions back to Gemini</td>
+<td><code>/learn [instruction]</code></td>
+<td>Captures session corrections into persistent rules or skills via a reviewable proposal</td>
+<td>Turning a hard-won fix into a durable rule you never have to repeat</td>
 </tr>
 <tr class="even">
-<td><code>antigravity --continue</code> / <code>antigravity --resume</code></td>
-<td>Resume the most recent conversation (<code>--continue</code>) or pick from recent (<code>--resume</code>); rename with <code>/rename</code></td>
-<td>Picking up a multi-day project — treat sessions like branches</td>
+<td><code>/schedule</code> &amp; <code>/automation</code></td>
+<td>Sets a one-shot or recurring timer inside the conversation (<code>/schedule</code>), or a standing background job in the Automations tab (<code>/automation</code>)</td>
+<td>Recurring checks, scheduled audits, or delayed follow-ups</td>
 </tr>
 <tr class="odd">
 <td><code>checkpoint &lt;slug&gt;</code></td>
-<td>Writes a structured state snapshot to <code>quality_reports/checkpoints/</code> (this template, not Anthropic’s)</td>
-<td>Before stopping or handing off — companion to the narrative session log</td>
+<td>Template skill that writes a structured snapshot to <code>quality_reports/checkpoints/</code></td>
+<td>Before ending a workday, switching models, or handing off to a coauthor</td>
 </tr>
 <tr class="even">
-<td><code>/goal &lt;verifiable condition&gt;</code></td>
-<td>Sets an end-state condition; Gemini keeps working across turns until a fast model confirms it holds (Apr 2026 Week 20, v2.1.139)</td>
-<td>“All R scripts pass without errors”, “Figure 3 renders to PDF without overflow” — pair with <code>commit</code> quality gates for verified-end-state runs</td>
+<td><strong>Sidebar → New Conversation / Projects</strong></td>
+<td>Opens a fresh context window or switches back to an earlier workspace thread</td>
+<td>Starting a clean task without losing prior project history</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Three patterns that compose well:</strong></p>
 <ul>
-<li><strong>Side question without polluting context:</strong> <code>/btw why does Quarto need ::: for callouts?</code> — get the answer, dismiss, keep working.</li>
-<li><strong>Long session, want to switch tasks:</strong> <code>checkpoint current-work</code> then <code>/clear</code> then start the new task. Resume the first with <code>antigravity --resume</code>.</li>
-<li><strong>Plan mid-edit:</strong> During plan mode, <code>Ctrl+G</code> to edit the plan file directly — faster than dictating revisions back to Gemini.</li>
+<li><strong>Side question without polluting context:</strong> <code>/btw why does Quarto need ::: for callouts?</code> — read the answer, dismiss, keep working.</li>
+<li><strong>Long session, switching tasks:</strong> Run <code>checkpoint current-work</code>, then start a <strong>New Conversation</strong> from the left sidebar for the unrelated task while keeping prior threads accessible.</li>
+<li><strong>Interview then plan:</strong> Run <code>/plan /grill-me &lt;task&gt;</code> to resolve modeling or pipeline choices one question at a time before generating the implementation plan.</li>
 </ul>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Plans Directory
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>By default, Gemini saves plans to a global directory (<code>~/.agents/plans/</code>), not your project. To keep plans with your project (and in git), add this to <code>.agents/settings.json</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"plansDirectory"</span><span class="fu">:</span> <span class="st">"quality_reports/plans"</span></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</div>
-<p>The <strong>Stop hook</strong> runs a fast Python script after every response. No LLM call, no latency. It checks whether the session log is current and reminds Gemini to update it if not. Behavioral rules like verification and Beamer-Quarto sync are enforced via auto-loaded rules in <code>.agents/rules/</code>, which is the right tool for nuanced judgment that Gemini can evaluate in-context.</p>
 </section>
-</section>
-<section id="sec-effort" class="level2" data-number="5.7">
-<h2 data-number="5.7" class="anchored" data-anchor-id="sec-effort"><span class="header-section-number">5.7</span> Effort Levels — Cost vs.&nbsp;Thoroughness</h2>
-<p>Antigravity lets you control how deeply it reasons about each task. Higher effort means more “thinking tokens” and better results — but higher cost.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 12%">
-<col style="width: 28%">
-<col style="width: 33%">
-<col style="width: 26%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Level</th>
-<th>Thinking Budget</th>
-<th>Academic Use Case</th>
-<th>Relative Cost</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>low</code></td>
-<td>Minimal</td>
-<td>Quick formatting, grep, file renames (Neon/Carbon only — <strong>never use <code>low</code> with Gemini 4 Hydrogen</strong>)</td>
-<td>$</td>
-</tr>
-<tr class="even">
-<td><code>medium</code></td>
-<td>Standard</td>
-<td>Default for <strong>Gemini 4 Hydrogen (Medium)</strong> (strict floor) and standard <strong>Gemini 4 Neon</strong> tasks</td>
-<td>$$</td>
-</tr>
-<tr class="odd">
-<td><code>high</code></td>
-<td>~10k tokens</td>
-<td>Complex derivations, paper reviews (<code>Gemini 4 Neon (High)</code>, <code>Orchestrator (Carbon)</code>)</td>
-<td>$$$</td>
-</tr>
-<tr class="even">
-<td><code>xhigh</code></td>
-<td>~20k tokens</td>
-<td><strong>Recommended for deep <code>Gemini 4 Neon</code> coding and hard reviews</strong></td>
-<td>$$$</td>
-</tr>
-<tr class="odd">
-<td><code>max</code> / ultrathink</td>
-<td>~32k tokens</td>
-<td>Deep proofs, multi-step analysis</td>
-<td>$$$$$</td>
-</tr>
-</tbody>
-</table>
-<p><strong>How to set effort:</strong></p>
-<ul>
-<li><strong>Per-session:</strong> Type <code>/effort high</code> (or <code>/effort xhigh</code> for deep <code>Gemini 4 Neon</code> coding work). Typing <code>/effort</code> on its own opens an <strong>interactive slider</strong> (Apr 2026 Week 16).</li>
-<li><strong>Per-skill:</strong> Add <code>effort: high</code> to skill frontmatter (see <a href="08-customizing.html#skill-frontmatter">Skill Frontmatter Reference</a>)</li>
-<li><strong>Keyboard toggle:</strong> <code>Option+T</code> (Mac) / <code>Alt+T</code> (Windows/Linux) toggles extended thinking</li>
-<li><strong>In prompts:</strong> Include “ultrathink” in your prompt to enable extended thinking for that turn. Note: phrases like “think hard” are treated as regular instructions and do <em>not</em> allocate extra thinking tokens</li>
-<li><strong>Environment variable:</strong> <code>ANTIGRAVITY_CODE_EFFORT_LEVEL=high</code> for all sessions</li>
-<li><strong>Hooks can read it:</strong> As of Apr 2026 Week 19, hook input includes <code>effort.level</code> and <code>$ANTIGRAVITY_EFFORT</code> is set in Bash subprocess env — useful for skipping expensive verification on low-effort runs</li>
-</ul>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Composing Effort with Model Choice
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Effort levels compose with model selection for fine-grained cost control. For example, <code>Gemini 4 Hydrogen (Medium)</code> (or <code>High</code>) costs less than <code>Gemini 4 Neon (Low)</code> or pure <code>Gemini 4 Carbon</code> sessions while maintaining strong reliability on bounded tasks like formatting and mechanical edits. Never run Hydrogen below <code>medium</code> effort, and prefer <code>Orchestrator (Carbon)</code> over pure Carbon sessions when you want frontier planning with ~24% less quota and ~19% faster execution.</p>
-</div>
-</div>
 </section>
 <section id="memory---cross-session-persistence" class="level2" data-number="5.8">
 <h2 data-number="5.8" class="anchored" data-anchor-id="memory---cross-session-persistence"><span class="header-section-number">5.8</span> Memory — Cross-Session Persistence</h2>
@@ -1246,7 +1286,7 @@ Orchestrator executes the plan end-to-end --- no prompts.</code></pre>
 <span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">LEARN:workflow</span><span class="co">]</span> Every Beamer edit must auto-sync to Quarto</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <section id="two-tier-memory-architecture-memory.md-vs-personal-memory.md" class="level4" data-number="5.8.1.1">
 <h4 data-number="5.8.1.1" class="anchored" data-anchor-id="two-tier-memory-architecture-memory.md-vs-personal-memory.md"><span class="header-section-number">5.8.1.1</span> Two-Tier Memory Architecture (<code>MEMORY.md</code> vs <code>personal-memory.md</code>)</h4>
-<p>The template splits Level 3 project memory into two tiers (see <code>.agents/rules/meta-governance.md</code>):</p>
+<p>The template splits Level 3 project memory into two tiers:</p>
 <ul>
 <li><strong><code>MEMORY.md</code></strong> (committed, ≤ 200 lines) — generic learnings that help all forkers: workflow patterns, design principles, documentation standards, quality thresholds that transfer across domains.</li>
 <li><strong><code>.agents/state/personal-memory.md</code></strong> (gitignored, no size cap) — machine-specific and user-specific learnings: TeX install quirks, file paths, personal effort preferences, tool-version workarounds.</li>
@@ -1258,14 +1298,14 @@ Orchestrator executes the plan end-to-end --- no prompts.</code></pre>
 <p>The two-tier split poses one question: <em>who decides which <code>[LEARN]</code> entries graduate from <code>personal-memory.md</code> to <code>MEMORY.md</code>?</em> The answer is a <strong>five-critic council</strong>.</p>
 <p><code>promote-memory [filter]</code> runs five critics in parallel, each reviewing one dimension:</p>
 <ol type="1">
-<li><strong>Generality</strong> — would a non-econ forker benefit?</li>
+<li><strong>Generality</strong> — would someone working on a different project or in another research area benefit?</li>
 <li><strong>Staleness</strong> — does this contradict current code (<code>grep</code> the referenced files)?</li>
 <li><strong>Redundancy</strong> — is it already in MEMORY.md, GEMINI.md, or a rule?</li>
 <li><strong>Evidence</strong> — does it cite the originating incident / file / why?</li>
 <li><strong>Format</strong> — does it follow <code>[LEARN:category] wrong → right</code>?</li>
 </ol>
-<p>Majority (3+ of 5 YES) recommends promotion; the user approves the final move. Critics run in <em>isolated forked contexts</em> — they cannot see each other’s votes — so dimensions are reviewed independently, with zero groupthink. Critics use <code>Gemini 4 Hydrogen (Medium)</code> (<code>model: flash</code>, <code>effort: medium</code>, per the 70/20/10 model routing pattern) since the review is largely mechanical while keeping the <code>&gt;= medium</code> Hydrogen floor.</p>
-<p>When to run: monthly as memory-maintenance, before sharing a fork, after a paper or course cycle ships, or wired as a recurring automation.</p>
+<p>Majority (3+ of 5 YES) recommends promotion; the user approves the final move. Critics run in <em>isolated forked contexts</em> — they cannot see each other’s votes — so dimensions are reviewed independently, with zero groupthink. Critics run on <code>model: flash</code> (Gemini 4 Hydrogen) since the review is largely mechanical.</p>
+<p><strong>Default cadence:</strong> Monthly—configured during <code>/onboard</code>, which offers <strong>monthly morning (9:00 AM on the 1st, recommended for laptops)</strong> or <strong>monthly overnight (2:00 AM on the 1st, for always-on desktops)</strong>, plus custom schedules or manual-only runs. Scheduled runs execute unattended without prompting and only draft <code>quality_reports/memory_promotion_&lt;date&gt;.md</code>; nothing enters <code>MEMORY.md</code> without your approval. You can also invoke <code>/promote-memory</code> manually anytime, such as after finishing a paper or course cycle.</p>
 </section>
 </section>
 <section id="level-2-memory-plans-as-task-state-quality_reportsplans" class="level3" data-number="5.8.2">
@@ -1281,6 +1321,28 @@ Orchestrator executes the plan end-to-end --- no prompts.</code></pre>
 <section id="level-3-memory-session-logs-as-why-not-just-what-history" class="level3" data-number="5.8.3">
 <h3 data-number="5.8.3" class="anchored" data-anchor-id="level-3-memory-session-logs-as-why-not-just-what-history"><span class="header-section-number">5.8.3</span> Level 3 Memory: Session Logs as “Why-Not-Just-What” History</h3>
 <p>Git commits record what changed, but not <em>why</em>. Session logs fill this gap. Gemini writes to <code>quality_reports/session_logs/</code> at three points: right after plan approval, incrementally during implementation (as decisions happen), and at session end. This ensures the log captures reasoning <em>as it happens</em>, before auto-compaction can discard it.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Why Isn’t Antigravity’s Built-In Chat History Enough?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Antigravity does <em>not</em> automatically delete your past conversations—they remain stored locally on your machine (under <code>~/.gemini/antigravity/</code>) until you delete them. Even so, raw chat history cannot replace committed session logs for four practical reasons:</p>
+<ul>
+<li><strong>Not in Git (invisible to coauthors and other machines):</strong> Chat transcripts live in a hidden folder on <em>your</em> computer, never inside the repository. Coauthors cloning your project—or you switching laptops—cannot see them, whereas <code>quality_reports/session_logs/</code> travels with the repo.</li>
+<li><strong>Siloed by conversation:</strong> Every <strong>New Conversation</strong> starts with an empty context window; a fresh session will not automatically mine dozens of prior threads to discover why you chose a particular clustering level or dropped a sample filter three weeks ago.</li>
+<li><strong>Signal buried in noise:</strong> Raw transcripts contain thousands of lines of terminal output, compiler errors, and abandoned dead ends. A session log distills an entire work block into a short, readable record of decisions and rationales.</li>
+<li><strong>Lossy compaction and tool independence:</strong> During long threads, auto-compaction compresses earlier turns and can drop nuanced reasoning. Plain Markdown logs preserve the exact <em>why</em> on disk—readable months later during an R&amp;R, even if you clear old chats or switch tools.</li>
+</ul>
+</div>
+</div>
+</div>
 <p>Because relying on instructions alone is fragile (Gemini forgets during long sessions), a <strong>Stop hook</strong> (<code>.agents/hooks/log-reminder.py</code>) fires after every response. It tracks how many responses have passed since the session log was last updated. After a threshold, it blocks Gemini from stopping until the log is current. This turns a best practice into an enforced behavior.</p>
 <p>New sessions can read these logs to understand not just the current state of the project, but the reasoning behind it. See Pattern 1 in <a href="07-workflow-patterns.html">Workflow Patterns</a> for the full protocol.</p>
 </section>
@@ -1346,93 +1408,72 @@ Orchestrator executes the plan end-to-end --- no prompts.</code></pre>
 </section>
 <section id="hooks---automated-enforcement" class="level3" data-number="5.8.5">
 <h3 data-number="5.8.5" class="anchored" data-anchor-id="hooks---automated-enforcement"><span class="header-section-number">5.8.5</span> Hooks — Automated Enforcement</h3>
-<p>The session log reminder above is one example of a broader pattern: using <strong>hooks</strong> to enforce rules that Gemini might otherwise forget during long sessions. Rules live in context and can be compressed away. Hooks live in <code>.agents/settings.json</code> and fire every time, regardless of context state.</p>
-<p>The template includes hooks for logging, notifications, and context survival:</p>
+<p>The session log reminder above is one example of a broader pattern: using <strong>hooks</strong> to enforce rules that Gemini might otherwise forget during long sessions. Rules live in context and can be compressed away; hooks live in <code>.agents/hooks.json</code> (or <code>~/.gemini/config/hooks.json</code> globally) and run deterministically outside the model’s context window (see <a href="https://antigravity.google/docs/hooks">Hooks</a>).</p>
+<p>Antigravity supports six lifecycle events, all powered by <strong><code>command</code></strong> handlers (fast shell or Python scripts that read JSON on <code>stdin</code> and return JSON on <code>stdout</code>):</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 23%">
-<col style="width: 26%">
-<col style="width: 50%">
+<col style="width: 17%">
+<col style="width: 36%">
+<col style="width: 46%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Hook</th>
 <th>Event</th>
-<th>What It Does</th>
+<th>When It Fires</th>
+<th>Template Examples</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Session log reminder</td>
-<td><code>Stop</code></td>
-<td>Reminds about session logs after every response</td>
+<td><code>SessionStart</code></td>
+<td>Once when a new conversation begins</td>
+<td><code>session-handoff.py</code>, <code>open-issues.py</code></td>
 </tr>
 <tr class="even">
-<td>Desktop notification</td>
-<td><code>Notification</code></td>
-<td>Desktop alert when Gemini needs attention (macOS/Linux)</td>
+<td><code>PreToolUse</code></td>
+<td>Before a matching tool executes (<code>run_command</code>, <code>write_file</code>, <code>edit_file</code>, etc.)</td>
+<td><code>git-guardrails.py</code>, <code>paper-tex-guard.py</code></td>
 </tr>
 <tr class="odd">
-<td>Context state capture</td>
-<td><code>PreCompact</code></td>
-<td>Saves plan state before auto-compaction</td>
+<td><code>PostToolUse</code></td>
+<td>Right after a matching tool finishes</td>
+<td><code>claim-reconcile.py</code> (flags potentially stale numeric claims after script/output edits)</td>
 </tr>
 <tr class="even">
-<td>Context restoration</td>
 <td><code>PreInvocation</code></td>
-<td>Restores active plan checklist and task state post-compaction or resume</td>
+<td>Before Antigravity calls the model</td>
+<td><code>context-monitor.py</code>, <code>post-compact-restore.py</code></td>
 </tr>
 <tr class="odd">
-<td>Context monitor</td>
-<td><code>PostToolUse[Bash|Task]</code></td>
-<td>Progressive warnings at 40%/55%/65%/80%/90% context</td>
+<td><code>PostInvocation</code></td>
+<td>Right after a model invocation completes</td>
+<td>Custom post-turn checks or step injection</td>
 </tr>
 <tr class="even">
-<td>Verification reminder</td>
-<td><code>PostToolUse[Write|Edit]</code></td>
-<td>Reminds to compile/render before marking done</td>
+<td><code>Stop</code></td>
+<td>When the execution loop finishes</td>
+<td><code>log-reminder.py</code> (reminds Gemini to update session logs)</td>
 </tr>
 </tbody>
 </table>
-<p>Verification and Beamer-Quarto sync are enforced via auto-loaded rules, which are the right tool for nuanced judgment. Hooks are reserved for enforcement that <em>must</em> survive context compression.</p>
-<p><strong>Hook handler types.</strong> The examples above use <code>command</code> hooks (shell scripts), but Antigravity supports four handler types:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 20%">
-<col style="width: 44%">
-<col style="width: 34%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Type</th>
-<th>How It Works</th>
-<th>Best For</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong><code>command</code></strong></td>
-<td>Runs a shell script. Exit 0 = allow, exit 2 = block (PreToolUse only)</td>
-<td>File protection, state capture, notifications</td>
-</tr>
-<tr class="even">
-<td><strong><code>prompt</code></strong></td>
-<td>Injects text into Gemini’s conversation — no script needed</td>
-<td>Soft reminders: “Check that equations compile before saving”</td>
-</tr>
-<tr class="odd">
-<td><strong><code>http</code></strong></td>
-<td>POSTs to an external endpoint</td>
-<td>CI/CD integration, logging to external services</td>
-</tr>
-<tr class="even">
-<td><strong><code>agent</code></strong></td>
-<td>Spawns a subagent that can use tools to verify conditions</td>
-<td>Complex validation requiring multi-step checks</td>
-</tr>
-</tbody>
-</table>
-<p><strong>PreToolUse input modification.</strong> PreToolUse hooks can now <strong>modify tool inputs</strong>, not just block or allow. Your hook script can return modified JSON to rewrite parameters before the tool executes — for example, auto-correcting file paths or enforcing naming conventions.</p>
+<p>Verification and Beamer-Quarto sync are enforced via auto-loaded rules, which are the right tool for nuanced judgment. Hooks are reserved for mechanical checks that <em>must</em> survive context compression.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Advanced (Optional): Rewriting Tool Inputs in Flight (<code>PreToolUse</code>)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>In addition to allowing, prompting, or blocking a tool call, a <code>PreToolUse</code> hook can return an <code>overwrite</code> object to modify tool arguments before execution (Antigravity then prepends a short notice to the tool result listing which keys changed).</p>
+<p><strong>Why this exists:</strong> Blocking works for actions that <em>must never run</em> (such as <code>rm -rf</code>). For actions that <em>should</em> run—just with standardized flags or paths (for example, injecting <code>-interaction=nonstopmode</code> on <code>xelatex</code> or normalizing an output directory)—a block-only hook forces an extra LLM retry turn, spending tokens and time while hoping the retry is formatted right. Rewriting the argument in flight fixes predictable mistakes deterministically in milliseconds on the first try.</p>
+</div>
+</div>
+</div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1443,23 +1484,23 @@ Orchestrator executes the plan end-to-end --- no prompts.</code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Use <strong>command hooks</strong> for fast, mechanical checks (file exists? counter threshold?). Use <strong>prompt hooks</strong> for soft guidance that doesn’t need a script. Use <strong>rules</strong> for nuanced judgment (did Gemini verify correctly?). Avoid prompt hooks that fire on high-frequency events — the injected text adds up in context.</p>
+<p>Use <strong>command hooks</strong> in <code>.agents/hooks.json</code> for fast, deterministic checks (does a file exist? is a git command safe? has a counter threshold fired?). Use <strong>rules</strong> in <code>.agents/rules/</code> for nuanced judgment (did the analysis verify correctly?). Avoid injecting repetitive messages on every <code>PreInvocation</code>—injected messages remain in conversation history and add up in context.</p>
 </div>
 </div>
 </section>
 <section id="context-survival-system-advanced" class="level3" data-number="5.8.6">
 <h3 data-number="5.8.6" class="anchored" data-anchor-id="context-survival-system-advanced"><span class="header-section-number">5.8.6</span> Context Survival System (Advanced)</h3>
-<p>As introduced in <a href="04-context-and-memory.html#how-context-compaction-works-in-google-antigravity">Chapter 4</a>, Antigravity coordinates context compaction through an automated pipeline paired with lifecycle hooks. This ensures the agent recovers seamlessly without losing its active plan or task orientation.</p>
-<section id="the-hook-pipeline-implementation" class="level4" data-number="5.8.6.1">
-<h4 data-number="5.8.6.1" class="anchored" data-anchor-id="the-hook-pipeline-implementation"><span class="header-section-number">5.8.6.1</span> The Hook Pipeline Implementation</h4>
-<p>Two scripts located in <code>.agents/hooks/</code> execute deterministically outside the model’s context window:</p>
+<p>As introduced in <a href="04-context-and-memory.html#how-context-compaction-works-in-google-antigravity">Chapter 4</a>, Antigravity automatically compacts older turns when a conversation approaches the context window limit—and you can trigger it on demand with <code>/compact [focus]</code> (see <a href="https://antigravity.google/docs/commands/compact">Compact command (<code>/compact</code>)</a>). Native compaction summarizes completed progress, key decisions, file paths, errors/fixes, and active artifacts while keeping your rules and workspace files intact.</p>
+<section id="disk-backed-restoration-hooks" class="level4" data-number="5.8.6.1">
+<h4 data-number="5.8.6.1" class="anchored" data-anchor-id="disk-backed-restoration-hooks"><span class="header-section-number">5.8.6.1</span> Disk-Backed Restoration Hooks</h4>
+<p>Because automatic summaries can still blur project-specific checklists, the template pairs native compaction with deterministic hooks wired in <code>.agents/hooks.json</code>:</p>
 <ol type="1">
-<li><p><strong>State Capture (<code>.agents/hooks/pre-compact.py</code>):</strong> Fires on the <code>PreCompact</code> event when context utilization reaches capacity (~80%–90%) or when <code>/compact</code> is called manually. It inspects <code>quality_reports/plans/</code>, extracts the active plan path and the first unchecked <code>- [ ]</code> task, snapshots recent decision entries from the session log, and serializes this state to a local session cache.</p></li>
-<li><p><strong>State Restoration (<code>.agents/hooks/post-compact-restore.py</code>):</strong> Fires on the <code>PreInvocation</code> event on the first turn following compaction or session resumption. It detects that compaction occurred, loads the cached state snapshot, and injects an ephemeral prompt message (<code>injectSteps: [{"ephemeralMessage": "..."}]</code>) re-anchoring the model to its plan checklist with zero task disorientation.</p></li>
+<li><strong>Session Handoff (<code>SessionStart</code> — <code>.agents/hooks/session-handoff.py</code>):</strong> Fires once when a new conversation opens, surfacing active project context from <code>quality_reports/</code> so fresh threads don’t start blind.</li>
+<li><strong>State Restoration (<code>PreInvocation</code> — <code>.agents/hooks/post-compact-restore.py</code>):</strong> Inspects <code>quality_reports/plans/</code> (for the latest active plan and its first unchecked <code>- [ ]</code> task), recent <code>quality_reports/session_logs/</code>, and any cached snapshot, injecting a compact reminder so Gemini stays anchored to the repository’s plan on disk.</li>
 </ol>
 </section>
-<section id="what-gets-saved" class="level4" data-number="5.8.6.2">
-<h4 data-number="5.8.6.2" class="anchored" data-anchor-id="what-gets-saved"><span class="header-section-number">5.8.6.2</span> What Gets Saved</h4>
+<section id="what-gets-preserved-on-disk" class="level4" data-number="5.8.6.2">
+<h4 data-number="5.8.6.2" class="anchored" data-anchor-id="what-gets-preserved-on-disk"><span class="header-section-number">5.8.6.2</span> What Gets Preserved on Disk</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 26%">
@@ -1475,64 +1516,63 @@ Orchestrator executes the plan end-to-end --- no prompts.</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Plan path</td>
-<td>Session cache</td>
-<td>So Gemini can read the plan file</td>
+<td>Active plan &amp; checklist</td>
+<td><code>quality_reports/plans/</code></td>
+<td>Authoritative task roadmap and next unchecked <code>- [ ]</code> item</td>
 </tr>
 <tr class="even">
-<td>Current task</td>
-<td>Session cache</td>
-<td>First unchecked <code>- [ ]</code> item</td>
+<td>Recent decisions</td>
+<td><code>quality_reports/session_logs/</code></td>
+<td>Preserves <em>why</em> choices were made before compaction</td>
 </tr>
 <tr class="odd">
-<td>Recent decisions</td>
 <td>Session cache</td>
-<td>Last 3 decision-like entries from session log</td>
-</tr>
-<tr class="even">
-<td>Compaction note</td>
-<td>Session log</td>
-<td>Timestamp marker for reference</td>
+<td><code>~/.gemini/antigravity/sessions/</code></td>
+<td>Optional lightweight state restored by <code>post-compact-restore.py</code></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="context-monitoring" class="level4" data-number="5.8.6.3">
 <h4 data-number="5.8.6.3" class="anchored" data-anchor-id="context-monitoring"><span class="header-section-number">5.8.6.3</span> Context Monitoring</h4>
-<p>The <code>context-monitor.py</code> hook tracks approximate context usage and provides progressive warnings:</p>
+<p>Antigravity App (<strong>v2.38.0+</strong>) includes a <strong>built-in context and quota indicator</strong> directly in the message box:</p>
+<ul>
+<li><strong>How to enable it:</strong> Open <strong>Settings → Appearance → Advanced Settings</strong> and turn on the <strong>context and quota indicator</strong> toggle <em>(available on personal plans; off by default until enabled)</em>.</li>
+<li><strong>What it gives you:</strong> Real-time visibility into how full the current context window is and how much model quota remains—no custom script needed just to monitor usage.</li>
+</ul>
+<p>While the built-in indicator keeps <em>you</em> informed, the template’s optional <code>PreInvocation</code> hook (<code>.agents/hooks/context-monitor.py</code>) adds <strong>proactive nudges for Gemini</strong> as a session grows:</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 37%">
-<col style="width: 31%">
-<col style="width: 31%">
+<col style="width: 32%">
+<col style="width: 50%">
+<col style="width: 18%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Threshold</th>
-<th>Message</th>
+<th>Estimated Fill</th>
+<th>Nudge Injected to Agent</th>
 <th>Purpose</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>40%, 55%, 65%</td>
-<td>Suggest <code>learn</code></td>
+<td>Suggest <code>/learn</code></td>
 <td>Capture non-obvious discoveries before compaction</td>
 </tr>
 <tr class="even">
 <td>80%</td>
-<td>Info message</td>
-<td>Auto-compact approaching, no rush</td>
+<td>Info note</td>
+<td>Auto-compaction approaching—no rush, stay organized</td>
 </tr>
 <tr class="odd">
 <td>90%</td>
 <td>Caution</td>
-<td>Complete current task with full quality</td>
+<td>Finish the current task cleanly or run <code>/compact</code></td>
 </tr>
 </tbody>
 </table>
-<p>Use <code>/context-status</code> to check current session health at any time.</p>
-<p>Note: the monitor uses tool call count as a proxy for context usage, so warnings may appear earlier or later than actual compaction.</p>
+<p>You can also run <code>/context-status</code> for a quick session-health summary. <em>(Note: <code>context-monitor.py</code> estimates usage from the local transcript’s byte size ÷ 4—falling back to tool-call count if unavailable—so its percentages are approximate; rely on the App’s built-in indicator for exact context fill.)</em></p>
 </section>
 <section id="recovery-after-compaction" class="level4" data-number="5.8.6.4">
 <h4 data-number="5.8.6.4" class="anchored" data-anchor-id="recovery-after-compaction"><span class="header-section-number">5.8.6.4</span> Recovery After Compaction</h4>
@@ -1548,7 +1588,7 @@ Orchestrator executes the plan end-to-end --- no prompts.</code></pre>
 </section>
 <section id="distil-before-compaction-compress-session-v1.9.0" class="level4" data-number="5.8.6.5">
 <h4 data-number="5.8.6.5" class="anchored" data-anchor-id="distil-before-compaction-compress-session-v1.9.0"><span class="header-section-number">5.8.6.5</span> Distil before compaction: <code>compress-session</code> (v1.9.0)</h4>
-<p>Auto-compaction is <em>lossy</em> — it keeps recent turns and drops earlier ones, with no preservation of <em>what was decided</em> mid-session. For long pipelines (long debug sessions, multi-decision refactors, end-of-working-day handoffs), <code>compress-session</code> is the <strong>distil-not-truncate</strong> alternative: structured note with Active state, Decisions made, Files touched, Open questions, Next actions, and explicitly <strong>Discarded as noise</strong> (failed hypotheses that should NOT carry forward).</p>
+<p>Even though Antigravity’s native auto-compaction summarizes key decisions and artifacts rather than blindly truncating history, automatic summaries are still <em>lossy</em> and stay hidden inside a single conversation’s internal state. For long, decision-heavy sessions (extended debugging, multi-step refactors, or handoffs to a fresh conversation), <code>compress-session</code> produces an explicit, reviewable Markdown distillation on disk—recording <strong>Active state</strong>, <strong>Decisions made</strong>, <strong>Files touched</strong>, <strong>Open questions</strong>, <strong>Next actions</strong>, and <strong>Discarded as noise</strong> (failed hypotheses that should not carry forward).</p>
 <p><code>compress-session</code> and <code>checkpoint</code> are companions, not substitutes:</p>
 <table class="caption-top table">
 <colgroup>
@@ -1586,20 +1626,7 @@ Orchestrator executes the plan end-to-end --- no prompts.</code></pre>
 </tr>
 </tbody>
 </table>
-<p>The “Discarded as noise” section is the novel contribution: failed hypotheses and dead-end debugging paths are listed explicitly so they do NOT ghost-haunt future sessions. This defends against <a href="https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html">Drew Breunig’s “context poisoning”</a> failure mode — hallucinated or wrong content from early turns getting quoted by later turns.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>2026 Feature Coverage
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Now that you understand the building blocks, here’s what’s new: Antigravity has added <a href="#sec-effort">effort levels</a> for cost control, <a href="#hooks---automated-enforcement">expanded hook events</a>, <a href="08-customizing.html#skill-frontmatter">skill frontmatter fields</a> for fine-grained skill configuration, <a href="#settings---permissions-and-hooks">permission modes</a> for controlling Gemini’s autonomy, <a href="#sec-agent-config">advanced agent configuration</a>, plugins, <code>/batch</code> for parallel refactoring, and headless CLI mode. Each is covered in its respective section above.</p>
-</div>
-</div>
+<p>The most practical piece is the “Discarded as noise” section: failed hypotheses and dead-end debugging paths are listed explicitly so they do not resurface in future sessions. This defends against <a href="https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html">Drew Breunig’s “context poisoning”</a> “failure mode” — hallucinated or wrong content from early turns getting quoted by later turns.</p>
 
 
 </section>

@@ -173,7 +173,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/05-building-blocks.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The Building Blocks</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The System Components</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -190,8 +190,14 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/08-customizing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Customizing for Your Domain</span></span></a>
+  <a href="../chapters/08-github-collaboration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Collaborating and Integrating Research with GitHub</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-customizing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Customizing for Your Domain</span></span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -205,20 +211,14 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/09-ecosystem.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Academic AI Setups &amp; Ecosystem</span></span></a>
+  <a href="../chapters/10-ecosystem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Academic AI Ecosystem &amp; Acknowledgments</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/10-appendix.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/11-appendix.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Appendix: File Reference</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/11-acknowledgments.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Standing on Shoulders</span></span></a>
   </div>
 </li>
       </ul>
@@ -457,6 +457,7 @@ Turn 4: Context: [ Question + Step 1 + Step 2 + Step 3 ] ───────�
 <h3 data-number="3.2.1" class="anchored" data-anchor-id="tool-grounding-as-the-anchor-of-truth"><span class="header-section-number">3.2.1</span> Tool Grounding as the Anchor of Truth</h3>
 <p>In an agentic harness, the AI is given <strong>tools</strong> to interact with your local operating system: 1. <strong>File System Tools:</strong> Read, write, and patch files in place. 2. <strong>Terminal Tools:</strong> Execute shell commands (<code>xelatex</code>, <code>Rscript</code>, <code>stata-mp</code>, <code>pytest</code>). 3. <strong>Inspection Tools:</strong> Search directories (<code>grep</code>, <code>find</code>), parse outputs, and inspect diffs.</p>
 <p>By requiring the agent to compile documents and execute scripts as part of its workflow, <strong>the agent is grounded in deterministic reality</strong>. If a figure label overlaps in TikZ or an econometric matrix is singular in R, the execution output forces the agent to confront the truth and fix the error.</p>
+<p>That iterative <strong>Reason → Call Tool → Observe Output → Repeat</strong> cycle is the <strong>basic agentic loop</strong>—the primitive engine behind what Chapters 4 and 5 refer to as a “single agent loop.” Instead of generating a finished document in one blind pass, the model alternates between reasoning and deterministic tool execution until the output actually checks out. We trace the full runtime loop—showing how rules, skills, MCP servers, permissions, and lifecycle hooks plug into every turn—in <a href="06-system-in-action.html#sec-agentic-loop">Chapter 6</a>.</p>
 </section>
 <section id="model-drift-and-verification-gates" class="level3" data-number="3.2.2">
 <h3 data-number="3.2.2" class="anchored" data-anchor-id="model-drift-and-verification-gates"><span class="header-section-number">3.2.2</span> Model Drift and Verification Gates</h3>
@@ -467,49 +468,59 @@ Turn 4: Context: [ Question + Step 1 + Step 2 + Step 3 ] ───────�
 </section>
 <section id="sec-model-selection" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="sec-model-selection"><span class="header-section-number">3.3</span> Model Selection and Reasoning Depth</h2>
-<p>Not all tasks require the same computational power. Modern agentic systems allow you to select between different <strong>model tiers</strong> and adjust <strong>reasoning effort</strong>.</p>
+<p>Not all tasks require the same computational power. Modern agentic systems let you match <strong>model tiers</strong> and <strong>reasoning effort</strong> to the cognitive demand of each task.</p>
 <section id="model-tiers-matching-the-tool-to-the-task" class="level3" data-number="3.3.1">
 <h3 data-number="3.3.1" class="anchored" data-anchor-id="model-tiers-matching-the-tool-to-the-task"><span class="header-section-number">3.3.1</span> Model Tiers: Matching the Tool to the Task</h3>
+<div data-tbl-colwidths="[18, 26, 26, 30]">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
+<col style="width: 18%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 30%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Model Tier</th>
-<th>Representative Models</th>
+<th>Representative Models (Late 2026)</th>
 <th>Strengths</th>
 <th>Ideal Academic Tasks</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Frontier / Deep Reasoning</strong></td>
-<td>Gemini 2.0/3.0 Pro, Claude 3.5/3.7 Sonnet, OpenAI o1/o3</td>
-<td>Deep logical reasoning, complex code generation, theorem proving</td>
-<td>Deriving proofs, structural modeling, architectural design, peer-review critique</td>
+<td><strong>Frontier / High-Judgment</strong></td>
+<td>Gemini 4 Carbon, Claude Fable 5.2, GPT-6.2 Astra</td>
+<td>Deepest multi-step reasoning, long-horizon planning, adversarial judgment</td>
+<td>Deriving proofs, structural modeling, architectural planning, peer-review refereeing, claim verification</td>
 </tr>
 <tr class="even">
-<td><strong>Fast / Lightweight</strong></td>
-<td>Gemini 2.0/3.0 Flash, Claude 3.5 Haiku, GPT-4o-mini</td>
-<td>Extremely fast, low cost, large context throughput</td>
-<td>Proofreading, typo scanning, bibliography validation, formatting checks</td>
+<td><strong>Balanced / Workhorse</strong></td>
+<td>Gemini 4 Neon, Claude Opus 5.5 / Sonnet 5.5, GPT-6.2 Sol</td>
+<td>Strong coding, writing, and analytical critique at sustainable cost and quota</td>
+<td>Code review, proofreading, slide/layout audits, Beamer-to-Quarto translation, everyday empirical coding</td>
+</tr>
+<tr class="odd">
+<td><strong>Fast / Mechanical</strong></td>
+<td>Gemini 4 Hydrogen, Claude Haiku 5.5, GPT-6 Luna</td>
+<td>High speed, low cost, high throughput on well-scoped work</td>
+<td>Bibliography validation, citation reformatting, TikZ extraction, applying concrete diffs, formatting checks</td>
 </tr>
 </tbody>
 </table>
+</div>
+<p>Modern harnesses also support <strong>planner–executor pairing</strong> within a single session. In Antigravity, <strong>Orchestrator (Carbon)</strong> pairs <code>Gemini 4 Carbon</code> for read-only planning and gate decisions with <code>Gemini 4 Hydrogen</code> for fast execution—delivering near-Carbon judgment with lower quota use and faster turnaround than pure Carbon sessions. See <a href="05-building-blocks.html#multi-model-strategy-cost-vs-quality">Chapter 5</a> for Antigravity’s full 70/20/10 per-agent routing setup.</p>
 </section>
 <section id="reasoning-effort-thinking-tokens" class="level3" data-number="3.3.2">
 <h3 data-number="3.3.2" class="anchored" data-anchor-id="reasoning-effort-thinking-tokens"><span class="header-section-number">3.3.2</span> Reasoning Effort (Thinking Tokens)</h3>
-<p>Frontier models introduce variable <strong>reasoning effort</strong> (sometimes called <em>thinking tokens</em> or System 2 deliberation).</p>
+<p>Across tiers—not just flagship models—modern LLMs expose a <strong>multi-level reasoning effort dial</strong> (sometimes called <em>thinking tokens</em> or System 2 deliberation), typically ranging across <code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code>, and <code>max</code> (ultrathink):</p>
 <ul>
-<li><strong>Standard Inference (System 1):</strong> The model immediately begins generating response tokens. Excellent for straightforward tasks like renaming variables, drafting an email, or writing standard LaTeX tables.</li>
-<li><strong>High Reasoning Inference (System 2):</strong> Before outputting text, the model generates hidden reasoning tokens to explore alternatives, check corner cases, and verify mathematical consistency. Essential for complex econometric derivations or subtle code debugging.</li>
+<li><strong>Lower Effort (<code>low</code> / <code>medium</code>):</strong> Allocates minimal to standard internal thinking tokens for fast turnaround on routine edits, formatting, and bounded mechanical work. Even lightweight models need a sensible thinking floor—in Antigravity, <strong>never run <code>Gemini 4 Hydrogen</code> below <code>medium</code> effort</strong> (<code>low</code> is disallowed on Hydrogen).</li>
+<li><strong>Higher Effort (<code>high</code> / <code>xhigh</code> / <code>max</code>):</strong> Allocates substantial hidden reasoning tokens before outputting text so the model can explore alternatives, check edge cases, and verify mathematical or logical consistency. Essential for complex econometric derivations, hard debugging, and rigorous peer review.</li>
 </ul>
-<pre><code>Standard (Low Effort):   User Prompt ──► [Immediate Generation] ──► Output
-High Reasoning Effort:   User Prompt ──► [Hidden Reasoning / Verification Loop] ──► Output</code></pre>
+<pre><code>Lower Effort  (low / medium):       User Prompt ──► [Minimal / Standard Thinking] ────────────► Output
+Higher Effort (high / xhigh / max): User Prompt ──► [Deep Hidden Reasoning / Verification Loop] ──► Output</code></pre>
+<p>In practice, <strong>effort is the first cost lever</strong> before switching model tiers; see <a href="05-building-blocks.html#sec-effort">Chapter 5</a> for thinking budgets and session commands.</p>
 <hr>
 </section>
 </section>
@@ -519,7 +530,7 @@ High Reasoning Effort:   User Prompt ──► [Hidden Reasoning / Verification 
 <li><strong>LLMs are Probabilistic Predictors:</strong> They generate one token at a time, predicting the most likely candidate conditioned on the <em>entire accumulated context</em> (not just the single preceding word) via self-attention; they do not possess an internal subconscious mind.</li>
 <li><strong>Writing Creates Working Memory:</strong> An LLM cannot think without writing. Generating intermediate reasoning tokens turns difficult problems into manageable steps.</li>
 <li><strong>Tools Provide Deterministic Grounding:</strong> Never trust an LLM’s self-verification. Require it to execute compilers, linters, and statistical scripts.</li>
-<li><strong>Match the Model Tier to the Complexity:</strong> Use lightweight fast models for proofreading and bibliography audits; deploy high-reasoning frontier models for proofs and structural modeling.</li>
+<li><strong>Match Model Tier and Effort to Complexity:</strong> Route mechanical tasks (bibliography audits, formatting, diff application) to fast models at <code>medium</code> effort, review and coding tasks (proofreading, code review) to balanced workhorse models, and high-judgment work (proofs, structural modeling, peer review) to frontier or Orchestrator-paired models at higher reasoning effort.</li>
 </ol>
 
 

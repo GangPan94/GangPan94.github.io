@@ -173,7 +173,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/05-building-blocks.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The Building Blocks</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The System Components</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -190,8 +190,14 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/08-customizing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Customizing for Your Domain</span></span></a>
+  <a href="../chapters/08-github-collaboration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Collaborating and Integrating Research with GitHub</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-customizing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Customizing for Your Domain</span></span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -205,20 +211,14 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/09-ecosystem.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Academic AI Setups &amp; Ecosystem</span></span></a>
+  <a href="../chapters/10-ecosystem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Academic AI Ecosystem &amp; Acknowledgments</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/10-appendix.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/11-appendix.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Appendix: File Reference</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/11-acknowledgments.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Standing on Shoulders</span></span></a>
   </div>
 </li>
       </ul>
@@ -555,12 +555,13 @@ Subagent A ("Telephone" Handoff 1)   Subagent B ("Telephone" Handoff 2)
 </section>
 <section id="the-rule-budget-progressive-disclosure" class="level3" data-number="4.2.4">
 <h3 data-number="4.2.4" class="anchored" data-anchor-id="the-rule-budget-progressive-disclosure"><span class="header-section-number">4.2.4</span> The Rule Budget &amp; Progressive Disclosure</h3>
-<p>Because <code>GEMINI.md</code> and always-on rules are prepended to the context on <strong>every single turn</strong>, they consume working memory and attention.</p>
-<p>Empirical testing across LLMs reveals a consistent <strong>rule budget</strong>:</p>
+<p>Because <code>GEMINI.md</code> and always-on rules are prepended to the context on <strong>every single turn</strong>, they consume working memory, attention, and token budget.</p>
+<p>Empirical studies of coding agents and multi-constraint prompts reveal clear <strong>rule-budget boundaries</strong>:</p>
 <ul>
-<li>An LLM reliably follows approximately <strong>100 to 150 custom instructions</strong>.</li>
-<li>If your <code>GEMINI.md</code> file balloons into a 600-line manual, the model begins suffering from instruction fatigue and will silently ignore rules.</li>
-<li><strong>Solution:</strong> Keep <code>GEMINI.md</code> under ~120 lines for top-level principles, and move specialized domain guidelines into <strong>path-scoped rules</strong> (which only load when editing matching files like <code>.R</code> or <code>.tex</code>).</li>
+<li><strong>Keep <code>GEMINI.md</code> under 200 lines</strong> (sweet spot: <strong>~100–150 lines</strong>, aiming for <strong>~120 lines</strong>) and limit always-on directives to roughly <strong>15–20 core constraints</strong>.</li>
+<li>Past ~200 lines, context bloat increases inference costs by <strong>20%+</strong> without improving—and often hurting—task accuracy (<a href="https://arxiv.org/abs/2602.11988">Gloaguen et al., 2026</a>; <a href="https://arxiv.org/abs/2606.15828">dos Santos et al., 2026</a>), while stacking too many interacting rules triggers silent rule drops (<a href="https://arxiv.org/abs/2608.02639">Anand &amp; Chattaraj, 2026</a>).</li>
+<li><code>GEMINI.md</code> and always-on rules also share Antigravity’s hard rules cap (<strong>24 KB per file; 20,000 tokens combined</strong>), beyond which overflow rules are demoted to file-path pointers.</li>
+<li><strong>Solution:</strong> Keep <code>GEMINI.md</code> lean (~120 lines) for top-level principles, and move specialized domain guidelines into <strong>path-scoped rules</strong> (which only load when editing matching files like <code>.R</code> or <code>.tex</code>).</li>
 </ul>
 <section id="the-architecture-of-progressive-disclosure" class="level4" data-number="4.2.4.1">
 <h4 data-number="4.2.4.1" class="anchored" data-anchor-id="the-architecture-of-progressive-disclosure"><span class="header-section-number">4.2.4.1</span> The Architecture of Progressive Disclosure</h4>
@@ -723,7 +724,7 @@ Subagent A ("Telephone" Handoff 1)   Subagent B ("Telephone" Handoff 2)
 <li><strong>Solution:</strong> Spawn an independent reviewer subagent with a <strong>100% clean, blank-slate context window</strong> (such as <code>domain-referee</code> or <code>claim-verifier</code>). The reviewer receives <em>only</em> the output file and the verification rubric. Free from the conversational history and emotional baggage of how the result was derived, the subagent performs a truly objective, adversarial audit.</li>
 </ul></li>
 </ol>
-<p>In <a href="05-building-blocks.html#agents---specialized-reviewers">Chapter 5 (The Building Blocks)</a>, we will explore how Google Antigravity implements these specialized subagents alongside modular skills and lifecycle hooks.</p>
+<p>In <a href="05-building-blocks.html#agents---specialized-reviewers">Chapter 5 (The System Components)</a>, we will explore how Google Antigravity implements these specialized subagents alongside modular skills and lifecycle hooks.</p>
 <hr>
 </section>
 </section>
@@ -1163,8 +1164,8 @@ Subagent A ("Telephone" Handoff 1)   Subagent B ("Telephone" Handoff 2)
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../chapters/05-building-blocks.html" class="pagination-link" aria-label="The Building Blocks">
-        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The Building Blocks</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../chapters/05-building-blocks.html" class="pagination-link" aria-label="The System Components">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The System Components</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
