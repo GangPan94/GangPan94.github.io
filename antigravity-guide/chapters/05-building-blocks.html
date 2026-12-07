@@ -191,7 +191,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/07-workflow-patterns.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Workflow Patterns</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Scholarly Workflows in Practice</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -225,6 +225,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="../chapters/11-appendix.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Appendix: File Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-migration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Switching &amp; Mixing AI Platforms</span></span></a>
   </div>
 </li>
       </ul>
@@ -538,7 +544,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Beyond this template’s 141 academic skills, Antigravity ships with built-in slash commands—such as <code>/plan</code> (step-by-step planning before editing), <code>/grill-me</code> (interactive design interview), <code>/goal</code> (autonomous long-running execution), <code>/teamwork</code> (multi-agent collaboration), <code>/boost</code> (deep multi-perspective reasoning), <code>/compact</code> (context summarization), <code>/schedule</code> (timers and recurring jobs), and <code>/learn</code> (saving corrections)—plus built-in skills for automation, interactive visualizations (<code>generative_ui</code>), and migrating settings from other agents.</p>
+<p>Beyond this template’s 143 academic skills, Antigravity ships with built-in slash commands—such as <code>/plan</code> (step-by-step planning before editing), <code>/grill-me</code> (interactive design interview), <code>/goal</code> (autonomous long-running execution), <code>/teamwork</code> (multi-agent collaboration), <code>/boost</code> (deep multi-perspective reasoning), <code>/compact</code> (context summarization), <code>/schedule</code> (timers and recurring jobs), and <code>/learn</code> (saving corrections)—plus built-in skills for automation, interactive visualizations (<code>generative_ui</code>), and migrating settings from other agents.</p>
 </div>
 </div>
 </section>
@@ -1265,7 +1271,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Plans survive session boundaries, window reloads, and computer restarts.</li>
 <li>Plans create an auditable record of design decisions and milestone progress.</li>
 </ul>
-<p>See Pattern 1 in <a href="07-workflow-patterns.html">Workflow Patterns</a> for the full protocol.</p>
+<p>These plans anchor the Plan → Execute loop described above and the verification cycles in <a href="06-system-in-action.html#sec-orchestrator">Chapter 6</a>.</p>
 </section>
 <section id="level-3-memory-session-logs-as-why-not-just-what-history" class="level3" data-number="5.8.3">
 <h3 data-number="5.8.3" class="anchored" data-anchor-id="level-3-memory-session-logs-as-why-not-just-what-history"><span class="header-section-number">5.8.3</span> Level 3 Memory: Session Logs as “Why-Not-Just-What” History</h3>
@@ -1293,7 +1299,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Because relying on instructions alone is fragile (Gemini forgets during long sessions), a <strong>Stop hook</strong> (<code>.agents/hooks/log-reminder.py</code>) fires after every response. It tracks how many responses have passed since the session log was last updated. After a threshold, it blocks Gemini from stopping until the log is current. This turns a best practice into an enforced behavior.</p>
-<p>New sessions can read these logs to understand not just the current state of the project, but the reasoning behind it. See Pattern 1 in <a href="07-workflow-patterns.html">Workflow Patterns</a> for the full protocol.</p>
+<p>New sessions can read these logs to understand not just the current state of the project, but the reasoning behind it.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Weekly Reviews
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>For multi-project academics, start each week by asking Gemini to read all session logs from the past week and synthesize a status report with priorities and open questions. Because the session-log hook already captures decisions on disk, a weekly review is a single synthesis prompt: <em>“Read all session logs from this week. Summarize: what was accomplished, what’s blocked, and what should I prioritize next?”</em></p>
+</div>
+</div>
+</div>
 </section>
 <section id="how-it-all-fits-together" class="level3" data-number="5.8.4">
 <h3 data-number="5.8.4" class="anchored" data-anchor-id="how-it-all-fits-together"><span class="header-section-number">5.8.4</span> How It All Fits Together</h3>
@@ -1407,7 +1429,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p>Verification and Beamer-Quarto sync are enforced via auto-loaded rules, which are the right tool for nuanced judgment. Hooks are reserved for mechanical checks that <em>must</em> survive context compression.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1416,7 +1438,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>In addition to allowing, prompting, or blocking a tool call, a <code>PreToolUse</code> hook can return an <code>overwrite</code> object to modify tool arguments before execution (Antigravity then prepends a short notice to the tool result listing which keys changed).</p>
 <p><strong>Why this exists:</strong> Blocking works for actions that <em>must never run</em> (such as <code>rm -rf</code>). For actions that <em>should</em> run—just with standardized flags or paths (for example, injecting <code>-interaction=nonstopmode</code> on <code>xelatex</code> or normalizing an output directory)—a block-only hook forces an extra LLM retry turn, spending tokens and time while hoping the retry is formatted right. Rewriting the argument in flight fixes predictable mistakes deterministically in milliseconds on the first try.</p>

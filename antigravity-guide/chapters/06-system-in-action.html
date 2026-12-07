@@ -156,7 +156,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/07-workflow-patterns.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Workflow Patterns</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Scholarly Workflows in Practice</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -192,6 +192,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Appendix: File Reference</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-migration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Switching &amp; Mixing AI Platforms</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -211,7 +217,10 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#single-model-loop-vs.-plannerexecutor-loop" id="toc-single-model-loop-vs.-plannerexecutor-loop" class="nav-link" data-scroll-target="#single-model-loop-vs.-plannerexecutor-loop"><span class="header-section-number">6.1.3</span> Single-Model Loop vs.&nbsp;Planner–Executor Loop</a></li>
   </ul></li>
   <li><a href="#the-adversarial-pattern-critic-fixer" id="toc-the-adversarial-pattern-critic-fixer" class="nav-link" data-scroll-target="#the-adversarial-pattern-critic-fixer"><span class="header-section-number">6.2</span> Escalating Beyond One Loop: The Adversarial Pattern (Critic + Fixer)</a></li>
-  <li><a href="#sec-orchestrator" id="toc-sec-orchestrator" class="nav-link" data-scroll-target="#sec-orchestrator"><span class="header-section-number">6.3</span> The Orchestrator: Runtime Mode vs.&nbsp;Skill Protocol</a></li>
+  <li><a href="#sec-orchestrator" id="toc-sec-orchestrator" class="nav-link" data-scroll-target="#sec-orchestrator"><span class="header-section-number">6.3</span> The Orchestrator: Runtime Mode vs.&nbsp;Skill Protocol</a>
+  <ul class="collapse">
+  <li><a href="#file-type-agent-selection-execution-modes" id="toc-file-type-agent-selection-execution-modes" class="nav-link" data-scroll-target="#file-type-agent-selection-execution-modes"><span class="header-section-number">6.3.1</span> File-Type Agent Selection &amp; Execution Modes</a></li>
+  </ul></li>
   <li><a href="#sec-quality" id="toc-sec-quality" class="nav-link" data-scroll-target="#sec-quality"><span class="header-section-number">6.4</span> Quality Review: The 80/90/95 System</a>
   <ul class="collapse">
   <li><a href="#how-scores-are-calculated" id="toc-how-scores-are-calculated" class="nav-link" data-scroll-target="#how-scores-are-calculated"><span class="header-section-number">6.4.1</span> How Scores Are Calculated</a></li>
@@ -340,7 +349,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="the-adversarial-pattern-critic-fixer" class="level2" data-number="6.2">
 <h2 data-number="6.2" class="anchored" data-anchor-id="the-adversarial-pattern-critic-fixer"><span class="header-section-number">6.2</span> Escalating Beyond One Loop: The Adversarial Pattern (Critic + Fixer)</h2>
-<p>When an artifact is ready for audit—such as a finished lecture deck, a Quarto translation, or a paper draft—a single loop hits the <strong>self-confirmation barrier</strong>: the same session that wrote the code or prose tends to rubber-stamp it. That is when the workflow escalates to an <strong>outer multi-agent loop</strong>, either fanning out independent reviewers in parallel (like <code>slide-excellence</code> and <code>review-paper --peer</code>, detailed in <a href="05-building-blocks.html#agents---specialized-reviewers">Chapter 5</a> and <a href="07-workflow-patterns.html#pattern-6-multi-agent-review">Pattern 6</a>) or pairing a read-only critic with a separate fixer.</p>
+<p>When an artifact is ready for audit—such as a finished lecture deck, a Quarto translation, or a paper draft—a single loop hits the <strong>self-confirmation barrier</strong>: the same session that wrote the code or prose tends to rubber-stamp it. That is when the workflow escalates to an <strong>outer multi-agent loop</strong>, either fanning out independent reviewers in parallel (like <code>slide-excellence</code> in <a href="07-workflow-patterns.html#sec-teaching-decks">Chapter 7</a> and <code>review-paper --peer</code> in <a href="07-workflow-patterns.html#sec-writing-review">Chapter 7</a>, building on <a href="05-building-blocks.html#agents---specialized-reviewers">Chapter 5</a>) or pairing a read-only critic with a separate fixer.</p>
 <p>The single most powerful outer loop in this system is the <strong>adversarial QA loop</strong>:</p>
 <pre><code>+------------------+
 |  quarto-critic   |  "I found 12 issues. 3 Critical."
@@ -388,7 +397,50 @@ APPROVED   NEEDS WORK
 <li><strong>The Template’s Orchestrator Protocol (Skill-Level Outer Loop):</strong> A reusable review-and-fix workflow (defined in <code>.agents/rules/orchestrator-protocol.md</code>) used internally by skills. In plain terms, a skill follows a six-step cycle—<strong>build → verify → review in parallel → combine findings → fix → score</strong>—and repeats until two consecutive review rounds uncover no new major issues (or a safety limit on rounds is reached).</li>
 </ol>
 <p>Crucially, the template’s orchestrator protocol is <strong>a pattern inside skills, not an unattended background daemon</strong>: clicking <strong>Proceed</strong> on a plan does <strong>not</strong> auto-launch a multi-agent fix loop. You invoke a skill—explicitly or via natural language—and the skill runs the pattern within its own scope.</p>
-<p>Skills that use this protocol include <code>commit</code> (verification and quality scoring), <code>qa-quarto</code> and <code>review-paper --adversarial</code> (critic–fixer loops), <code>slide-excellence</code> and <code>seven-pass-review</code> (parallel multi-reviewer audits), <code>review-paper --peer</code> (simulated journal peer review), and <code>deep-audit</code> (section-by-section adversarial review). See <a href="07-workflow-patterns.html#pattern-2-contractor-mode-orchestrator">Pattern 2</a> for the complete contractor-mode workflow.</p>
+<p>Skills that use this protocol include <code>commit</code> (verification and quality scoring), <code>qa-quarto</code> and <code>review-paper --adversarial</code> (critic–fixer loops), <code>slide-excellence</code> and <code>seven-pass-review</code> (parallel and sequential multi-reviewer audits), <code>review-paper --peer</code> (simulated journal peer review), and <code>deep-audit</code> (section-by-section adversarial review).</p>
+<section id="file-type-agent-selection-execution-modes" class="level3" data-number="6.3.1">
+<h3 data-number="6.3.1" class="anchored" data-anchor-id="file-type-agent-selection-execution-modes"><span class="header-section-number">6.3.1</span> File-Type Agent Selection &amp; Execution Modes</h3>
+<p>Inside a skill following <code>.agents/rules/orchestrator-protocol.md</code>, independent reviewers run in parallel based on which files were modified (<code>quarto-critic</code> runs after the others so it can read their context):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Files Modified</th>
+<th>Agents Selected</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>.tex</code> or <code>.qmd</code> only</td>
+<td><code>proofreader</code> + <code>slide-auditor</code> + <code>pedagogy-reviewer</code></td>
+</tr>
+<tr class="even">
+<td><code>.qmd</code> with matching <code>.tex</code></td>
+<td>Above + <code>quarto-critic</code> (parity check)</td>
+</tr>
+<tr class="odd">
+<td><code>.R</code> scripts</td>
+<td><code>r-reviewer</code></td>
+</tr>
+<tr class="even">
+<td>TikZ diagrams present</td>
+<td><code>tikz-reviewer</code></td>
+</tr>
+<tr class="odd">
+<td>Domain content</td>
+<td><code>domain-reviewer</code> (if configured)</td>
+</tr>
+<tr class="even">
+<td>Multiple formats</td>
+<td><code>verifier</code> for cross-format parity</td>
+</tr>
+</tbody>
+</table>
+<p>Whether you trigger a skill by natural language (<em>“Translate Lecture 5 to Quarto”</em>) or explicitly (<code>/qa-quarto Lecture5</code>), the same loop executes inside that skill. Appending <strong>“Just do it”</strong> skips the final approval pause and auto-commits if the score reaches 80 or above—while still running the full verify–review–fix cycle and presenting a summary.</p>
+</section>
 </section>
 <section id="sec-quality" class="level2" data-number="6.4">
 <h2 data-number="6.4" class="anchored" data-anchor-id="sec-quality"><span class="header-section-number">6.4</span> Quality Review: The 80/90/95 System</h2>
@@ -482,7 +534,7 @@ APPROVED   NEEDS WORK
 </section>
 <section id="mandatory-verification" class="level3" data-number="6.4.2">
 <h3 data-number="6.4.2" class="anchored" data-anchor-id="mandatory-verification"><span class="header-section-number">6.4.2</span> Mandatory Verification</h3>
-<p>The verification protocol (<code>.agents/rules/verification-protocol.md</code>) requires that Gemini compile, render, or otherwise verify every output before reporting a task as complete. Skills that follow the <a href="#sec-orchestrator">orchestrator protocol</a> enforce this immediately after building—the <strong>verify</strong> step of their six-step cycle (shown as <code>Step 2: VERIFY</code> in <a href="07-workflow-patterns.html#pattern-2-contractor-mode-orchestrator">Pattern 2</a>). This means Gemini <strong>cannot</strong> say “done” from within those skills without actually checking the output.</p>
+<p>The verification protocol (<code>.agents/rules/verification-protocol.md</code>) requires that Gemini compile, render, or otherwise verify every output before reporting a task as complete. Skills that follow the <a href="#sec-orchestrator">orchestrator protocol</a> enforce this immediately after building—the <strong>verify</strong> step of their six-step cycle. This means Gemini <strong>cannot</strong> say “done” from within those skills without actually checking the output.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -987,8 +1039,8 @@ APPROVED   NEEDS WORK
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../chapters/07-workflow-patterns.html" class="pagination-link" aria-label="Workflow Patterns">
-        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Workflow Patterns</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../chapters/07-workflow-patterns.html" class="pagination-link" aria-label="Scholarly Workflows in Practice">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Scholarly Workflows in Practice</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

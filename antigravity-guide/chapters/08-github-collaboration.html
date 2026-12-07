@@ -191,7 +191,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/07-workflow-patterns.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Workflow Patterns</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Scholarly Workflows in Practice</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -227,6 +227,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Appendix: File Reference</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-migration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Switching &amp; Mixing AI Platforms</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -247,6 +253,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#sec-bounded-prs" id="toc-sec-bounded-prs" class="nav-link" data-scroll-target="#sec-bounded-prs"><span class="header-section-number">8.3</span> Bounded Commits and Pull Requests: Paying Down Verification Debt</a>
   <ul class="collapse">
   <li><a href="#what-every-pr-summary-should-contain" id="toc-what-every-pr-summary-should-contain" class="nav-link" data-scroll-target="#what-every-pr-summary-should-contain"><span class="header-section-number">8.3.1</span> What Every PR Summary Should Contain</a></li>
+  <li><a href="#sec-git-worktrees" id="toc-sec-git-worktrees" class="nav-link" data-scroll-target="#sec-git-worktrees"><span class="header-section-number">8.3.2</span> Parallel Local Work with Git Worktrees (Advanced)</a></li>
   </ul></li>
   <li><a href="#sec-issue-ledger" id="toc-sec-issue-ledger" class="nav-link" data-scroll-target="#sec-issue-ledger"><span class="header-section-number">8.4</span> GitHub Issues as Shared Project Memory</a></li>
   <li><a href="#sec-latex-github" id="toc-sec-latex-github" class="nav-link" data-scroll-target="#sec-latex-github"><span class="header-section-number">8.5</span> Integrating Code, Outputs, and Local LaTeX Manuscripts</a></li>
@@ -285,7 +292,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>In <a href="07-workflow-patterns.html" class="quarto-xref"><span>Chapter 7</span></a>, we focused on how a single scholar orchestrates agentic workflows—from plan-first development and replication-first coding to Git worktrees and automated quality checks. Most accounting and finance papers, however, are not written alone. You work with coauthors across institutions, supervise research assistants, respond to referee reports over multiple rounds, and maintain empirical pipelines alongside a local LaTeX manuscript.</p>
+<p>In <a href="07-workflow-patterns.html" class="quarto-xref"><span>Chapter 7</span></a>, we focused on how a single scholar organizes agentic workflows—from research design and empirical pipelines to peer-review audits and teaching decks. Most accounting and finance papers, however, are not written alone. You work with coauthors across institutions, supervise research assistants, respond to referee reports over multiple rounds, and maintain empirical pipelines alongside a local LaTeX manuscript.</p>
 <p>This chapter shows how to turn <strong>GitHub</strong> from an intimidating software-engineering tool into the integration backbone of an AI-assisted research team. Building on Paul Goldsmith-Pinkham’s <a href="https://paulgp.substack.com/p/integration-and-collaboration-in"><em>Integration and Collaboration in AI Research Work</em></a> (<em>A Causal Affair</em>), the core principle is straightforward: <strong>agentic AI makes generating code cheap, so your collaboration workflow must make verification cheap too.</strong></p>
 <section id="sec-verification-debt" class="level2" data-number="8.1">
 <h2 data-number="8.1" class="anchored" data-anchor-id="sec-verification-debt"><span class="header-section-number">8.1</span> The Core Problem: Verification Debt in AI-Assisted Teams</h2>
@@ -503,7 +510,45 @@ Approved &amp; Merged back into main (Issue auto-closed)</code></pre>
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`python scripts/02_build_sample.py`</span> — exit 0; attrition table logged to <span class="in">`output/logs/attrition_tab4.txt`</span>.</span>
 <span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`Rscript scripts/04_table4_robustness.R`</span> — exit 0; regenerated <span class="in">`output/tables/tab4_rob.tex`</span>.</span>
 <span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`cd Paper &amp;&amp; latexmk -xelatex main.tex`</span> — compiled cleanly with 0 undefined references.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>If you are iterating on two major changes locally at the same time (for instance, refactoring a data pipeline while drafting slides), pair branches with the <strong>Git worktrees</strong> workflow (<code>worktree.baseRef</code>) covered in <a href="07-workflow-patterns.html" class="quarto-xref"><span>Chapter 7</span></a> so parallel sessions never step on each other’s uncommitted files.</p>
+<p>If you are iterating on two major changes locally at the same time (for instance, refactoring a data pipeline while drafting slides), pair branches with the <strong>Git worktrees</strong> workflow (<code>worktree.baseRef</code>) in <a href="#sec-git-worktrees" class="quarto-xref"><span>Section 8.3.2</span></a> so parallel sessions never step on each other’s uncommitted files.</p>
+</section>
+<section id="sec-git-worktrees" class="level3" data-number="8.3.2">
+<h3 data-number="8.3.2" class="anchored" data-anchor-id="sec-git-worktrees"><span class="header-section-number">8.3.2</span> Parallel Local Work with Git Worktrees (Advanced)</h3>
+<p>Git worktrees create a <strong>separate working directory</strong> linked to the same repository—each directory holds its own branch while sharing commit history. Subagents can also isolate edits into worktrees via <code>isolation: worktree</code> (<a href="05-building-blocks.html#sec-agent-config">Chapter 5</a>).</p>
+<pre class="text"><code>your-project/                     ← main branch (stays clean)
+.worktrees/lecture-06-quarto/     ← isolated branch (Gemini works here)</code></pre>
+<p>Use a worktree when isolation outweighs the extra ~3 commands (for example, major refactors, multi-session Beamer-to-Quarto translations, or risky experiments). Quick fixes to one file are simpler directly on <code>main</code> or a standard branch.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Create a worktree with a new branch</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> worktree add .worktrees/<span class="pp">[</span><span class="ss">name</span><span class="pp">]</span> <span class="at">-b</span> <span class="pp">[</span><span class="ss">branch</span><span class="pp">-</span><span class="ss">name</span><span class="pp">]</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. List active worktrees</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> worktree list</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Squash-merge into main once verified</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout main</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge <span class="at">--squash</span> <span class="pp">[</span><span class="ss">branch</span><span class="pp">-</span><span class="ss">name</span><span class="pp">]</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"feat: description of changes"</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Clean up worktree and branch</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> worktree remove .worktrees/<span class="pp">[</span><span class="ss">name</span><span class="pp">]</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch <span class="at">-d</span> <span class="pp">[</span><span class="ss">branch</span><span class="pp">-</span><span class="ss">name</span><span class="pp">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span><code>worktree.baseRef</code> (Apr 2026)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Antigravity’s <code>EnterWorktree</code> tool branches fresh worktrees from a configurable base ref via <code>worktree.baseRef</code> in <code>.agents/settings.json</code>:</p>
+<ul>
+<li><code>fresh</code> (default) — branches from the <strong>remote default branch</strong> (typically <code>origin/main</code>). Safest for clean experimentation, though uncommitted local edits will not appear in the worktree.</li>
+<li><code>head</code> — branches from local <code>HEAD</code>. Use when the worktree should inherit uncommitted in-flight work.</li>
+</ul>
+</div>
+</div>
 </section>
 </section>
 <section id="sec-issue-ledger" class="level2" data-number="8.4">
@@ -546,7 +591,7 @@ Approved &amp; Merged back into main (Issue auto-closed)</code></pre>
 </tr>
 </tbody>
 </table>
-<p>Following the Issue Ledger standard from <code>AntigravitySetup</code> (<code>.agents/rules/issue-ledger.md</code> and <code>/issues</code>), a useful issue states specific facts rather than vague guesses:</p>
+<p>Following the Issue Ledger standard from <a href="https://github.com/GangPan94/antigravity-academic-suite">GangPan94/antigravity-academic-suite</a> (<code>.agents/rules/issue-ledger.md</code> and <code>/issues</code>), a useful issue states specific facts rather than vague guesses:</p>
 <ul>
 <li><strong>Exact revision &amp; scope:</strong> Which commit ID (hash) or branch exhibits the problem, and which table/claim is affected.</li>
 <li><strong>Observed vs.&nbsp;expected behavior with a denominator:</strong> Write <em>“430 of 962 firm-years in fiscal year 2021 dropped due to missing SIC code”</em>, not <em>“some observations disappeared.”</em></li>
@@ -592,7 +637,7 @@ Approved &amp; Merged back into main (Issue auto-closed)</code></pre>
 <ol type="1">
 <li><strong>Write one sentence per line in <code>.tex</code> prose.</strong> Wrapping paragraphs manually at 80 characters turns a three-word edit into a 15-line diff. Putting each sentence on its own line makes GitHub PR diffs surgical and prevents merge conflicts when two coauthors revise adjacent sentences.</li>
 <li><strong>Never hand-edit generated tables.</strong> If a decimal format, column header, or footnote in <code>output/tables/tab2_main.tex</code> needs to change, edit the script that generates it and re-run—never tweak the <code>.tex</code> fragment directly. Pair tables with scalar macros in <code>output/macros/numbers.tex</code> (for example, <code>\NFinalSample</code> and <code>\MainATT</code>) so inline text numbers update automatically alongside your tables.</li>
-<li><strong>Compile and audit locally before opening a PR.</strong> Every empirical PR that updates outputs should include a local LaTeX compilation (<code>cd Paper &amp;&amp; latexmk -xelatex main.tex</code> or the 3-pass XeLaTeX build) plus the <code>/audit-reproducibility</code> check and <code>passport.yaml</code> ledger covered in <a href="07-workflow-patterns.html" class="quarto-xref"><span>Chapter 7</span></a>.</li>
+<li><strong>Compile and audit locally before opening a PR.</strong> Every empirical PR that updates outputs should include a local LaTeX compilation (<code>cd Paper &amp;&amp; latexmk -xelatex main.tex</code> or the 3-pass XeLaTeX build) plus the <code>/audit-reproducibility</code> check and <code>passport.yaml</code> ledger covered in <a href="07-workflow-patterns.html#sec-empirical-reproducibility">Chapter 7</a>.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -615,10 +660,10 @@ Approved &amp; Merged back into main (Issue auto-closed)</code></pre>
 <section id="sec-mixed-teams" class="level2" data-number="8.6">
 <h2 data-number="8.6" class="anchored" data-anchor-id="sec-mixed-teams"><span class="header-section-number">8.6</span> Collaborating Across Mixed Coauthor Teams</h2>
 <p>Real coauthor teams rarely use identical setups. You might use Antigravity with Python and <code>pyfixest</code>, your coauthor might run Claude Code or Cursor with Stata, and a senior coauthor might edit <code>Paper/main.tex</code> locally in VS Code or TeXShop while reviewing PRs in the GitHub browser without ever running <code>git</code> from a terminal.</p>
-<p>GitHub handles mixed setups smoothly because each collaborator’s local tooling stays out of the way. Following the <code>.gitignore</code> boundary in <a href="#sec-git-backbone" class="quarto-xref"><span>Section 8.2</span></a>—so personal scratch notes (<code>.agents/state/personal-memory.md</code>), local data paths (<code>.env</code>), and machine-specific IDE settings (<code>.vscode/</code>) stay untracked—lets everyone use their preferred editor, statistical software, and AI harness on the same repository. When coauthors use different AI tools (such as Antigravity alongside Claude Code or Codex), keep one canonical set of shared project rules in the repo and have each tool’s instruction file (<code>GEMINI.md</code>, <code>CLAUDE.md</code>, or <code>AGENTS.md</code>) point to those same conventions so every agent enforces identical coding and table standards.</p>
+<p>GitHub handles mixed setups smoothly because each collaborator’s local tooling stays out of the way. Following the <code>.gitignore</code> boundary in <a href="#sec-git-backbone" class="quarto-xref"><span>Section 8.2</span></a>—so personal scratch notes (<code>.agents/state/personal-memory.md</code>), local data paths (<code>.env</code>), and machine-specific IDE settings (<code>.vscode/</code>) stay untracked—lets everyone use their preferred editor, statistical software, and AI harness on the same repository. When coauthors use different AI tools (such as Antigravity alongside Claude Code or Codex), keep one canonical set of shared project rules in the repo and have each tool’s instruction file (<code>GEMINI.md</code>, <code>CLAUDE.md</code>, or <code>AGENTS.md</code>) point to those same conventions so every agent enforces identical coding and table standards. See <strong><a href="../chapters/12-migration.html">Appendix C: Switching &amp; Mixing AI Platforms</a></strong> for ready-to-paste prompts that add Claude Code and Codex adapters alongside Antigravity in the same repository.</p>
 <section id="cross-person-handoffs-with-coauthor-brief" class="level3" data-number="8.6.1">
 <h3 data-number="8.6.1" class="anchored" data-anchor-id="cross-person-handoffs-with-coauthor-brief"><span class="header-section-number">8.6.1</span> Cross-Person Handoffs with <code>/coauthor-brief</code></h3>
-<p>As projects span weeks across machines and coauthors, reading raw <code>git log</code> output is a slow way to catch someone up. <code>AntigravitySetup</code> distinguishes two handoff tools:</p>
+<p>As projects span weeks across machines and coauthors, reading raw <code>git log</code> output is a slow way to catch someone up. <a href="https://github.com/GangPan94/antigravity-academic-suite">antigravity-academic-suite</a> distinguishes two handoff tools:</p>
 <ul>
 <li><strong><code>/checkpoint</code></strong> is for <em>your own</em> resume point at the end of a session (“where was I?”).</li>
 <li><strong><code>/coauthor-brief</code></strong> is for <em>someone else</em> starting on a branch or taking over a workstream (“what changed since last week, what is verified vs.&nbsp;still inferred, what needs my decision, and how do I run it locally?”).</li>
@@ -688,19 +733,19 @@ Approved &amp; Merged back into main (Issue auto-closed)</code></pre>
 <h3 data-number="8.8.1" class="anchored" data-anchor-id="copy-pasteable-prompts-for-collaborating-via-github"><span class="header-section-number">8.8.1</span> Copy-Pasteable Prompts for Collaborating via GitHub</h3>
 <section id="initialize-git-github-safely-for-an-empirical-project" class="level4" data-number="8.8.1.1">
 <h4 data-number="8.8.1.1" class="anchored" data-anchor-id="initialize-git-github-safely-for-an-empirical-project"><span class="header-section-number">8.8.1.1</span> 1. Initialize Git &amp; GitHub Safely for an Empirical Project</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>Initialize this project as a private GitHub repository (<span class="in">`gh repo create`</span>). First inspect the folder and create/update <span class="in">`.gitignore`</span> so all raw/restricted datasets (<span class="in">`data/`</span>, <span class="in">`*.dta`</span>, <span class="in">`*.sas7bdat`</span>, <span class="in">`*.parquet`</span>, <span class="in">`*.csv`</span>), credentials (<span class="in">`.env*`</span>), <span class="in">`.agents/state/`</span>, and LaTeX build artifacts (<span class="in">`*.aux`</span>, <span class="in">`*.log`</span>, <span class="in">`*.synctex.gz`</span>) are strictly ignored. Show me <span class="in">`git status`</span> and let me confirm no data or secrets are staged before making the initial commit and pushing.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>Initialize this project as a private GitHub repository (<span class="in">`gh repo create`</span>). First inspect the folder and create/update <span class="in">`.gitignore`</span> so all raw/restricted datasets (<span class="in">`data/`</span>, <span class="in">`*.dta`</span>, <span class="in">`*.sas7bdat`</span>, <span class="in">`*.parquet`</span>, <span class="in">`*.csv`</span>), credentials (<span class="in">`.env*`</span>), <span class="in">`.agents/state/`</span>, and LaTeX build artifacts (<span class="in">`*.aux`</span>, <span class="in">`*.log`</span>, <span class="in">`*.synctex.gz`</span>) are strictly ignored. Show me <span class="in">`git status`</span> and let me confirm no data or secrets are staged before making the initial commit and pushing.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="work-a-github-issue-into-a-bounded-pull-request" class="level4" data-number="8.8.1.2">
 <h4 data-number="8.8.1.2" class="anchored" data-anchor-id="work-a-github-issue-into-a-bounded-pull-request"><span class="header-section-number">8.8.1.2</span> 2. Work a GitHub Issue into a Bounded Pull Request</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>Read GitHub Issue #<span class="co">[</span><span class="ot">ISSUE_NUMBER</span><span class="co">]</span> using <span class="in">`gh issue view [ISSUE_NUMBER]`</span>. Create a new branch from <span class="in">`main`</span> named <span class="in">`feat/[short-slug]`</span>, and implement the task in small, logical commits (sample construction + attrition log first, estimation + <span class="in">`output/tables/*.tex`</span> export second, local LaTeX <span class="in">`\input{}`</span> + <span class="in">`latexmk -xelatex`</span> verification third). Open a Pull Request referencing <span class="in">`Closes #[ISSUE_NUMBER]`</span> with before/after sample <span class="in">`N`</span>, drop reasons, headline coefficient deltas, and the exact commands you ran.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>Read GitHub Issue #<span class="co">[</span><span class="ot">ISSUE_NUMBER</span><span class="co">]</span> using <span class="in">`gh issue view [ISSUE_NUMBER]`</span>. Create a new branch from <span class="in">`main`</span> named <span class="in">`feat/[short-slug]`</span>, and implement the task in small, logical commits (sample construction + attrition log first, estimation + <span class="in">`output/tables/*.tex`</span> export second, local LaTeX <span class="in">`\input{}`</span> + <span class="in">`latexmk -xelatex`</span> verification third). Open a Pull Request referencing <span class="in">`Closes #[ISSUE_NUMBER]`</span> with before/after sample <span class="in">`N`</span>, drop reasons, headline coefficient deltas, and the exact commands you ran.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="review-a-coauthors-pull-request-with-a-fresh-verification-lens" class="level4" data-number="8.8.1.3">
 <h4 data-number="8.8.1.3" class="anchored" data-anchor-id="review-a-coauthors-pull-request-with-a-fresh-verification-lens"><span class="header-section-number">8.8.1.3</span> 3. Review a Coauthor’s Pull Request with a Fresh Verification Lens</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>Check out PR #<span class="co">[</span><span class="ot">PR_NUMBER</span><span class="co">]</span> (<span class="in">`gh pr checkout [PR_NUMBER]`</span>) and inspect the full diff against <span class="in">`main`</span>. Verify: (1) whether sample construction or merge keys changed and if attrition is explicitly logged, (2) whether any generated <span class="in">`.tex`</span> table in <span class="in">`output/`</span> was hand-edited instead of regenerated by script, (3) whether <span class="in">`Paper/main.tex`</span> compiles cleanly locally, and (4) whether any restricted data or secrets were accidentally staged. Summarize findings concisely so I can post review feedback on GitHub.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>Check out PR #<span class="co">[</span><span class="ot">PR_NUMBER</span><span class="co">]</span> (<span class="in">`gh pr checkout [PR_NUMBER]`</span>) and inspect the full diff against <span class="in">`main`</span>. Verify: (1) whether sample construction or merge keys changed and if attrition is explicitly logged, (2) whether any generated <span class="in">`.tex`</span> table in <span class="in">`output/`</span> was hand-edited instead of regenerated by script, (3) whether <span class="in">`Paper/main.tex`</span> compiles cleanly locally, and (4) whether any restricted data or secrets were accidentally staged. Summarize findings concisely so I can post review feedback on GitHub.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="address-pr-feedback-hand-off-to-a-coauthor" class="level4" data-number="8.8.1.4">
 <h4 data-number="8.8.1.4" class="anchored" data-anchor-id="address-pr-feedback-hand-off-to-a-coauthor"><span class="header-section-number">8.8.1.4</span> 4. Address PR Feedback &amp; Hand Off to a Coauthor</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>Read the review comments on our open PR (<span class="in">`gh pr view [PR_NUMBER] --comments`</span>). Apply the requested changes cleanly, re-run the affected analysis scripts and local XeLaTeX build, and commit the fix with a clear summary of what changed in the tables and sample counts. Then run <span class="in">`/coauthor-brief`</span> for <span class="in">`[COAUTHOR_NAME]`</span> summarizing what is measured vs. inferred and what awaits their sign-off before merging.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>Read the review comments on our open PR (<span class="in">`gh pr view [PR_NUMBER] --comments`</span>). Apply the requested changes cleanly, re-run the affected analysis scripts and local XeLaTeX build, and commit the fix with a clear summary of what changed in the tables and sample counts. Then run <span class="in">`/coauthor-brief`</span> for <span class="in">`[COAUTHOR_NAME]`</span> summarizing what is measured vs. inferred and what awaits their sign-off before merging.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 <p>With collaboration and verification anchored in GitHub, the final chapter (<a href="09-customizing.html" class="quarto-xref"><span>Chapter 9</span></a>) turns to customizing this setup for your own subdiscipline, journal targets, and domain conventions.</p>
 
@@ -1112,8 +1157,8 @@ Approved &amp; Merged back into main (Issue auto-closed)</code></pre>
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../chapters/07-workflow-patterns.html" class="pagination-link" aria-label="Workflow Patterns">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Workflow Patterns</span></span>
+      <a href="../chapters/07-workflow-patterns.html" class="pagination-link" aria-label="Scholarly Workflows in Practice">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Scholarly Workflows in Practice</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
