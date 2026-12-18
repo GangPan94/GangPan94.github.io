@@ -11,11 +11,15 @@ Grounded in neoclassical economics, my [research](/publications/) examines the e
 I invite colleagues to try my [interactive teaching tools](/teaching/), explore innovative ideas in teaching, and examine the effects of teaching innovations.
 
 {% assign recent_news = site.news | sort: "date" | reverse %}
-## News
+<section class="home-news" aria-labelledby="news-heading">
+<h2 id="news-heading">News</h2>
 {% if recent_news.size > 0 %}
+<ul>
 {% for item in recent_news %}
-* **{{ item.date | date: '%b %Y' }}** — {{ item.content | replace: '<p>', '' | replace: '</p>', '' | strip_newlines | strip }}
+  <li><strong>{{ item.date | date: '%b %Y' }}</strong> — {{ item.content | replace: '<p>', '' | replace: '</p>', '' | strip_newlines | strip }}</li>
 {% endfor %}
+</ul>
 {% else %}
-*No recent news.*
+<p><em>No recent news.</em></p>
 {% endif %}
+</section>
