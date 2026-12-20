@@ -25,29 +25,48 @@
     letter-spacing: 0.01em;
   }
 
-  // ── Hero zone: height-locked wrapper (anti-wobble) ───────────────────
-  // The zone's height is set via JS to the hero's natural height and
-  // never changes.  The hero is position:sticky inside the zone, so
-  // when it shrinks the zone absorbs the height difference — the rest
-  // of the page never reflows, eliminating the wobble feedback loop.
-  .paper__hero-zone {
-    @media (max-width: 1023px) {
-      /* On mobile, no sticky/shrink — just a normal container */
-      height: auto !important;
-    }
+  // ── Single sticky hero + locked-height spacer ───────────────────────
+  // On desktop (>= 1024px) once JS adds .paper--sticky-ready:
+  //   - .paper__hero-sticky stays pinned under the masthead for the entire
+  //     article with height: 0, eliminating any two-bar handoff flash.
+  //   - .paper__hero-spacer reserves the hero's natural expanded height in
+  //     normal flow so collapsing/expanding .paper__hero causes zero reflow.
+  // Without .paper--sticky-ready (mobile or pre-JS), the hero sits in normal
+  // static flow and the spacer occupies no space.
+  .paper__hero-sticky {
+    position: static;
+  }
 
-    /* Breathing room between the hero card and the first content card
-       (desktop only — mobile uses the hero's own margin-bottom) */
-    @media (min-width: 1024px) {
-      margin-bottom: 2.5rem;
+  .paper__hero-spacer {
+    display: none;
+    height: 0;
+    margin: 0;
+  }
+
+  @media (min-width: 1024px) {
+    &.paper--sticky-ready {
+      .paper__hero-sticky {
+        position: sticky;
+        top: 70px;
+        z-index: 10;
+        height: 0;
+        overflow: visible;
+        pointer-events: none;
+      }
+
+      .paper__hero-spacer {
+        display: block;
+        margin-bottom: 2.5rem;
+      }
+
+      .paper__hero {
+        margin-bottom: 0;
+        pointer-events: auto;
+      }
     }
   }
 
-  // ── Hero: sticky + collapsible ───────────────────────────────────────
-  // On desktop the hero sticks under the masthead and collapses to a
-  // compact bar as the user scrolls.  The collapse uses max-height +
-  // padding transitions with overflow:hidden; non-essential content
-  // fades out via opacity.  The zone wrapper prevents any reflow.
+  // ── Hero card ───────────────────────────────────────────────────────
   .paper__hero {
     margin-bottom: 1.5rem;
     padding: 1.5rem 1.75rem;
@@ -58,17 +77,22 @@
     box-shadow: 0 2px 4px rgba(0, 47, 167, 0.08);
 
     @media (min-width: 1024px) {
-      position: sticky;
-      top: 70px;
-      z-index: 9;
-      margin-bottom: 0;
-      max-height: 500px;
+      margin-bottom: 2.5rem;
+      max-height: var(--hero-max-h, 500px);
       overflow: hidden;
-      will-change: max-height, padding;
       transition:
-        max-height  0.35s ease,
-        padding    0.35s ease,
-        box-shadow  0.35s ease;
+        max-height 0.28s ease,
+        padding 0.28s ease,
+        box-shadow 0.28s ease;
+
+      &.is-measuring {
+        max-height: none !important;
+        transition: none !important;
+
+        * {
+          transition: none !important;
+        }
+      }
 
       /* Collapsed state — triggered by JS .is-collapsed */
       &.is-collapsed {
@@ -95,91 +119,50 @@
           margin: 0;
           max-height: 0;
           overflow: hidden;
-          transition: opacity 0.2s ease, max-height 0.35s ease;
+          pointer-events: none;
+          visibility: hidden;
+          transition:
+            opacity 0.16s ease,
+            max-height 0.28s ease,
+            margin 0.28s ease,
+            visibility 0s linear 0.16s;
         }
       }
     }
   }
 
-  /* Collapsible hero children — opacity transitions (desktop only) */
+  /* Collapsible hero children — smooth transitions (desktop only) */
   @media (min-width: 1024px) {
     .paper__hero .paper__question,
     .paper__hero .paper__authors,
     .paper__hero .paper__date,
     .paper__hero .paper__quick-links {
-      transition: opacity 0.25s ease, max-height 0.35s ease;
       max-height: 200px;
+      visibility: visible;
+      transition:
+        opacity 0.22s ease,
+        max-height 0.28s ease,
+        margin 0.28s ease,
+        visibility 0s;
     }
     .paper__hero .paper__title {
-      transition: font-size 0.3s ease, margin 0.3s ease;
+      transition: font-size 0.25s ease, margin 0.25s ease;
     }
     .paper__hero .paper__category {
-      transition: margin 0.3s ease, font-size 0.3s ease;
+      transition: margin 0.25s ease, font-size 0.25s ease;
     }
   }
 
-  // ── Sticky mini-header (appears when hero scrolls out of view) ──────
-  // The wrapper is position:sticky with height:0 so it occupies no space
-  // in the layout. The mini-header inside it uses opacity + translateY
-  // for show/hide — no height change, no reflow, no wobble.
-  // IntersectionObserver watches the hero (which never changes size),
-  // so there is no feedback loop.
-  .paper__hero-mini-wrap {
-    @media (max-width: 1023px) {
-      display: none;
+  @media (prefers-reduced-motion: reduce) {
+    .paper__hero,
+    .paper__hero .paper__question,
+    .paper__hero .paper__authors,
+    .paper__hero .paper__date,
+    .paper__hero .paper__quick-links,
+    .paper__hero .paper__title,
+    .paper__hero .paper__category {
+      transition: none !important;
     }
-
-    @media (min-width: 1024px) {
-      position: sticky;
-      top: 70px;
-      z-index: 10;
-      height: 0;
-      overflow: visible;
-    }
-  }
-
-  .paper__hero-mini {
-    padding: 0.5rem 1.25rem;
-    background: var(--global-raised-bg-color);
-    border: 1px solid var(--global-border-color);
-    border-left: 4px solid var(--global-base-color);
-    border-radius: 0.5rem;
-    box-shadow: 0 2px 8px rgba(0, 47, 167, 0.12);
-
-    @media (min-width: 1024px) {
-      opacity: 0;
-      transform: translateY(-12px);
-      pointer-events: none;
-      will-change: opacity, transform;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-
-      &.is-visible {
-        opacity: 1;
-        transform: translateY(0);
-        pointer-events: auto;
-      }
-    }
-  }
-
-  .paper__mini-category {
-    margin: 0;
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--global-text-color-light);
-  }
-
-  .paper__mini-title {
-    margin: 0;
-    font-family: "Georgia", "Times New Roman", serif;
-    font-size: 1.1rem;
-    font-weight: 700;
-    line-height: 1.4;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    color: var(--global-text-color);
   }
 
   .paper__category {
