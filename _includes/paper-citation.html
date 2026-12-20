@@ -1,6 +1,6 @@
 {% comment %}
-  Citation block — BibTeX + DOI/SSRN + recommended citation.
-  Reads from page frontmatter: citation, doi, ssrn_url, bibtex_url.
+  Citation block — BibTeX + DOI/arXiv/SSRN + recommended citation.
+  Reads from page frontmatter: citation, doi, arxiv_url, ssrn_url, bibtex_url.
 {% endcomment %}
 
 <section class="paper__citation">
@@ -18,6 +18,7 @@
 
   <nav class="paper__citation-links" aria-label="Citation links">
     {% if page.paperurl %}<a href="{{ page.paperurl }}" rel="noopener">Paper PDF</a>{% endif %}
+    {% if page.arxiv_url and page.arxiv_url != blank and page.arxiv_url != '' %}<a href="{{ page.arxiv_url }}" rel="noopener">arXiv</a>{% endif %}
     {% if page.ssrn_url and page.ssrn_url != blank and page.ssrn_url != '' %}<a href="{{ page.ssrn_url }}" rel="noopener">SSRN</a>{% endif %}
     {% if page.doi and page.doi != blank and page.doi != '' %}<a href="https://doi.org/{{ page.doi }}" rel="noopener">DOI</a>{% endif %}
     {% if page.bibtex_url %}<a href="{{ page.bibtex_url }}" rel="noopener">BibTeX file</a>{% endif %}

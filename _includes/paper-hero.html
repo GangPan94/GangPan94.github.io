@@ -1,6 +1,6 @@
 {% comment %}
   Paper hero — title, one-line research question, authors, inline links.
-  Reads from page frontmatter: title, research_question, paper_authors, date, ssrn_url, doi.
+  Reads from page frontmatter: title, research_question, paper_authors, date, arxiv_url, ssrn_url, doi.
 {% endcomment %}
 
 <header class="paper__hero">
@@ -21,9 +21,10 @@
     <p class="paper__date"><time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%B %Y" }}</time></p>
   {% endif %}
 
-  {% if page.ssrn_url or page.doi or page.paperurl %}
+  {% if page.arxiv_url or page.ssrn_url or page.doi or page.paperurl %}
     <nav class="paper__quick-links" aria-label="Paper links">
       {% if page.paperurl %}<a href="{{ page.paperurl }}" class="paper__quick-link" rel="noopener">PDF</a>{% endif %}
+      {% if page.arxiv_url and page.arxiv_url != blank and page.arxiv_url != '' %}<a href="{{ page.arxiv_url }}" class="paper__quick-link" rel="noopener">arXiv</a>{% endif %}
       {% if page.ssrn_url and page.ssrn_url != blank and page.ssrn_url != '' %}<a href="{{ page.ssrn_url }}" class="paper__quick-link" rel="noopener">SSRN</a>{% endif %}
       {% if page.doi and page.doi != blank and page.doi != '' %}<a href="https://doi.org/{{ page.doi }}" class="paper__quick-link" rel="noopener">DOI</a>{% endif %}
       {% if page.slidesurl %}<a href="{{ page.slidesurl }}" class="paper__quick-link" rel="noopener">Slides</a>{% endif %}

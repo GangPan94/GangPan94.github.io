@@ -65,12 +65,12 @@ robustness:
     description: "Dynamic panel specification confirms the convergence pattern."
   - title: "Survivor vs. full sample"
     description: "Results robust to including delisting firms, not just survivors."
-ssrn_url: "http://dx.doi.org/10.2139/ssrn.4817541"
+arxiv_url: "https://arxiv.org/html/2612.08020v1#abstract1"
 email: "gpan@uakron.edu"
 paper_status: "Working paper"
 citation: "Pan, Gang (Ernest). 2024. \"The Competitive Advantage of Tax Planning.\" Working Paper."
 data_availability: "Data from Compustat, CRSP, and Audit Analytics are available through WRDS with an institutional subscription. Replication code will be made available upon publication."
-replication_url: "http://dx.doi.org/10.2139/ssrn.4817541"
+replication_url: "https://arxiv.org/html/2612.08020v1#abstract1"
 abstract: "Does corporate tax planning create a substantial competitive advantage, as many believe? This paper examines the advantage's existence, magnitude, and persistence. I find that corporate tax planning innovations, proxied by net decreases in effective tax rates, do contribute to excess shareholder returns (returns above the cost of capital), indicating that the advantage exists. However, the absolute magnitude of these excess returns is modest, far smaller than the nominal tax savings. Compared with other indicators of successful business strategies, tax planning innovations have smaller factor loadings and account for less variation in excess returns. Sales growth alone explains more than seven times as much of the variation in excess returns as tax planning does. Even reductions in interest expense, an indicator of capital restructuring that prior research finds difficult to achieve, outperform tax planning. Nor does the advantage persist: firms' cash effective tax rates converge in the long run. Overall, tax planning is an essential part of corporate strategy, but on average not a significant source of competitive advantage."
 keywords: "Corporate tax planning, Competitive advantage, Rate of return, Valuation, Tax Cuts and Jobs Act"
 bibtex: |
@@ -78,8 +78,8 @@ bibtex: |
     author  = {Pan, Gang (Ernest)},
     title   = {The Competitive Advantage of Tax Planning},
     year    = {2024},
-    note    = {Working paper, SSRN \url{http://dx.doi.org/10.2139/ssrn.4817541}},
-    url     = {http://dx.doi.org/10.2139/ssrn.4817541}
+    note    = {Working paper, arXiv \url{https://arxiv.org/html/2612.08020v1#abstract1}},
+    url     = {https://arxiv.org/html/2612.08020v1#abstract1}
   }
 ---
 
