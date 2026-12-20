@@ -38,7 +38,7 @@ author:
   googlescholar    : # URL - Add your Google Scholar link here once you've set up your profile
   inspire-hep      : # URL
   impactstory      : # URL
-  orcid            : # URL
+  orcid            : "https://orcid.org/0009-0006-3022-8059"
   semantic         : # URL
   ssrn             : # URL
   pubmed           : # URL
@@ -153,6 +153,7 @@ social:
   type                   : # Person or Organization (defaults to Person)
   name                   : # If the user or organization name differs from the site's name
   links: # An array of links to social media profiles
+    - "https://orcid.org/0009-0006-3022-8059"
 
 
 # Analytics
